@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-08T17:23:00-03:00",
+ "atualizado": "2026-12-08T18:09:00-03:00",
  "noticias": [
   {
    "c": "Educação",
@@ -559,5 +559,63 @@
   ]
  ],
  "voz": "202612081623",
- "voz_t": "7f1b69688e"
+ "voz_t": "7f1b69688e",
+ "urgente": [
+  {
+   "t": "Veja: Polícia é alvo de molotov e fogos de artifício em protesto na Albânia",
+   "s": "Manifestantes utilizaram explosivos improvisados em nova onda de distúrbios em Tirana, capital do país, onde estudantes exigem a renúncia do primeiro-ministro Edi Rama",
+   "u": "https://www.cnnbrasil.com.br/internacional/veja-policia-e-alvo-de-molotov-e-fogos-de-artificio-em-protesto-na-albania/",
+   "f": "CNN Brasil",
+   "dt": "2026-12-08T18:07:00-03:00"
+  },
+  {
+   "t": "Deslizamento deixa 34 desalojados e interdita rodovia em Barra Mansa",
+   "s": "Deslizamento deixa 34 desalojados e interdita rodovia em Barra Mansa FOTO Drone: Leandro Araújo Um deslizamento de terra deixou 34 pessoas desalojadas em Barra Mansa (RJ).",
+   "u": "https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/08/deslizamento-deixa-34-desalojados-e-interdita-rodovia-em-barra-mansa.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T17:50:00-03:00"
+  },
+  {
+   "t": "Médico, esposa e enteada mortos em fazenda: filho desconfiou de mensagem enviada do celular da madastra e pediu que caseiro fosse à delegacia, diz polícia",
+   "s": "Mãe e filha foram encontradas mortas e médico segue desaparecido, segundo a PM O filho do médico Luiz Fávaro, de 78 anos, desconfiou de uma mensagem enviada do celular da madrasta...",
+   "u": "https://g1.globo.com/go/goias/noticia/2026/12/08/medico-esposa-e-enteada-mortos-em-fazenda-filho-desconfiou-de-mensagem-enviada-do-celular-da-madastra-e-pediu-que-caseiro-fosse-a-delegacia-diz-policia.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T17:41:00-03:00"
+  },
+  {
+   "t": "Ataque hacker deixou sistemas públicos instáveis por 6 dias no AC; serviço foi normalizado, diz governo",
+   "s": "Ataque hacker afeta emissão de boletos de impostos em MG; sistema já foi restabelecido Um ataque cibernético provocou instabilidade no sistema da Secretaria da Fazenda do Acre...",
+   "u": "https://g1.globo.com/ac/acre/noticia/2026/12/08/ataque-hacker-deixou-sistemas-publicos-instaveis-por-6-dias-no-ac-servico-foi-normalizado-diz-governo.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T17:40:00-03:00"
+  },
+  {
+   "t": "Motorista morre em batida entre veículos na MGC-122; outro condutor dirigia caminhonete clonada e não foi localizado",
+   "s": "Local onde o acidente ocorreu Polícia Militar Rodoviária Um motorista morreu e um passageiro ficou ferido após uma batida frontal entre um carro e uma caminhonete nesta...",
+   "u": "https://g1.globo.com/mg/grande-minas/noticia/2026/12/08/motorista-morre-em-batida-entre-veiculos-na-mgc-122-outro-condutor-dirigia-caminhonete-clonada-e-nao-foi-localizado.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T17:39:00-03:00"
+  },
+  {
+   "t": "Familiares e amigos se despedem de sergipano que morreu em acidente em rodovia de MG",
+   "s": "Corpo de sergipano que morreu em acidente em Minas Gerais é sepultado O corpo do sergipano Ítallo Vieira Sousa, de 22 anos, foi sepultado nesta terça-feira (8) em um cemitério na...",
+   "u": "https://g1.globo.com/se/sergipe/noticia/2026/12/08/familiares-e-amigos-se-despedem-de-sergipano-que-morreu-em-acidente-em-rodovia-de-mg.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T17:36:00-03:00"
+  },
+  {
+   "t": "Quem era Maria Alice de Moura, ex-primeira-dama de Rondônia que faleceu em Brasília",
+   "s": "Maria Alice Silveira Moura Reprodução/redes sociais A ex-primeira-dama de Rondônia Maria Alice de Moura, que morreu na segunda-feira (7) em Brasília (DF), era médica ginecologista...",
+   "u": "https://g1.globo.com/ro/rondonia/noticia/2026/12/08/quem-era-maria-alice-de-moura-ex-primeira-dama-de-rondonia.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T17:31:00-03:00"
+  },
+  {
+   "t": "Assassino de Vinicius Drumond o atingiu pelas costas, deu mais tiros com ele no chão e fugiu em um Kwid",
+   "s": "Bicheiro Vinicius Drumond morre em atentado no Rio O assassino que matou o contraventor Vinicius Drumond o atingiu pelas costas, antes de dar mais ao menos 2 disparos quando ele...",
+   "u": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/08/assassino-de-vinicius-drumond-o-atingiu-pelas-costas-deu-mais-tiros-com-ele-no-chao-e-fugiu-em-um-kwid.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T17:19:00-03:00"
+  }
+ ]
 }
