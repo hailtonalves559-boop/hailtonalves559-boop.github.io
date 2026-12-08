@@ -246,6 +246,49 @@ def atualizar_noticias(d):
     return len(novas)
 
 
+
+# ---------- urgente (Brasil e mundo) ----------
+FEEDS_URG = [("https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml", "Agência Brasil"),
+             ("https://g1.globo.com/rss/g1/", "g1"),
+             ("https://www.cnnbrasil.com.br/feed/", "CNN Brasil")]
+URG_CHAVES = ["urgente", "ao vivo", "mortos", "morrem", "mortes", "tiroteio", "operacao policial", "massacre", "ataque", "atentado",
+              "explosao", "terremoto", "tsunami", "furacao", "enchente", "inundac", "deslizamento", "desabamento", "queda de aviao",
+              "acidente aereo", "aviao cai", "incendio", "tragedia", "chacina", "refens", "sequestro", "alerta", "emergencia",
+              "calamidade", "evacuac", "rompimento", "barragem", "apagao", "guerra", "bombardeio", "estado de sitio", "renuncia",
+              "e preso", "foi preso", "morre ", "morreu", "vitimas", "feridos", "stf decide", "pandemia", "surto"]
+
+
+def atualizar_urgente(d):
+    antigos = d.get("urgente", [])
+    vistos = {chave_url(u["u"]) for u in antigos}
+    tit = [palavras(u["t"]) for u in antigos]
+    novos = []
+    for url, nome in FEEDS_URG:
+        try:
+            itens = fonte_feed(url, nome)
+        except Exception as e:
+            print("urgente falhou:", nome, e, file=sys.stderr)
+            continue
+        for it in itens:
+            if not it.get("dt") or AGORA - it["dt"] > timedelta(hours=12):
+                continue
+            k = chave_url(it["u"])
+            txt = sem_acento(it["t"] + " " + (it.get("s") or ""))
+            if k in vistos or parecida(it["t"], tit) or not any(c in " " + txt + " " for c in URG_CHAVES):
+                continue
+            if any(x in txt for x in ANUNCIO):
+                continue
+            vistos.add(k)
+            tit.append(palavras(it["t"]))
+            novos.append({"t": it["t"], "s": resumo(it.get("s") or "", 180), "u": it["u"], "f": nome,
+                          "dt": it["dt"].strftime("%Y-%m-%dT%H:%M:00-03:00")})
+    lim = (AGORA - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M")
+    L = [u for u in novos + antigos if u.get("dt", "") >= lim]
+    L.sort(key=lambda u: u["dt"], reverse=True)
+    d["urgente"] = L[:8]
+    print(f"{len(novos)} urgente(s) nova(s)")
+    return len(novos)
+
 # ---------- tempo ----------
 WMO = {0: "Céu limpo", 1: "Sol com poucas nuvens", 2: "Sol com algumas nuvens", 3: "Sol com muitas nuvens", 45: "Nevoeiro", 48: "Nevoeiro",
        51: "Garoa", 53: "Garoa", 55: "Garoa", 61: "Chuva fraca", 63: "Chuva", 65: "Chuva forte", 80: "Sol e pancadas de chuva",
@@ -296,6 +339,7 @@ def gravar_voz(d):
 def main():
     d = json.load(open(ARQ, encoding="utf-8"))
     novas = atualizar_noticias(d)
+    novas += atualizar_urgente(d)
     ultima = data_de(d.get("atualizado", ""))
     if not novas and ultima and AGORA - ultima < timedelta(minutes=30):
         print("nada novo; sem publicar")  # economiza publicações do GitHub Pages

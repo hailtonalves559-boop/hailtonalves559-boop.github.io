@@ -183,6 +183,24 @@ body.sc .hd{box-shadow:0 8px 28px rgba(20,22,26,.07)}
 <div class="tick" aria-label="Últimas manchetes"><b><i></i>AGORA</b><div class="tkv"><div class="tkt" id="tk"></div></div></div>
 <style>.wach{display:block;background:linear-gradient(#7ed957,#3fae2a 50%,#2f9a1d 51%,#3aa827);border-bottom:1px solid #23780f;color:#fff;text-decoration:none;text-shadow:0 -1px 0 rgba(0,0,0,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}.wach div{max-width:1180px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:10px;font:bold .8125rem/1.2 Verdana,sans-serif}.wach svg{width:22px;height:22px;flex:none}.wach span{margin-left:auto;flex:none;background:#fff;color:#2f9a1d;text-shadow:none;border-radius:6px;padding:5px 10px;font-size:.75rem;box-shadow:0 1px 2px rgba(0,0,0,.25)}</style>
 <a class="wach" href="https://whatsapp.com/channel/0029VbEqi3Y84OmAfFalbF0l" target="_blank" rel="noopener"><div><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Receba as notícias no seu WhatsApp<span>Seguir canal</span></div></a>
+<style>
+.urg{max-width:1180px;margin:12px auto 0;padding:0 12px}
+.urg .uh{display:flex;align-items:center;gap:10px;background:linear-gradient(#f0574a,#c8281c 50%,#b51f14 51%,#c92c20);border:1px solid #8a1810;border-radius:8px 8px 0 0;padding:8px 12px;color:#fff;font:bold 1rem "Trebuchet MS",Verdana,sans-serif;text-shadow:0 -1px 0 rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.urg .uh i{width:10px;height:10px;border-radius:50%;background:#fff;animation:pisca 1s infinite;flex:none}
+@media(max-width:520px){.urg .uh small{display:none}}.urg .uh{white-space:nowrap}.urg .uh small{margin-left:auto;font:.7rem Verdana,sans-serif;opacity:.9}
+.urg ul{list-style:none;margin:0;padding:4px 12px;background:#fff8f7;border:1px solid #e3a59f;border-top:0;border-radius:0 0 8px 8px}
+.urg li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px 8px;padding:9px 0;border-bottom:1px dotted #e3a59f}
+.urg li:last-child{border:0}
+.urg time{font:bold .75rem Verdana,sans-serif;color:#b51f14;padding-top:2px}
+.urg a{font:bold .875rem/1.35 Verdana,sans-serif;color:#7a1109;text-decoration:none}
+.urg a:hover{text-decoration:underline}
+.urg li span{grid-column:2;font:.7rem Verdana,sans-serif;color:#7d5b57}
+.urg .nv{display:inline-block;background:#c8281c;color:#fff;font:bold 9px Verdana;letter-spacing:.05em;padding:2px 5px;border-radius:3px;margin-right:6px;vertical-align:2px}
+.chip.urgc{text-decoration:none;color:#fff;background:linear-gradient(#f0574a,#c8281c 50%,#b51f14 51%,#c92c20);border-color:#8a1810;text-shadow:0 -1px 0 rgba(0,0,0,.3);display:inline-flex;align-items:center}
+@keyframes pisca{50%{opacity:.2}}
+</style>
+<section class="urg" id="urg" hidden aria-label="Urgente"><div class="uh"><i></i>URGENTE · Brasil e mundo<small id="urgQ"></small></div><ul id="urgL"></ul></section>
+
 
 <style>
 .hoje{margin-top:18px;position:relative}
@@ -692,7 +710,7 @@ mark{background:#ffe1cf;color:inherit;border-radius:3px;padding:0 2px}
       <li><a href="#servicos" data-close><span data-icn="sun"></span>Tempo, ônibus e farmácias</a></li>
       <li><a href="#festa" data-close><span data-icn="cal"></span>Agenda e aniversário</a></li>
       <li><a href="#envie" data-close><span data-icn="chat"></span>Envie sua notícia</a></li>
-      <li><a href="#aovivo" data-close><span data-icn="eye"></span>🔴 Ao vivo</a></li><li><a href="#baixar" data-close><span data-icn="eye"></span>Baixar o app</a></li><li><a href="https://www.instagram.com/noticiariooeirense/" target="_blank" rel="noopener"><span data-icn="eye"></span>Instagram</a></li><li><a href="https://whatsapp.com/channel/0029VbEqi3Y84OmAfFalbF0l" target="_blank" rel="noopener"><span data-icn="eye"></span>Canal no WhatsApp</a></li><li><a href="#sobre" data-close><span data-icn="eye"></span>Quem somos</a></li>
+      <li><a href="#urg" data-close><span data-icn="eye"></span>🚨 Urgente</a></li><li><a href="#aovivo" data-close><span data-icn="eye"></span>🔴 Ao vivo</a></li><li><a href="#baixar" data-close><span data-icn="eye"></span>Baixar o app</a></li><li><a href="https://www.instagram.com/noticiariooeirense/" target="_blank" rel="noopener"><span data-icn="eye"></span>Instagram</a></li><li><a href="https://whatsapp.com/channel/0029VbEqi3Y84OmAfFalbF0l" target="_blank" rel="noopener"><span data-icn="eye"></span>Canal no WhatsApp</a></li><li><a href="#sobre" data-close><span data-icn="eye"></span>Quem somos</a></li>
     </ul>
     <h4>Tamanho do texto</h4>
     <div class="fsz"><button type="button" data-fs="0" aria-pressed="true">A normal</button><button type="button" data-fs="1" aria-pressed="false" style="font-size:1.1rem">A maior</button></div>
@@ -1451,6 +1469,7 @@ const ago=n=>{const x=dd(n);if(isNaN(x))return"";return x<=0?(n.h?`Hoje, ${n.h}`
 const sAgo=n=>{const x=dd(n);return x<=0?(n.h||"Hoje"):x===1?"Ontem":ddmm(n.d)};
 const byNew=(a,b)=>String(b.d).localeCompare(String(a.d))||tmin(b.h)-tmin(a.h)||(+a.id||0)-(+b.id||0);
 const N=(Array.isArray(D.noticias)?D.noticias:[]).filter(n=>n&&n.t&&n.d).sort(byNew);
+const U=(Array.isArray(D.urgente)?D.urgente:[]).filter(u=>u&&u.t&&okU(u.u)&&Date.now()-Date.parse(u.dt)<864e5);
 N.forEach((n,i)=>{if(n.id==null)n.id="x"+i});
 const AG=(Array.isArray(D.agenda)?D.agenda:[]).filter(a=>Array.isArray(a)&&a.length>=3);
 const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
@@ -1629,7 +1648,7 @@ function renderPills(){const o=[];
 /* editorias */
 let sec="Tudo";
 function renderChips(){const cnt=s=>s==="Tudo"?N.length:N.filter(x=>x.c===s).length;const list=SECS.filter(s=>s==="Tudo"||cnt(s));
- $("#chips").innerHTML=list.map(s=>`<button class="chip" type="button" data-s="${esc(s)}" aria-pressed="${s===sec}" style="--c:${s==="Tudo"?"#14161a":cc(s)}">${s==="Tudo"?"":"<i></i>"}${esc(s)}</button>`).join("");
+ $("#chips").innerHTML=(U.length?'<a class="chip urgc" href="#urg">🚨 Urgente</a>':"")+list.map(s=>`<button class="chip" type="button" data-s="${esc(s)}" aria-pressed="${s===sec}" style="--c:${s==="Tudo"?"#14161a":cc(s)}">${s==="Tudo"?"":"<i></i>"}${esc(s)}</button>`).join("");
  $("#mSecs").innerHTML=list.map(s=>`<li><button type="button" data-s="${esc(s)}" data-close style="--c:${s==="Tudo"?"#14161a":cc(s)}"><i></i>${s==="Tudo"?"Todas as notícias":esc(s)}<span class="n">${cnt(s)}</span></button></li>`).join("");
  $("#fSecs").innerHTML=list.filter(s=>s!=="Tudo").map(s=>`<li><a href="#${slug(s)}">${esc(s)}</a></li>`).join("")}
 function setSec(s,scroll){sec=SECS.includes(s)&&(s==="Tudo"||N.some(n=>n.c===s))?s:"Tudo";$$("#chips .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===sec)));const f=sec!=="Tudo";document.body.classList.toggle("filt",f);
@@ -1729,6 +1748,11 @@ $("#instT").innerHTML=isIOS?`No Safari, toque em ${shareI} Compartilhar e depois
 const showInst=()=>{if(DIP){DIP.prompt();DIP=null;return}$("#inst").classList.add("on")};
 $("#instX").addEventListener("click",()=>{$("#inst").classList.remove("on");store.set("no-inst",1)});
 if(!INFRAME&&!standalone&&!store.get("no-inst",0)&&/Mobi|iPhone|Android/.test(navigator.userAgent))setTimeout(()=>{if(!store.get("no-inst",0)){store.set("no-inst",1);showInst()}},25000);
+
+/* urgente */
+if(U.length){const hh=x=>{const d=new Date(x);return String(d.getHours()).padStart(2,"0")+"h"+String(d.getMinutes()).padStart(2,"0")};
+ $("#urgL").innerHTML=U.slice(0,6).map(u=>`<li><time>${hh(u.dt)}</time><a href="${esc(u.u)}" target="_blank" rel="noopener">${Date.now()-Date.parse(u.dt)<108e5?'<b class="nv">AGORA</b>':""}${esc(u.t)}</a><span>${esc(u.f)}</span></li>`).join("");
+ $("#urgQ").textContent=U.length+(U.length>1?" alertas nas últimas 24h":" alerta nas últimas 24h");$("#urg").hidden=false}
 
 /* baixar app */
 const UA=navigator.userAgent,OS=/iPhone|iPad|iPod|Android/.test(UA)?"cel":/Windows/.test(UA)?"win":/Macintosh|Mac OS X/.test(UA)?"mac":/Linux|CrOS/.test(UA)?"linux":"";
