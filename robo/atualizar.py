@@ -298,10 +298,16 @@ def main():
     novas = atualizar_noticias(d)
     atualizar_tempo(d)
     gravar_voz(d)
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import paginas
+        paginas.gerar(d)
+    except Exception as e:
+        print("páginas falharam:", e, file=sys.stderr)
     d.pop("gh_erro", None)
     d["atualizado"] = AGORA.strftime("%Y-%m-%dT%H:%M:00-03:00")
     json.dump(d, open(ARQ, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    if novas:
+    if False:
         open(os.path.join(RAIZ, "sitemap.xml"), "w", encoding="utf-8").write(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f' <url><loc>https://hailtonalves559-boop.github.io/</loc><lastmod>{AGORA.strftime("%Y-%m-%dT%H:%M:00-03:00")}</lastmod>'
