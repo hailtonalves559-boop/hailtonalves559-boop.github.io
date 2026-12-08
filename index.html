@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noticiário Oeirense</title>
+<title>Noticiário Oeirense | Notícias de Oeiras, Piauí</title>
 <meta name="claude:search" content="Portal de notícias local no estilo de grande jornal, com manchete, últimas notícias, editorias filtráveis, busca, agenda da cidade, serviços (tempo, ônibus, farmácias, concursos, notas de falecimento), formulário para o leitor enviar notícias e resumo do dia gerado por IA. Cada matéria leva à fonte original. Parece a capa de um portal como UOL ou Folha, em versão de cidade.">
+<meta name="google-site-verification" content="iJagwTgVXLtp_YF_FjCBipVL6jM3oCk4RqjAR9ahzXU">
+<meta name="description" content="Noticiário Oeirense: notícias de Oeiras, Piauí, atualizadas ao longo do dia. Cidade, política, polícia, educação, cultura, esporte, previsão do tempo, ônibus, farmácias e agenda.">
+<meta property="og:title" content="Noticiário Oeirense: notícias de Oeiras (PI)">
+<meta property="og:description" content="O que acontece em Oeiras e na região, atualizado ao longo do dia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://hailtonalves559-boop.github.io/">
+<link rel="canonical" href="https://hailtonalves559-boop.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700;6..72,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -171,9 +179,9 @@ aside h2 i{width:9px;height:9px;border-radius:50%;background:var(--red);animatio
       <h2><i></i>Últimas</h2>
       <ul class="feed" id="feed"></ul>
 
-      <div class="box">
-        <h3>Amanhã é feriado municipal</h3>
-        <p>Terça, 8 de dezembro: Imaculada Conceição. Confira o funcionamento de órgãos e comércio.</p>
+      <div class="box" id="fer">
+        <h3 id="ferT">Feriado em Oeiras</h3>
+        <p id="ferP">Confira o funcionamento de órgãos e comércio.</p>
       </div>
 
       <div class="box">
@@ -328,8 +336,80 @@ footer a{color:var(--ink);text-decoration:underline}
 <!-- DADOS:INICIO -->
 <script id="dados" type="application/json">
 {
-"atualizado": "2026-12-07T21:50:00-03:00",
+"atualizado": "2026-12-08T08:08:00-03:00",
 "noticias": [
+{
+"c": "Polícia",
+"lo": 0,
+"d": "2026-12-07",
+"h": "15h06",
+"t": "Motociclista suspeito de tráfico é levado à delegacia após abordagem em Francinópolis",
+"s": "A PM encontrou com ele substâncias parecidas com maconha e crack, além de celular e dinheiro, depois de uma queda da moto durante a abordagem na PI-224, na zona rural.",
+"f": "Portal Integração",
+"u": "https://portalintegracao.com.br/motociclista-e-detido-com-suspeita-de-trafico-em-francinopolis/",
+"k": "court",
+"id": 26
+},
+{
+"c": "Região",
+"lo": 0,
+"d": "2026-12-07",
+"h": "14h28",
+"t": "Teto de supermercado desaba em São José do Peixe e dono é retirado dos escombros",
+"s": "O comerciante ficou preso após o desabamento, mas foi resgatado sem ferimentos; a causa ainda não foi informada.",
+"f": "Portal Integração",
+"u": "https://portalintegracao.com.br/dono-de-supermercado-e-resgatado-apos-desabamento-em-sao-jose-do-peixe/",
+"k": "build",
+"id": 27
+},
+{
+"c": "Economia",
+"lo": 1,
+"d": "2026-12-07",
+"h": "14h19",
+"t": "Armazém Paraíba abre em horário especial nesta terça em Oeiras",
+"s": "A loja atende das 8h ao meio-dia de 8 de dezembro para quem quer adiantar as compras de Natal.",
+"f": "Portal Integração",
+"u": "https://portalintegracao.com.br/armazem-paraiba-de-oeiras-funcionara-das-8h-as-12h-nesta-terca/",
+"k": "procon",
+"id": 28
+},
+{
+"c": "Região",
+"lo": 0,
+"d": "2026-12-07",
+"h": "13h21",
+"t": "Iluminação de Natal muda o visual da Praça de Eventos de Colônia do Piauí",
+"s": "A cidade vizinha ganhou decoração natalina na praça, que virou ponto de visita das famílias.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/luzes-natalinas-transformam-praca-de-eventos-de-colonia-do-piaui-em-cenario-de-magia-e-emocao-89257.html",
+"k": "praca",
+"id": 17
+},
+{
+"c": "Esporte",
+"lo": 1,
+"d": "2026-12-07",
+"h": "11h13",
+"t": "Oeirense Israel Júnior conquista dois ouros e um bronze nos Jogos Escolares Sul-Americanos, no Equador",
+"s": "Atleta de Oeiras volta da competição com três medalhas.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/oeirense-israel-junior-conquista-dois-ouros-e-um-bronze-nos-jogos-escolares-sul-americanos-no-equador-89256.html",
+"k": "sport",
+"id": 3
+},
+{
+"c": "Polícia",
+"lo": 0,
+"d": "2026-12-07",
+"h": "10h45",
+"t": "Suspeito de fraudar concurso da PM do Piauí é preso na rodoviária de Teresina",
+"s": "Segundo a polícia, ele teria feito a prova no lugar de outro candidato; a prisão faz parte da Operação Hexágono e a investigação continua.",
+"f": "Portal Integração",
+"u": "https://portalintegracao.com.br/homem-e-preso-apos-suposta-fraude-no-concurso-da-pm-do-pi/",
+"k": "court",
+"id": 29
+},
 {
 "c": "Política",
 "lo": 1,
@@ -356,15 +436,27 @@ footer a{color:var(--ink);text-decoration:underline}
 },
 {
 "c": "Esporte",
-"lo": 1,
-"d": "2026-12-07",
-"h": "11h13",
-"t": "Oeirense Israel Júnior conquista dois ouros e um bronze nos Jogos Escolares Sul-Americanos, no Equador",
-"s": "Atleta de Oeiras volta da competição com três medalhas.",
+"lo": 0,
+"d": "2026-12-06",
+"h": "11h07",
+"t": "Colônia do Piauí encerra mais uma edição do Campeonato Estudantil Maurício Tapeti",
+"s": "Torneio entre estudantes chegou ao fim no município vizinho.",
 "f": "Mural da Vila",
-"u": "https://www.muraldavila.com.br/noticias/oeirense-israel-junior-conquista-dois-ouros-e-um-bronze-nos-jogos-escolares-sul-americanos-no-equador-89256.html",
+"u": "https://www.muraldavila.com.br/noticias/campeonato-estudantil-mauricio-tapeti-encerra-mais-uma-edicao-em-colonia-do-piaui-89255.html",
 "k": "sport",
-"id": 3
+"id": 18
+},
+{
+"c": "Educação",
+"lo": 1,
+"d": "2026-12-06",
+"h": "10h53",
+"t": "Alunos de escola municipal conhecem o patrimônio histórico de Oeiras em passeio educativo",
+"s": "Estudantes da Escola Municipal Inácio Vieira de Sá visitaram pontos históricos da cidade.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/alunos-da-escola-municipal-inacio-vieira-de-sa-conhecem-patrimonio-historico-de-oeiras-durante-passeio-educativo-89254.html",
+"k": "heritage",
+"id": 13
 },
 {
 "c": "Polícia",
@@ -391,6 +483,42 @@ footer a{color:var(--ink);text-decoration:underline}
 "id": 5
 },
 {
+"c": "Cultura",
+"lo": 1,
+"d": "2026-12-05",
+"h": "15h50",
+"t": "Colégio Paulo Freire celebra 34 anos com o espetáculo (RE)VIVER na XXIX Mostra Cultural",
+"s": "Escola comemorou o aniversário com apresentação dos alunos.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/colegio-paulo-freire-celebra-34-anos-de-historia-com-espetaculo-reviver-na-xxix-mostra-cultural-89252.html",
+"k": "stage",
+"id": 14
+},
+{
+"c": "Região",
+"lo": 0,
+"d": "2026-12-05",
+"h": "10h43",
+"t": "Povoado Luís, em São Miguel do Fidalgo, recebe curso de doces, salgados, pães e bolos",
+"s": "Moradores da zona rural tiveram aulas de produção de alimentos para gerar renda.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/curso-de-producao-de-doces-salgados-paes-e-bolos-leva-qualificacao-profissional-ao-povoado-luis-em-sao-miguel-do-fidalgo-89251.html",
+"k": "school",
+"id": 19
+},
+{
+"c": "Polícia",
+"lo": 0,
+"d": "2026-12-05",
+"h": "09h58",
+"t": "Suspeito de matar cadela a pauladas é levado à delegacia em Pio IX",
+"s": "Após denúncia, a PM localizou o idoso na zona rural, que admitiu o ato; os policiais também recolheram uma espingarda artesanal e material para munição.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/seguranca/idoso-de-73-anos-confessa-ter-matado-cadela-a-pauladas-na-zona-rural-de-pio-ix",
+"k": "court",
+"id": 23
+},
+{
 "c": "Cidade",
 "lo": 1,
 "d": "2026-12-05",
@@ -401,30 +529,6 @@ footer a{color:var(--ink);text-decoration:underline}
 "u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/05-12-2026/prefeitura-de-oeiras-executa-melhorias-no-acude-municipal-tanque-velho",
 "k": "water",
 "id": 6
-},
-{
-"c": "Cidade",
-"lo": 1,
-"d": "2026-12-04",
-"h": "",
-"t": "Procon de Oeiras alinha fiscalização com o Procon do MPPI em Teresina",
-"s": "Encontro tratou de fiscalização e educação para o consumo.",
-"f": "Prefeitura de Oeiras",
-"u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/04-12-2026/procon-oeiras-se-reune-no-procon-do-mppi-para-fortalecer-atuacao-no-municipio",
-"k": "procon",
-"id": 7
-},
-{
-"c": "Educação",
-"lo": 1,
-"d": "2026-12-04",
-"h": "",
-"t": "Aluna do 5º ano conquista 3º lugar em Poesia no Prêmio MPT na Escola",
-"s": "Estudante é da Escola Anna Júlia Monte Veloso, da rede municipal.",
-"f": "Prefeitura de Oeiras",
-"u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/04-12-2026/aluna-da-rede-municipal-de-oeiras-conquista-3-lugar-no-premio-mpt-na-escola",
-"k": "poem",
-"id": 8
 },
 {
 "c": "Região",
@@ -451,54 +555,6 @@ footer a{color:var(--ink);text-decoration:underline}
 "id": 10
 },
 {
-"c": "Economia",
-"lo": 0,
-"d": "2026-12-04",
-"h": "",
-"t": "Piauí terá mais de R$ 1,7 bilhão em investimentos após primeiro leilão de baterias do país",
-"s": "Projetos de armazenamento de energia vencedores ficam no estado.",
-"f": "O Oeirense",
-"u": "https://ooeirense.com.br/infraestrutura/piaui-tera-mais-de-r-17-bilhao-em-investimentos-apos-primeiro-leilao-de-baterias-do-pais",
-"k": "energy",
-"id": 11
-},
-{
-"c": "Educação",
-"lo": 0,
-"d": "2026-12-04",
-"h": "",
-"t": "Beneficiários do Bolsa Família com ensino médio ou superior dobram em dez anos no Piauí",
-"s": "Dado mostra avanço da escolaridade entre famílias atendidas.",
-"f": "O Oeirense",
-"u": "https://ooeirense.com.br/educacao/beneficiarios-do-bolsa-familia-com-ensino-medio-ou-superior-dobram-em-dez-anos-no-piaui",
-"k": "school",
-"id": 12
-},
-{
-"c": "Educação",
-"lo": 1,
-"d": "2026-12-06",
-"h": "10h53",
-"t": "Alunos de escola municipal conhecem o patrimônio histórico de Oeiras em passeio educativo",
-"s": "Estudantes da Escola Municipal Inácio Vieira de Sá visitaram pontos históricos da cidade.",
-"f": "Mural da Vila",
-"u": "https://www.muraldavila.com.br/noticias/alunos-da-escola-municipal-inacio-vieira-de-sa-conhecem-patrimonio-historico-de-oeiras-durante-passeio-educativo-89254.html",
-"k": "heritage",
-"id": 13
-},
-{
-"c": "Cultura",
-"lo": 1,
-"d": "2026-12-05",
-"h": "15h50",
-"t": "Colégio Paulo Freire celebra 34 anos com o espetáculo (RE)VIVER na XXIX Mostra Cultural",
-"s": "Escola comemorou o aniversário com apresentação dos alunos.",
-"f": "Mural da Vila",
-"u": "https://www.muraldavila.com.br/noticias/colegio-paulo-freire-celebra-34-anos-de-historia-com-espetaculo-reviver-na-xxix-mostra-cultural-89252.html",
-"k": "stage",
-"id": 14
-},
-{
 "c": "Cultura",
 "lo": 1,
 "d": "2026-12-04",
@@ -511,46 +567,42 @@ footer a{color:var(--ink);text-decoration:underline}
 "id": 15
 },
 {
-"c": "Educação",
+"c": "Polícia",
 "lo": 1,
-"d": "2026-12-03",
-"h": "17h14",
-"t": "Estudantes do CETI Rocha Neto fazem intercâmbio científico no Rio de Janeiro",
-"s": "Viagem faz parte do programa estadual Do Piauí Para o Mundo.",
-"f": "Mural da Vila",
-"u": "https://www.muraldavila.com.br/noticias/estudantes-do-ceti-rocha-neto-participam-de-intercambio-cientifico-no-rio-de-janeiro-pelo-programa-do-piaui-para-o-mundo-89246.html",
-"k": "school",
-"id": 16
+"d": "2026-12-04",
+"h": "16h40",
+"t": "PM reforça o policiamento em Oeiras durante todo o mês de dezembro",
+"s": "O 14º Batalhão lançou a Operação Boas Festas 2026, com mais presença policial na cidade e em municípios vizinhos no período de compras, viagens e festas de fim de ano.",
+"f": "Portal Integração",
+"u": "https://portalintegracao.com.br/14o-bpm-reforca-policiamento-em-oeiras-durante-dezembro/",
+"k": "praca",
+"id": 22
 }
 ],
 "agenda": [
 [
-"2026-12-08",
+"08",
+"dez",
 "Feriado municipal",
 "Imaculada Conceição"
 ],
 [
-"2026-12-25",
+"25",
+"dez",
 "Festividades de Natal",
-"Show de Davi Sacer, horário a confirmar"
+"Show gospel de Davi Sacer, horário a confirmar"
 ],
 [
-"2026-12-26",
+"26",
+"dez",
 "Aniversário de Oeiras",
-"Feriado municipal. Atrações anunciadas: Toca do Vale, Iguinho e Lulinha"
+"Feriado municipal. Inauguração do Centro Comercial Antônio Carlos Valentim e shows de Toca do Vale e Iguinho e Lulinha"
 ]
 ],
 "tempo": {
 "fonte": "Climatempo",
 "u": "https://www.climatempo.com.br/previsao-do-tempo/15-dias/cidade/2669/oeiras-pi",
 "dias": [
-[
-"2026-12-07",
-24,
-39,
-"Sol com muitas nuvens",
-0
-],
 [
 "2026-12-08",
 24,
@@ -578,6 +630,13 @@ footer a{color:var(--ink);text-decoration:underline}
 39,
 "Sol, pancadas de chuva e trovoadas",
 49
+],
+[
+"2026-12-12",
+25,
+37,
+"Sol com muitas nuvens",
+0
 ]
 ]
 },
@@ -655,6 +714,10 @@ footer a{color:var(--ink);text-decoration:underline}
 [
 "Prefeitura de Oeiras",
 "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticias"
+],
+[
+"Portal Integração",
+"https://portalintegracao.com.br/"
 ],
 [
 "Climatempo",
@@ -756,6 +819,7 @@ tw.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
 const fwa=document.getElementById("fwa");if(!WHATS){fwa.textContent="Enviar pelo WhatsApp (em breve)";fwa.disabled=true;fwa.style.opacity=".55";fwa.style.cursor="default"}
 document.getElementById("frm").addEventListener("submit",e=>{e.preventDefault();if(!ftx.value.trim()){ftx.focus();return}if(!WHATS)return;const a=document.createElement("a");a.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg());a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();fok.textContent="Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar."});
 document.getElementById("fcp").addEventListener("click",async()=>{if(!ftx.value.trim()){ftx.focus();fok.textContent="Escreva o que aconteceu primeiro.";return}try{await navigator.clipboard.writeText(msg());fok.textContent="Mensagem copiada."}catch(e){fok.textContent="Não deu para copiar automaticamente. Selecione o texto acima e copie."}});
+try{const MO=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];const box=document.getElementById("fer");const hit=AG.map(a=>{const mi=MO.indexOf(String(a[1]).slice(0,3).toLowerCase());return {a,mi,x:Math.round((new Date(base.getFullYear(),mi,+a[0])-base)/864e5)}}).filter(o=>o.mi>=0&&/feriado/i.test(o.a[2]+" "+o.a[3])).find(o=>o.x>=0&&o.x<=1);if(hit){document.getElementById("ferT").textContent=hit.x==0?"Hoje é feriado em Oeiras":"Amanhã é feriado em Oeiras";document.getElementById("ferP").textContent=(/feriado/i.test(hit.a[2])?hit.a[3]:hit.a[2])+". Confira o funcionamento de órgãos e comércio."}else box.hidden=true}catch(e){}
 reveal();
 (typeof claude!=="undefined"&&claude.use?claude.use("sample"):Promise.resolve(null)).then(sample=>{
   if(!sample)return;const box=document.getElementById("ai"),out=document.getElementById("aiOut"),btn=document.getElementById("aiBtn");box.hidden=false;
