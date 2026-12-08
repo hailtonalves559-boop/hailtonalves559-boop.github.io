@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-08T18:09:00-03:00",
+ "atualizado": "2026-12-08T18:48:00-03:00",
  "noticias": [
   {
    "c": "Educação",
@@ -562,11 +562,25 @@
  "voz_t": "7f1b69688e",
  "urgente": [
   {
+   "t": "Turcos são resgatados após explosão em mina deixar 60 pessoas presas",
+   "s": "Um dos mineiros faleceu posteriormente no hospital; imagens mostram trabalhadores saindo do local com as roupas cobertas de fuligem, sendo que alguns pareciam visivelmente abalados",
+   "u": "https://www.cnnbrasil.com.br/internacional/turcos-sao-resgatados-apos-explosao-em-mina-deixar-60-pessoas-presas/",
+   "f": "CNN Brasil",
+   "dt": "2026-12-08T18:38:00-03:00"
+  },
+  {
    "t": "Deslizamento deixa 34 desalojados e interdita rodovia em Barra Mansa",
    "s": "Deslizamento deixa 34 desalojados e interdita rodovia em Barra Mansa FOTO Drone: Leandro Araújo Um deslizamento de terra deixou 34 pessoas desalojadas em Barra Mansa (RJ).",
    "u": "https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/08/deslizamento-deixa-34-desalojados-e-interdita-rodovia-em-barra-mansa.ghtml",
    "f": "g1",
    "dt": "2026-12-08T17:50:00-03:00"
+  },
+  {
+   "t": "Única sobrevivente de acidente com 4 mortes em PE dá primeiros passos após cirurgias; VÍDEO",
+   "s": "Única sobrevivente de acidente com 4 mortes em PE dá primeiros passos após cirurgias A única sobrevivente do acidente que deixou quatro mortos em Ipojuca, no Litoral Sul de...",
+   "u": "https://g1.globo.com/al/alagoas/noticia/2026/12/08/unica-sobrevivente-de-acidente-com-4-mortes-em-pe-da-primeiros-passos-apos-cirurgias-video.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T16:52:00-03:00"
   }
  ]
 }
