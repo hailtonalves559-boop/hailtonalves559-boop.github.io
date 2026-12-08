@@ -26,18 +26,6 @@
    "id": 32
   },
   {
-   "c": "Política",
-   "lo": 1,
-   "d": "2026-12-07",
-   "h": "15h49",
-   "t": "Justiça aprova progressão de regime do ex-jogador Robinho",
-   "s": "Portal Integração – Notícias de Oeiras, Sul do Piauí e Região Justiça aprova progressão de regime do ex-jogador Robinho A Justiça autorizou, neste domingo (6), a progressão de Robinho do regime fechado para o semiaberto.",
-   "f": "Portal Integração",
-   "u": "https://portalintegracao.com.br/justica-aprova-progressao-de-regime-do-ex-jogador-robinho/",
-   "k": "court",
-   "id": 35
-  },
-  {
    "c": "Polícia",
    "lo": 0,
    "d": "2026-12-07",
@@ -86,18 +74,6 @@
    "id": 17
   },
   {
-   "c": "Política",
-   "lo": 1,
-   "d": "2026-12-07",
-   "h": "11h43",
-   "t": "Republicanos negociam restrições à ofensiva dos EUA no Irã",
-   "s": "Portal Integração – Notícias de Oeiras, Sul do Piauí e Região Republicanos negociam restrições à ofensiva dos EUA no Irã Líderes do Partido Republicano negociam com democratas e representantes da Casa Branca um acordo para...",
-   "f": "Portal Integração",
-   "u": "https://portalintegracao.com.br/244944-2/",
-   "k": "court",
-   "id": 36
-  },
-  {
    "c": "Esporte",
    "lo": 1,
    "d": "2026-12-07",
@@ -108,18 +84,6 @@
    "u": "https://www.muraldavila.com.br/noticias/oeirense-israel-junior-conquista-dois-ouros-e-um-bronze-nos-jogos-escolares-sul-americanos-no-equador-89256.html",
    "k": "sport",
    "id": 3
-  },
-  {
-   "c": "Polícia",
-   "lo": 1,
-   "d": "2026-12-07",
-   "h": "11h03",
-   "t": "Suspeitos de planejar sequestro de Mbappé são presos na França",
-   "s": "Portal Integração – Notícias de Oeiras, Sul do Piauí e Região Suspeitos de planejar sequestro de Mbappé são presos na França A polícia francesa prendeu seis jovens, com idades entre 15 e 18 anos, suspeitos de integrar um grupo...",
-   "f": "Portal Integração",
-   "u": "https://portalintegracao.com.br/suspeitos-de-planejar-sequestro-de-mbappe-sao-presos-na-franca/",
-   "k": "police",
-   "id": 37
   },
   {
    "c": "Polícia",
@@ -163,7 +127,7 @@
    "d": "2026-12-07",
    "h": "09h41",
    "t": "PM encontra mulher ferida e prende homem em Santana do Piauí",
-   "s": "Portal Integração – Notícias de Oeiras, Sul do Piauí e Região PM encontra mulher ferida e prende homem em Santana do Piauí Um pedido de socorro feito pelo WhatsApp mobilizou a Polícia Militar de Santana do Piauí na noite de...",
+   "s": "Um pedido de socorro feito pelo WhatsApp mobilizou a Polícia Militar de Santana do Piauí durante a noite.",
    "f": "Portal Integração",
    "u": "https://portalintegracao.com.br/pm-encontra-mulher-ferida-e-prende-homem-em-santana-do-piaui/",
    "k": "police",
@@ -219,18 +183,6 @@
    "id": 13
   },
   {
-   "c": "Cidade",
-   "lo": 1,
-   "d": "2026-12-06",
-   "h": "10h04",
-   "t": "Homem morre após sofrer queda de moto em frente à Praça Assis Carvalho, em Oeiras",
-   "s": "Vítima sofreu traumatismo craniano e recebeu atendimento da equipe de Suporte Avançado do SAMU, que realizou manobras de reanimação.",
-   "f": "Mural da Vila",
-   "u": "https://www.muraldavila.com.br/noticias/homem-morre-apos-sofrer-queda-de-moto-em-frente-a-praca-assis-carvalho-em-oeiras-89253.html",
-   "k": "build",
-   "id": 41
-  },
-  {
    "c": "Polícia",
    "lo": 1,
    "d": "2026-12-06",
@@ -253,18 +205,6 @@
    "u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/06-12-2026/semeart-2026-leva-musica-teatro-e-literatura-as-escolas-municipais-de-oeiras",
    "k": "stage",
    "id": 5
-  },
-  {
-   "c": "Saúde",
-   "lo": 0,
-   "d": "2026-12-05",
-   "h": "19h38",
-   "t": "Menina haitiana faz cirurgia reconstrutiva pelo SUS em Campinas após buscar tratamento em vários países",
-   "s": "Miscarline nasceu com fissura bilateral nos lábios e no céu da boca e chegou ao Brasil perto dos 5 anos. O Hospital Sobrapar realiza cerca de 1,2 mil cirurgias e 62 mil atendimentos multidisciplinares por ano pelo SUS.",
-   "f": "O Oeirense",
-   "u": "https://ooeirense.com.br/saude/menina-haitiana-faz-cirurgia-reconstrutiva-pelo-sus-em-campinas-apos-buscar-tratamento-em-varios-paises",
-   "k": "health",
-   "id": 39
   },
   {
    "c": "Economia",
@@ -397,18 +337,6 @@
    "u": "https://www.muraldavila.com.br/noticias/regularizacao-fundiaria-avanca-em-oeiras-e-contempla-imoveis-de-12-bairros-89245.html",
    "k": "build",
    "id": 45
-  },
-  {
-   "c": "Região",
-   "lo": 0,
-   "d": "2026-12-01",
-   "h": "18h29",
-   "t": "Quarta do Desconto na Machado Carnes: ofertas imperdíveis só nesta quarta!",
-   "s": "Aproveite as ofertas irresistíveis desta quarta-feira e economize de verdade",
-   "f": "Mural da Vila",
-   "u": "https://www.muraldavila.com.br/noticias/quarta-do-desconto-na-machado-carnes-ofertas-imperdiveis-so-nesta-quarta-89234.html",
-   "k": "build",
-   "id": 40
   },
   {
    "c": "Educação",

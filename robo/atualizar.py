@@ -36,6 +36,7 @@ def limpar(s):
     s = re.sub(r"<[^>]+>", " ", html.unescape(s or ""))
     s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r"\s*(O post|A postagem) .* apareceu primeiro em .*$", "", s)
+    s = re.sub(r"^Portal Integra..o\s*[–-]\s*Not.cias de Oeiras, Sul do Piau. e Regi.o\s*", "", s)
     return s
 
 
@@ -171,6 +172,20 @@ FONTES = [
 LOCAIS = {"O Oeirense", "Mural da Vila", "Prefeitura de Oeiras"}
 
 
+ANUNCIO = ["oferta", "desconto", "promocao", "imperdive", "aproveite", "patrocinad", "publieditorial", "sorteio de premios"]
+
+
+def palavras(t):
+    return {w for w in re.findall(r"[a-z0-9]+", sem_acento(t)) if len(w) > 3}
+
+
+def parecida(t, titulos):
+    a = palavras(t)
+    if not a:
+        return False
+    return any(len(a & b) / max(1, min(len(a), len(b))) >= 0.6 for b in titulos)
+
+
 def chave_url(u):
     return re.sub(r"^https?://(www\.)?", "", u).rstrip("/").lower()
 
@@ -178,6 +193,7 @@ def chave_url(u):
 def atualizar_noticias(d):
     lista = d.get("noticias", [])
     conhecidas = {chave_url(n["u"]) for n in lista}
+    titulos = [palavras(n["t"]) for n in lista]
     prox = max([n.get("id", 0) for n in lista] + [0]) + 1
     novas, lidas = [], 0
     for f in FONTES:
@@ -192,6 +208,10 @@ def atualizar_noticias(d):
                 continue
             conhecidas.add(k)
             t, s, dt = it.get("t", ""), it.get("s", ""), it.get("dt")
+            if t and (not regional(t) or parecida(t, titulos)):
+                continue
+            if s and (len(s) < 60 or sem_acento(s).startswith(sem_acento(t)[:40])):
+                s = ""
             if (not t or not s or not dt) and lidas < MAX_NOVAS:
                 lidas += 1
                 try:
@@ -207,8 +227,11 @@ def atualizar_noticias(d):
                 dt = datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)), tzinfo=TZ) if m else AGORA
             if dt < AGORA - timedelta(days=DIAS):
                 continue
-            if it["f"] not in LOCAIS and not regional(t + " " + s):
+            if not regional(t + " " + s) or parecida(t, titulos):
                 continue
+            if any(x in sem_acento(t + " " + s) for x in ANUNCIO):
+                continue
+            titulos.append(palavras(t))
             cat, kk = classificar(t, s)
             lo = 1 if "oeiras" in sem_acento(t + " " + s) else 0
             tem_hora = not (dt.hour == 0 and dt.minute == 0)
