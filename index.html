@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Noticiário Oeirense | Notícias de Oeiras, Piauí</title>
-<meta name="claude:search" content="Portal de notícias local no estilo de grande jornal, com manchete, últimas notícias, editorias filtráveis, busca, agenda da cidade, serviços (tempo, ônibus, farmácias, concursos, notas de falecimento), formulário para o leitor enviar notícias e resumo do dia gerado por IA. Cada matéria leva à fonte original. Parece a capa de um portal como UOL ou Folha, em versão de cidade.">
+<meta name="claude:search" content="Portal de notícias local de Oeiras, Piauí, no estilo de um grande portal: cenário ilustrado da cidade que muda com a hora e com a previsão do tempo, histórias do dia em tela cheia, manchete, linha do tempo das últimas, editorias coloridas, busca, tempo, ônibus com contagem para a próxima saída, farmácias, agenda com contagem regressiva e formulário para o leitor enviar notícias. Cada matéria leva à fonte original.">
 <meta name="google-site-verification" content="iJagwTgVXLtp_YF_FjCBipVL6jM3oCk4RqjAR9ahzXU">
 <meta name="description" content="Noticiário Oeirense: notícias de Oeiras, Piauí, atualizadas ao longo do dia. Cidade, política, polícia, educação, cultura, esporte, previsão do tempo, ônibus, farmácias e agenda.">
 <meta property="og:title" content="Noticiário Oeirense: notícias de Oeiras (PI)">
@@ -12,331 +12,592 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://hailtonalves559-boop.github.io/">
+<meta property="og:image" content="https://hailtonalves559-boop.github.io/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Noticiário">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="https://hailtonalves559-boop.github.io/icone.png">
+<link rel="apple-touch-icon" href="https://hailtonalves559-boop.github.io/icone.png">
 <link rel="canonical" href="https://hailtonalves559-boop.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700;6..72,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: jornal de cidade sério e rápido, como a capa de um grande portal.
-   IDEA: a primeira página impressa de um diário, com faixa "Agora" correndo no topo.
-   PICTURE: cabeçalho com a silhueta da Catedral de N. Sra. da Vitória e casario colonial.
-   COLOUR and TYPE: branco de portal, laranja sol #e8541c como marca, uma cor por editoria, vermelho urgente; Newsreader + Inter.
-   LAYOUT: faixa ao vivo, cabeçalho, editorias, manchete + secundárias, coluna de últimas, agenda, região, rodapé. */
-:root{color-scheme:light;--bg:#ffffff;--ink:#111827;--mut:#5b6472;--line:#e7e9ee;--blue:#e8541c;--field:#f6f7f9;--red:#d7261e;--soft:#f4f5f7}
+/* VOICE: portal de cidade rápido e confiável, com o calor de quem mora em Oeiras.
+   IDEA: a janela da cidade agora: um cenário de Oeiras que acompanha a hora do dia e a previsão do tempo.
+   PICTURE: Catedral de N. Sra. da Vitória, casario colorido, carnaúbas, sol ou lua, nuvens e chuva conforme o Climatempo.
+   COLOUR and TYPE: branco, tinta quase preta, laranja do sol do sertão #e8541c, uma cor por editoria; Newsreader + Inter.
+   LAYOUT: cabeçalho fixo, faixa Agora, cenário com saudação, histórias, manchete com linha do tempo, Oeiras, região, festa e agenda, serviços, envio do leitor, quem somos. */
+:root{color-scheme:light;--bg:#fff;--ink:#14161a;--ink2:#373c44;--mut:#666d78;--line:#eceef1;--soft:#f4f5f7;--brand:#e8541c;--red:#d7261e;--ok:#15803d;--gut:max(16px,4vw,env(safe-area-inset-left));--hh:112px}
 :root[data-theme]{color-scheme:light}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 14px)}
+html.big{font-size:112.5%} html.lock{overflow:hidden}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}a:hover h2,a:hover h3,a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.w{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.serif{font-family:Newsreader,Georgia,serif}
-.tag{font:700 12px/1 Inter,sans-serif;color:var(--red);letter-spacing:.02em}
-.meta{font-size:13px;color:var(--mut)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;cursor:pointer} svg{display:block}
+.w{max-width:1240px;margin:0 auto;padding-inline:var(--gut)}
+[hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.tag{font:700 .75rem/1.2 Inter,sans-serif}
+.meta{font-size:.8125rem;color:var(--mut)}
+.tw{animation:tw 2.4s ease-in-out infinite alternate} .spin{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+.drop{animation:drop 1.1s linear infinite} .bolt{animation:bolt 3.6s infinite}
+@keyframes pulse{50%{opacity:.25}} @keyframes spin{to{transform:rotate(1turn)}} @keyframes fade{from{opacity:0}} @keyframes tw{from{opacity:.25}}
+@keyframes drop{from{transform:translateY(-3px);opacity:0}40%{opacity:1}to{transform:translateY(7px);opacity:0}} @keyframes bolt{0%,86%,100%{opacity:0}88%,93%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<h1 class="sr">Noticiário Oeirense: notícias de Oeiras, Piauí</h1>
 
 <style>
-.live{background:var(--red);color:#fff;font-size:14px;display:flex;align-items:center;overflow:hidden;height:38px}
-.live b{flex:none;padding:0 14px;height:100%;display:flex;align-items:center;gap:8px;background:#a9170f;font-weight:700}
-.live b i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.track{display:flex;gap:48px;white-space:nowrap;animation:run 60s linear infinite;padding-left:24px}
-.track a{flex:none;white-space:nowrap}
-.sky .cl{animation:drift 38s linear infinite}.sky .c2{animation-duration:55s;animation-delay:-20s}
-@keyframes drift{to{transform:translateX(480px)}}
-.sky .glow{transform-box:fill-box;transform-origin:center;animation:glow 3s ease-in-out infinite}
-@keyframes glow{50%{transform:scale(1.35);opacity:.1}}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
-.lead .pic svg{animation:kb 16s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.09)}}
-.novo{display:inline-block;margin-left:6px;font:700 10px/1 Inter,sans-serif;color:#fff;background:var(--red);padding:3px 5px;border-radius:4px;vertical-align:2px;animation:pulse 1.6s infinite}
-.cd b.tk{animation:tk .4s ease}@keyframes tk{from{transform:translateY(-6px);opacity:.3}}
-.secs button{transition:color .2s,border-color .25s}.subs a,.rl a{transition:transform .25s}.subs a:hover,.rl a:hover{transform:translateY(-3px)}
-.live:hover .track{animation-play-state:paused}
-@keyframes run{to{transform:translateX(-50%)}}
+.util{font-size:.8125rem;color:var(--mut);padding-top:env(safe-area-inset-top);background:#fff}
+.util .w{display:flex;align-items:center;gap:4px 14px;min-height:36px}
+.util .r{margin-left:auto;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.ld{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;animation:pulse 1.4s infinite;flex:none}
+.util .wx{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
+.util .wx svg{width:22px;height:22px}
+@media(max-width:640px){.util .lng,.util .wx{display:none}}
+@media(min-width:641px){.util .sht{display:none}}
 </style>
-<div class="live" aria-label="Últimas manchetes"><b><i></i>AGORA</b><div class="track" id="track"></div></div>
+<div class="util"><div class="w"><span class="lng" id="uDate">Oeiras, Piauí</span><span class="sht">Oeiras · Piauí</span><span class="r"><a class="wx" id="uWx" href="#tempo"></a><span><span class="ld"></span><span id="uUpd">Atualizado hoje</span></span></span></div></div>
 
 <style>
-header{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:end;gap:24px;padding-top:22px}
-.logo{font:800 clamp(34px,6.4vw,64px)/1 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0}
-.logo span{color:var(--blue)}
-.sub{margin:8px 0 18px;color:var(--mut);font-size:15px}
-.bar{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);padding-bottom:16px}
-.bar strong{color:var(--ink)}
-.sky{width:100%;height:auto;display:block}
-@media(max-width:700px){.mast{grid-template-columns:1fr}.sky{max-height:110px;margin-top:-6px}}
+.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.8) blur(16px);backdrop-filter:saturate(1.8) blur(16px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+body.sc .hd{box-shadow:0 8px 28px rgba(20,22,26,.07)}
+.bar{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;height:58px}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;display:grid;place-items:center;transition:background .2s}
+.ib:hover{background:var(--soft)} .ib svg{width:24px;height:24px}
+.bar>.ib:last-child{justify-self:end}
+.brand{justify-self:center;display:flex;align-items:center;gap:10px;font:800 1.45rem/1 Newsreader,Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+.brand .lg{width:30px;height:30px;flex:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.brand:hover .lg{transform:rotate(-8deg) scale(1.06)}
+.brand b{color:var(--brand);font-weight:800}
+@media(min-width:900px){.bar{height:78px}.brand{font-size:2.3rem;gap:14px}.brand .lg{width:42px;height:42px}}
+@media(max-width:360px){.brand{font-size:1.22rem}.brand .lg{width:26px;height:26px}}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px var(--gut) 10px;margin:0 auto;max-width:1240px}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:1100px){.chips{justify-content:center}}
+.chip{flex:none;height:40px;padding:0 15px;border-radius:20px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.875rem;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,border-color .2s}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip:hover{border-color:#d3d7dd}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed=true] i{box-shadow:0 0 0 2px #fff}
 </style>
-<header>
-  <div class="w mast">
-    <div>
-      <h1 class="logo">Noticiário <span>Oeirense</span></h1>
-      <p class="sub">Notícias da primeira capital do Piauí, atualizadas ao longo do dia.</p>
-      <div class="bar"><span id="today">Segunda-feira, 7 de dezembro de 2026</span><span>Atualizado às <strong id="uph">21h50</strong> <em id="upd" style="font-style:normal"></em></span><span>Oeiras · PI</span></div>
-    </div>
-    <svg class="sky" viewBox="0 0 420 150" role="img" aria-label="Silhueta da Catedral de Nossa Senhora da Vitória e do casario colonial">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f39a5e"/><stop offset="1" stop-color="#e8541c"/></linearGradient></defs>
-      <circle class="glow" cx="356" cy="40" r="30" fill="#ffcf3f" opacity=".25"/><circle cx="356" cy="40" r="22" fill="#ffcf3f" opacity=".9"/><g class="cl" fill="#fff" stroke="#f3e3d6"><ellipse cx="-30" cy="34" rx="26" ry="9"/><ellipse cx="-14" cy="28" rx="14" ry="9"/></g><g class="cl c2" fill="#fff" stroke="#f3e3d6"><ellipse cx="-30" cy="60" rx="20" ry="7"/><ellipse cx="-20" cy="55" rx="10" ry="7"/></g>
-      <path d="M0 150V118h34v-14l16-10 16 10v14h40v-8h52v8h12V150Z" fill="#fbd9c2"/>
-      <g fill="url(#g)">
-        <rect x="170" y="62" width="34" height="88"/><path d="M170 62l17-26 17 26Z"/><rect x="183" y="24" width="8" height="14"/>
-        <rect x="266" y="62" width="34" height="88"/><path d="M266 62l17-26 17 26Z"/><rect x="279" y="24" width="8" height="14"/>
-        <rect x="204" y="78" width="62" height="72"/><path d="M204 78l31-22 31 22Z"/>
-      </g>
-      <g fill="#fff" opacity=".9"><path d="M227 150v-30a8 8 0 0 1 16 0v30Z"/><rect x="182" y="84" width="10" height="16" rx="5"/><rect x="278" y="84" width="10" height="16" rx="5"/><circle cx="235" cy="94" r="7"/></g>
-      <path d="M300 150v-28h40v-10h44v10h36V150Z" fill="#fbd9c2"/>
-      <g fill="#f0b48c"><rect x="14" y="128" width="8" height="12"/><rect x="58" y="124" width="8" height="12"/><rect x="118" y="126" width="8" height="12"/><rect x="318" y="130" width="8" height="12"/><rect x="356" y="126" width="8" height="12"/><rect x="396" y="130" width="8" height="12"/></g>
-      <rect x="0" y="146" width="420" height="4" fill="#ffcf3f" opacity=".5"/>
-    </svg>
+<header class="hd" id="hd">
+  <div class="w bar">
+    <button class="ib" id="bMenu" type="button" aria-label="Abrir menu" aria-controls="menu"></button>
+    <a class="brand" href="#" id="brand" aria-label="Noticiário Oeirense, página inicial"><span class="lgw"></span><span>Noticiário <b>Oeirense</b></span></a>
+    <button class="ib" id="bSearch" type="button" aria-label="Buscar notícias" aria-controls="busca"></button>
   </div>
+  <nav class="chips" id="chips" aria-label="Editorias"></nav>
 </header>
 
 <style>
-nav.sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.secs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;align-items:center}
-.secs button{flex:none;font:600 14px Inter,sans-serif;background:none;border:0;color:var(--ink);padding:0 12px;height:48px;border-bottom:3px solid transparent;cursor:pointer}
-.secs button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
-.secs .jl{flex:none;font:600 14px Inter,sans-serif;padding:0 12px;height:48px;display:flex;align-items:center;color:var(--blue)}
-.find{margin-left:auto;flex:none;display:flex;align-items:center}
-.find input{font:16px Inter,sans-serif;width:180px;height:36px;border:1px solid var(--line);border-radius:18px;padding:0 14px;background:var(--soft);color:var(--ink)}
-@media(max-width:600px){.find input{width:130px}}
+.tick{display:flex;align-items:center;height:42px;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+.tick b{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:8px;height:100%;padding:0 12px 0 var(--gut);background:var(--red);color:#fff;font-size:.8125rem;font-weight:800}
+.tick b::after{content:"";position:absolute;left:100%;top:0;border-left:14px solid var(--red);border-top:21px solid transparent;border-bottom:21px solid transparent}
+.tick b i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.tkv{overflow:hidden;flex:1;height:100%;display:flex;align-items:center}
+.tkt{display:flex;gap:44px;width:max-content;padding-left:34px;animation:run var(--tkd,90s) linear infinite}
+.tick:hover .tkt,.tick:focus-within .tkt{animation-play-state:paused}
+.tkt a{flex:none;display:inline-flex;align-items:center;gap:9px;font-size:.875rem;font-weight:500;white-space:nowrap}
+.tkt a:hover{color:var(--brand)}
+.tkt a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+@keyframes run{to{transform:translateX(-50%)}}
 </style>
-<nav class="sec" aria-label="Editorias"><div class="w secs" id="secs"></div></nav>
+<div class="tick" aria-label="Últimas manchetes"><b><i></i>AGORA</b><div class="tkv"><div class="tkt" id="tk"></div></div></div>
 
 <style>
-main{padding:24px 0 40px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.lead{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
-.lead h2{font:800 clamp(30px,4.6vw,48px)/1.05 Newsreader,Georgia,serif;margin:8px 0 12px;text-wrap:balance;letter-spacing:-.01em}
-.lead p{font-size:18px;color:var(--mut);margin:0 0 10px;max-width:70ch}
-.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.subs a{padding-top:4px}
-.subs h3{font:700 21px/1.18 Newsreader,Georgia,serif;margin:6px 0 8px;text-wrap:balance}
-.subs p{margin:0 0 6px;font-size:15px;color:var(--mut)}
-@media(max-width:700px){.subs{grid-template-columns:1fr}}
-.empty{padding:40px 0;color:var(--mut)}
-.pic{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft);margin-bottom:10px}
-.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .5s}
-a:hover .pic svg{transform:scale(1.04)}
-.pic small{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font:500 11px Inter,sans-serif;padding:2px 6px;border-radius:4px}
-.lead .pic{aspect-ratio:2/1;border-radius:10px}
-@media(max-width:600px){.lead .pic{aspect-ratio:16/9}}
+.hoje{margin-top:18px;position:relative}
+.scene{position:relative;height:200px;border-radius:20px;overflow:hidden;background:#cfe6f7}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .cl{animation:drift 46s ease-in-out infinite alternate}.scene .c2{animation-duration:62s;animation-delay:-20s}.scene .c3{animation-duration:54s;animation-delay:-9s}
+.scene .rn{animation:rain .9s linear infinite}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+@keyframes rain{from{transform:translateY(-8px);opacity:0}30%{opacity:1}to{transform:translateY(26px);opacity:0}}
+@media(min-width:900px){.scene{height:clamp(300px,25vw,340px);border-radius:24px}}
+.hc{position:relative;margin:-38px 12px 0;background:#fff;border-radius:20px;padding:18px 18px 16px;box-shadow:0 12px 36px rgba(20,22,26,.1)}
+@media(min-width:900px){.hc{position:absolute;left:calc(var(--gut) + 24px);top:24px;margin:0;width:min(540px,48%);background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 16px 44px rgba(20,22,26,.12)}}
+.greet{font:800 clamp(1.75rem,3.2vw,2.5rem)/1.06 Newsreader,Georgia,serif;letter-spacing:-.015em;margin:0}
+.gsub{margin:6px 0 14px;color:var(--mut);font-size:.9375rem}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 2px;scroll-snap-type:x proximity}
+.pills::-webkit-scrollbar{display:none}
+@media(min-width:900px){.pills{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
+.pill{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:7px 14px 7px 10px;border:0;border-radius:14px;background:var(--soft);font-size:.8125rem;font-weight:700;line-height:1.2;text-align:left;scroll-snap-align:start;transition:transform .2s,background .2s}
+.pill:hover{transform:translateY(-2px);background:#eceef2}
+.pill>svg{width:28px;height:28px;flex:none}
+.pill small{display:block;font-weight:500;color:var(--mut);font-size:.75rem;margin-top:2px}
+.pill.hot{background:#fff1ea}.pill.hot>svg{color:var(--brand)}
+.pill.dark{background:var(--ink);color:#fff}.pill.dark small{color:#c7cbd2}
+.aio{margin-top:12px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:.9375rem;white-space:pre-wrap}
 </style>
-
-<main class="w">
-  <div class="grid">
-    <section aria-label="Destaques">
-      <div id="top"></div>
-
-<style>
-.ai{margin:28px 0;background:var(--soft);border-radius:10px;padding:18px 20px}
-.ai h2{font:700 22px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
-.ai button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--blue);color:#fff;cursor:pointer}
-.ai p{margin:10px 0 0;white-space:pre-wrap}
-</style>
-      <div class="ai" id="ai" hidden>
-        <h2>Resumo do dia em 30 segundos</h2>
-        <div class="meta">Gerado por IA a partir das manchetes desta página.</div>
-        <p id="aiOut"></p>
-        <button id="aiBtn" type="button" style="margin-top:12px">Resumir as notícias de hoje</button>
-      </div>
-
-<style>
-.reg h2{font:800 26px/1.1 Newsreader,Georgia,serif;margin:30px 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
-.rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
-.rl a{padding-bottom:14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start}
-.rl .pic{margin:0;aspect-ratio:4/3}
-.rl .t{font:700 19px/1.2 Newsreader,Georgia,serif;display:block;margin:4px 0}
-@media(max-width:600px){.rl{grid-template-columns:1fr}}
-</style>
-      <div class="reg"><h2>Região e Piauí</h2><div class="rl" id="reg"></div></div>
-    </section>
-
-<style>
-aside h2{font:800 22px/1.1 Newsreader,Georgia,serif;margin:0 0 4px;display:flex;align-items:center;gap:8px}
-aside h2 i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
-.feed{list-style:none;margin:0 0 28px;padding:0}
-.feed li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.feed time{font:700 13px Inter,sans-serif;color:var(--red);white-space:nowrap;padding-top:2px}
-.feed .t{font:600 16px/1.3 Inter,sans-serif}
-.box{background:var(--field);color:var(--ink);border-radius:12px;padding:18px 20px;margin-bottom:24px}
-.box h3{margin:0 0 4px;font:700 20px/1.2 Newsreader,Georgia,serif}
-.box p{margin:0;color:var(--mut);font-size:15px}
-.cd{display:flex;gap:10px;margin-top:12px}
-.cd div{background:var(--bg);border-radius:8px;padding:8px 10px;text-align:center;flex:1}
-.cd b{display:block;font:800 28px/1 Newsreader,Georgia,serif;color:var(--blue)}
-.cd span{font-size:12px;color:var(--mut)}
-.ag{list-style:none;margin:0;padding:0}
-.ag li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.ag .d{text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px 0;line-height:1.1}
-.ag .d b{display:block;font:800 22px Newsreader,Georgia,serif;color:var(--blue)}
-.ag .d span{font-size:12px;color:var(--mut)}
-.ag strong{display:block;font-size:15px}
-</style>
-    <aside aria-label="Últimas e agenda">
-      <h2><i></i>Últimas</h2>
-      <ul class="feed" id="feed"></ul>
-
-      <div class="box" id="fer">
-        <h3 id="ferT">Feriado em Oeiras</h3>
-        <p id="ferP">Confira o funcionamento de órgãos e comércio.</p>
-      </div>
-
-      <div class="box">
-        <h3>Aniversário de Oeiras</h3>
-        <p>Sábado, 26 de dezembro, feriado municipal e festa na cidade.</p>
-        <div class="cd" id="cd"></div>
-      </div>
-
-      <h2 style="margin-bottom:6px">Agenda de dezembro</h2>
-      <ul class="ag" id="ag"></ul>
-    </aside>
+<section class="w hoje" id="topo" aria-label="Oeiras agora">
+  <div class="scene" id="scene" role="img" aria-label="Ilustração de Oeiras agora: Catedral, casario e o céu conforme a hora e a previsão do tempo"></div>
+  <div class="hc">
+    <p class="greet" id="greet">Olá, Oeiras</p>
+    <p class="gsub" id="gsub">Oeiras, Piauí</p>
+    <div class="pills" id="pills"></div>
+    <div class="aio" id="aio" hidden></div>
   </div>
+</section>
+
+<style>
+.sts{margin-top:24px}
+.sth{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sth h2{font:800 1.15rem/1.2 Newsreader,Georgia,serif;margin:0}
+.st{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px var(--gut) 6px;margin:0 calc(-1*var(--gut));scroll-snap-type:x proximity}
+.st::-webkit-scrollbar{display:none}
+.sb{flex:none;width:78px;border:0;background:none;padding:0;display:grid;justify-items:center;gap:7px;scroll-snap-align:start}
+.ring{position:relative;width:74px;height:74px;border-radius:50%;padding:3px;display:block}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffc531,#e8541c,#d7261e,#db2777,#ffc531);animation:spin 7s linear infinite}
+.sb.seen .ring::before{background:#d9dce1;animation:none}
+.ring>span{position:relative;display:block;width:100%;height:100%;border-radius:50%;border:3px solid #fff;overflow:hidden;background:var(--soft)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .35s}
+.sb:hover .ring svg{transform:scale(1.1)}
+.sb em{font-style:normal;font-size:.75rem;font-weight:600;line-height:1.25;text-align:center;max-width:78px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sb.seen em{color:var(--mut)}
+</style>
+<section class="w sts" id="historias" aria-label="Histórias do dia">
+  <div class="sth"><h2>Histórias do dia</h2><span class="meta">Toque para ver em tela cheia</span></div>
+  <div class="st" id="st"></div>
+</section>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;margin-top:30px}
+@media(max-width:999px){.top{grid-template-columns:minmax(0,1fr);gap:34px}}
+.pic{position:relative;display:block;overflow:hidden;background:var(--soft);isolation:isolate}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+a.pic:hover svg{transform:scale(1.05)}
+.pic small{position:absolute;right:8px;bottom:8px;background:rgba(20,22,26,.55);color:#fff;font:600 .6875rem/1 Inter,sans-serif;padding:4px 7px;border-radius:6px}
+.lead .pic{aspect-ratio:16/9;border-radius:20px}
+.lead .pic svg{animation:kb 20s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.lead .ct{padding-top:16px}
+.lead h2{font:800 clamp(1.9rem,3.5vw,3.05rem)/1.05 Newsreader,Georgia,serif;letter-spacing:-.018em;margin:8px 0 10px;text-wrap:balance}
+.lead p{font-size:1.0625rem;color:var(--ink2);margin:0 0 14px;max-width:68ch}
+.ct h2 a:hover,.ct h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.mr{display:flex;align-items:center;gap:10px}
+.mr .meta{flex:1}
+.shb{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 13px;border-radius:20px;background:var(--soft);font-size:.8125rem;font-weight:700;color:var(--ink2);transition:background .2s,color .2s}
+.shb:hover{background:#e6f7ec;color:#166534}
+.shb svg{width:17px;height:17px}
+@media(max-width:600px){.lead .pic{border-radius:0;margin-inline:calc(-1*var(--gut))}}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+@media(min-width:1100px){.cg.c4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card .pic{aspect-ratio:16/10;border-radius:14px}
+.card .ct{padding-top:12px}
+.card h3{font:700 1.22rem/1.2 Newsreader,Georgia,serif;margin:6px 0 6px;text-wrap:balance;letter-spacing:-.005em}
+.card .shb{padding:0;width:40px}.card .shb span{display:none}
+.card p{margin:0 0 10px;color:var(--ink2);font-size:.9375rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.subs{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+@media(max-width:760px){
+ .cg{grid-template-columns:minmax(0,1fr);gap:0}
+ .cg .card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+ .cg .card:last-child{border-bottom:0}
+ .cg .card .pic{grid-column:2;grid-row:1;aspect-ratio:1;border-radius:14px}
+ .cg .card .ct{grid-column:1;grid-row:1;padding-top:0}
+ .cg .card p{display:none}
+ .cg .card h3{font-size:1.1rem;margin:5px 0 8px}
+ .subs{border-top:0;padding-top:0;margin-top:14px}
+}
+.side{align-self:start}
+@media(min-width:1000px){.side{position:sticky;top:calc(var(--hh) + 18px)}}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.sh h2{font:800 1.55rem/1.1 Newsreader,Georgia,serif;margin:0;display:flex;align-items:center;gap:9px;white-space:nowrap;letter-spacing:-.01em}
+.sh .ln{flex:1;height:1px;background:var(--line)}
+.sh .ld{margin:0}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:57px;top:10px;bottom:10px;width:2px;background:var(--line);border-radius:1px}
+.tl li{display:grid;grid-template-columns:48px 20px minmax(0,1fr);padding:9px 0}
+.tl time{font-weight:700;font-size:.8125rem;color:var(--mut);white-space:nowrap;padding-top:3px}
+.tl .d{position:relative;z-index:1;width:12px;height:12px;margin:5px 0 0 3px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff}
+.tl li.nw .d::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--c);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.5);opacity:0}}
+.tl .tg{display:block;font-size:.72rem;font-weight:700;color:var(--c);margin-bottom:2px}
+.tl a{font-weight:600;font-size:.9375rem;line-height:1.35;display:block;transition:color .2s}
+.tl a:hover{color:var(--brand)}
+.more{margin-top:10px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.875rem;transition:background .2s}
+.more:hover{background:var(--soft)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.empty{padding:28px 0;color:var(--mut)}
+</style>
+<main id="main">
+<section class="w top" id="homeTop" aria-label="Manchetes">
+  <div>
+    <div id="lead"></div>
+    <div class="cg subs" id="subs"></div>
+  </div>
+  <aside class="side" id="ultimas" aria-label="Últimas notícias">
+    <div class="sh"><h2><span class="ld"></span>Últimas</h2><span class="ln"></span></div>
+    <ol class="tl" id="feed"></ol>
+    <button class="more" id="feedMore" type="button">Ver todas as notícias</button>
+  </aside>
+</section>
+
+<style>
+#lista{display:none;margin-top:30px} body.filt #lista{display:block} body.filt #homeTop,body.filt #oeSec,body.filt #regSec{display:none}
+.lh{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:18px}
+.lh h2{font:800 clamp(1.8rem,3vw,2.4rem)/1.05 Newsreader,Georgia,serif;margin:0;display:flex;align-items:center;gap:12px}
+.lh h2 i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.lh .x{margin-left:auto;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.875rem}
+.blk{margin-top:56px}
+.cbs{display:flex;gap:8px}
+.cb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;transition:background .2s}
+.cb:hover{background:var(--soft)} .cb svg{width:20px;height:20px}
+@media(max-width:600px){.cbs{display:none}}
+.ctr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,292px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px;scroll-behavior:smooth}
+.ctr::-webkit-scrollbar{display:none}
+.ctr>article{scroll-snap-align:start}
+.ctr .card p{-webkit-line-clamp:2}
+@media(max-width:600px){.ctr{grid-auto-columns:80%;margin:0 calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut)}}
+</style>
+<section class="w" id="lista" aria-live="polite">
+  <div class="lh"><h2 id="lT"><i></i><span></span></h2><span class="meta" id="lN"></span><button class="x" id="lX" type="button">Ver todas as editorias</button></div>
+  <div class="cg" id="lC"></div>
+</section>
+
+<section class="w blk" id="oeSec" aria-label="Notícias de Oeiras">
+  <div class="sh"><h2>Em Oeiras</h2><span class="ln"></span></div>
+  <div class="cg c4" id="oe"></div>
+</section>
+
+<section class="w blk" id="regSec" aria-label="Notícias da região e do Piauí">
+  <div class="sh"><h2>Região e Piauí</h2><span class="ln"></span><div class="cbs"><button class="cb" type="button" data-dir="-1" aria-label="Notícias anteriores"></button><button class="cb" type="button" data-dir="1" aria-label="Próximas notícias"></button></div></div>
+  <div class="ctr" id="reg" tabindex="0" aria-label="Notícias da região, deslize para o lado"></div>
+</section>
 </main>
 
 <style>
-.svc{background:var(--field);border-top:1px solid var(--line);padding:36px 0}
-.svc h2.h,.env h2.h,.sob h2.h{font:800 clamp(26px,3.4vw,34px)/1.1 Newsreader,Georgia,serif;margin:0 0 6px}
-.lede{color:var(--mut);margin:0 0 20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.c{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s,box-shadow .25s}
-.c:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(17,24,39,.07)}
-.c h3{font:700 19px/1.2 Newsreader,Georgia,serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.c h3 svg{width:24px;height:24px;flex:none}
-.c ul{list-style:none;margin:0;padding:0}.c li{padding:8px 0;border-bottom:1px solid var(--line)}.c li:last-child{border:0}
-.wx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
-.wx div{background:var(--soft);border-radius:10px;padding:8px 2px}
-.wx b{display:block;font-size:13px}.wx svg{width:30px;height:30px;margin:4px auto;display:block}
-.wx .mx{font:700 16px Inter,sans-serif;color:var(--blue)}.wx .mn{font-size:13px;color:var(--mut)}
-.wx .ch{font-size:11px;color:#2563eb}
-.times{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.times span{background:var(--soft);border-radius:8px;padding:4px 10px;font-weight:600;font-size:15px;white-space:nowrap}
-.emerg{display:flex;gap:8px;margin-top:12px}
-.emerg a{flex:1;text-align:center;border-radius:10px;padding:8px 4px;background:#fdecea;color:var(--red);font-weight:700;line-height:1.2}
-.emerg small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
-.c a.lk{color:#2563eb;text-decoration:underline}
+.festa{margin-top:64px;background:linear-gradient(180deg,#fff5ef,#fffaf7);border-block:1px solid #fbe2d5;padding:50px 0}
+.fg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
+@media(max-width:860px){.fg{grid-template-columns:minmax(0,1fr);gap:34px}}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.8125rem;color:var(--brand);background:#fff;border-radius:20px;padding:7px 13px;box-shadow:0 4px 14px rgba(232,84,28,.09)}
+.kick svg{width:16px;height:16px}
+.fz h2{font:800 clamp(2rem,4vw,3rem)/1.04 Newsreader,Georgia,serif;margin:14px 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.fz p{margin:0;color:var(--ink2);max-width:52ch}
+.cdn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 0;max-width:520px}
+.cdn div{background:#fff;border-radius:16px;padding:14px 4px 11px;text-align:center;box-shadow:0 8px 22px rgba(232,84,28,.1);overflow:hidden}
+.cdn b{display:block;font:800 clamp(2rem,6.4vw,3.1rem)/1 Newsreader,Georgia,serif;color:var(--brand);font-variant-numeric:tabular-nums}
+.cdn span{display:block;margin-top:6px;font-size:.75rem;font-weight:700;color:var(--mut)}
+.cdn b.fl{animation:fl .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes fl{from{transform:translateY(-40%);opacity:0}}
+.agh{font:800 1.35rem/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
+.ag{list-style:none;margin:0;padding:0}
+.ag li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid #f8dccd}
+.ag li:last-child{border-bottom:0}
+.ag .dt{background:#fff;border-radius:14px;text-align:center;padding:8px 0 7px;line-height:1;box-shadow:0 4px 12px rgba(232,84,28,.08);align-self:start}
+.ag .dt b{display:block;font:800 1.55rem Newsreader,Georgia,serif}
+.ag .dt span{display:block;margin-top:3px;font-size:.72rem;font-weight:700;color:var(--brand)}
+.ag strong{display:block;font-size:1rem}
+.ag .ms{font-size:.875rem;color:var(--ink2)}
+.ag .q{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:800;color:#9a3412;background:#ffe7da;border-radius:6px;padding:3px 7px}
+.ag .q.hj{background:var(--brand);color:#fff}
+</style>
+<section class="festa" id="festa" aria-label="Festa e agenda">
+  <div class="w fg">
+    <div class="fz rv">
+      <span class="kick" id="fzK"></span>
+      <h2 id="fzT">Aniversário de Oeiras</h2>
+      <p id="fzP"></p>
+      <div class="cdn" id="cdn"></div>
+    </div>
+    <div class="rv"><h3 class="agh">Agenda de Oeiras</h3><ul class="ag" id="ag"></ul></div>
+  </div>
+</section>
+
+<style>
+.svc{padding:58px 0 10px}
+.sv2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.bx{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px;transition:box-shadow .3s}
+.bx:hover{box-shadow:0 14px 34px rgba(20,22,26,.07)}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}
+@media(max-width:980px){.s7,.s5,.s4,.s3{grid-column:span 6}}
+@media(max-width:700px){.sv2>*{grid-column:1/-1!important}}
+.bx h3{font:800 1.25rem/1.2 Newsreader,Georgia,serif;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.ii{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--soft);flex:none;color:var(--ink2)}
+.ii svg{width:20px;height:20px}
+.wn{display:flex;align-items:center;gap:14px}
+.wn>svg{width:92px;height:92px;flex:none}
+.wn .t{font:800 3.6rem/1 Newsreader,Georgia,serif;letter-spacing:-.03em}
+.wn .t small{font-size:1.3rem;color:var(--mut);font-weight:700;margin-left:8px;letter-spacing:0}
+.wn .c{font-weight:700;margin-top:6px}
+.wn .r{font-size:.875rem;color:var(--mut)}
+.wd{list-style:none;margin:16px 0 0;padding:0}
+.wd li{display:grid;grid-template-columns:62px 30px 40px 32px minmax(0,1fr) 32px;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.wd .dn{font-weight:700}
+.wd li>svg{width:28px;height:28px}
+.wd .ch{font-size:.75rem;font-weight:700;color:#2563eb}
+.wd .mn{color:var(--mut);text-align:right}.wd .mx{font-weight:800;text-align:right}
+.rb{position:relative;height:6px;border-radius:3px;background:var(--soft)}
+.rb i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#60b5f2,#ffc531 55%,#e8541c)}
+.bus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:380px){.bus{grid-template-columns:1fr}}
+.bt{background:var(--soft);border-radius:16px;padding:14px}
+.bt .rt{display:flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:700;color:var(--mut)}
+.bt .rt svg{width:16px;height:16px}
+.bt .nx{font:800 2.1rem/1 Newsreader,Georgia,serif;margin:10px 0 4px}
+.bt .in{font-size:.8125rem;font-weight:800;color:var(--ok)}
+.tms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tms span{font-size:.8125rem;font-weight:700;background:#fff;border-radius:8px;padding:4px 8px;white-space:nowrap}
+.tms span.ps{opacity:.45;text-decoration:line-through}
+.tms span.nx2{background:var(--ink);color:#fff}
+.ph{list-style:none;margin:0;padding:0}
+.ph li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ph li:last-child{border-bottom:0}
+.ph li>div{flex:1}
+.ph strong{display:block;font-size:.9375rem;line-height:1.3}
+.call{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:20px;background:#e9f7ee;color:#166534;font-weight:800;font-size:.8125rem;white-space:nowrap}
+.call svg{width:16px;height:16px}
+.em{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.em a{display:block;text-align:center;padding:12px 4px;border-radius:14px;background:#fdecea;color:var(--red);font:800 1.5rem/1 Inter,sans-serif;transition:transform .2s}
+.em a:hover{transform:translateY(-2px)}
+.em small{display:block;margin-top:5px;font:700 .72rem/1 Inter,sans-serif;color:var(--ink2)}
+.nt{font-size:.8125rem;color:var(--mut);margin:12px 0 0}
+.lk{color:#1d4ed8;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.ob a strong{text-decoration:underline;text-decoration-color:#cfd3d9;text-underline-offset:3px}
 </style>
 <section class="svc" id="servicos" aria-label="Serviços">
   <div class="w">
-    <h2 class="h">Serviços</h2>
-    <p class="lede">O que você precisa saber para o dia a dia em Oeiras.</p>
-    <div class="cards">
-      <div class="c rv" style="grid-column:1/-1">
-        <h3><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4.5" fill="#f2a900"/><path d="M8 20a5 5 0 0 1 0-10 6 6 0 0 1 11 2.5A3.8 3.8 0 0 1 18.5 20Z" fill="#cbd5e1"/></svg>Tempo em Oeiras</h3>
-        <div class="wx" id="wx"></div>
-        <p class="meta" style="margin:10px 0 0">Previsão: <a class="lk" id="wxs" href="#">Climatempo</a></p>
-      </div>
-      <div class="c rv">
-        <h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="3" fill="#e8541c"/><rect x="5" y="6" width="14" height="5" rx="1" fill="#fff"/><circle cx="7.5" cy="19" r="2" fill="#111827"/><circle cx="16.5" cy="19" r="2" fill="#111827"/></svg>Ônibus Oeiras ↔ Teresina</h3>
-        <div class="meta">Saídas de Oeiras</div><div class="times" id="ida"></div>
-        <div class="meta">Saídas de Teresina</div><div class="times" id="volta"></div>
-        <p class="meta" id="busn" style="margin:0"></p>
-      </div>
-      <div class="c rv">
-        <h3><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#0f9d58"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Farmácias e emergência</h3>
-        <ul id="farm"></ul>
-        <p class="meta" style="margin:8px 0 0">A escala de plantão não é publicada na internet. Ligue antes de sair de casa.</p>
-        <div class="emerg"><a href="tel:192">192<small>SAMU</small></a><a href="tel:193">193<small>Bombeiros</small></a><a href="tel:190">190<small>Polícia</small></a></div>
-      </div>
-      <div class="c rv">
-        <h3><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="#2563eb"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Vagas e concursos</h3>
-        <p style="margin:0 0 8px" id="conc"></p>
-        <ul id="concl"></ul>
-      </div>
-      <div class="c rv">
-        <h3><svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-4 3-6 5-9Z" fill="#94a3b8"/><rect x="11" y="13" width="2" height="8" fill="#64748b"/></svg>Notas de falecimento</h3>
-        <ul id="obit"></ul>
-        <p class="meta" style="margin:8px 0 0">Para publicar uma nota, use o formulário abaixo.</p>
-      </div>
+    <div class="sh"><h2>Serviços</h2><span class="ln"></span></div>
+    <div class="sv2">
+      <article class="bx s7 rv" id="tempo"><h3><span class="ii" data-ic="sun"></span>Tempo em Oeiras</h3><div id="wxB"></div><p class="nt">Previsão: <a class="lk" id="wxS" href="#">Climatempo</a></p></article>
+      <article class="bx s5 rv" id="onibus"><h3><span class="ii" data-ic="bus"></span>Ônibus Oeiras ↔ Teresina</h3><div class="bus" id="bus"></div><p class="nt" id="busN"></p></article>
+      <article class="bx s5 rv" id="farmacias"><h3><span class="ii" data-ic="cross"></span>Farmácias e emergência</h3><ul class="ph" id="farm"></ul><p class="nt">A escala de plantão não é publicada na internet. Ligue antes de sair de casa.</p><div class="em"><a href="tel:192">192<small>SAMU</small></a><a href="tel:193">193<small>Bombeiros</small></a><a href="tel:190">190<small>Polícia</small></a></div></article>
+      <article class="bx s3 rv" id="concursos"><h3><span class="ii" data-ic="brief"></span>Vagas e concursos</h3><p id="conc" style="margin:0 0 6px;font-size:.9375rem"></p><ul class="ph" id="concL"></ul></article>
+      <article class="bx s4 rv" id="falecimentos"><h3><span class="ii" data-ic="candle"></span>Notas de falecimento</h3><ul class="ph ob" id="obit"></ul><p class="nt">Para publicar uma nota, use o formulário abaixo.</p></article>
     </div>
   </div>
 </section>
 
 <style>
-.env{padding:40px 0}
-.eg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px}
-@media(max-width:860px){.eg{grid-template-columns:1fr}}
-.frm{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
-.frm label{font-weight:600;font-size:14px;display:grid;gap:6px}
-.frm select,.frm input,.frm textarea{font:16px Inter,sans-serif;border:1px solid #d5d9e0;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
-.frm textarea{min-height:120px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
-.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.env{padding:60px 0}
+.eg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:start}
+@media(max-width:860px){.eg{grid-template-columns:minmax(0,1fr)}}
+.env h2{font:800 clamp(1.9rem,3.4vw,2.6rem)/1.06 Newsreader,Georgia,serif;margin:0 0 8px;letter-spacing:-.015em;text-wrap:balance}
+.lede{color:var(--mut);margin:0 0 20px;max-width:60ch}
+.frm{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 14px 40px rgba(20,22,26,.05)}
+.frm label{display:grid;gap:6px;font-weight:700;font-size:.875rem}
+.frm textarea,.frm input{font:16px Inter,sans-serif;width:100%;border:1px solid #dadde3;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.frm textarea:focus,.frm input:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px rgba(232,84,28,.13)}
+.frm textarea{min-height:128px;resize:vertical}
+.tps{display:flex;flex-wrap:wrap;gap:6px}
+.tps button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:.8125rem;transition:background .2s,color .2s}
+.tps button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.pv{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.875rem;color:var(--ink2);white-space:pre-wrap}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
-.bt{font:700 15px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:23px;border:0;cursor:pointer;background:var(--blue);color:#fff}
-.bt.g{background:#16a34a}.bt.o{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.prev{background:var(--soft);border-radius:10px;padding:12px;font-size:14px;white-space:pre-wrap;color:var(--mut)}
-.ok{color:#16a34a;font-weight:600;font-size:14px;min-height:20px}
-.board{border:1px dashed #cfd5de;border-radius:16px;padding:20px}
-.board h3{font:700 21px/1.2 Newsreader,Georgia,serif;margin:0 0 4px}
-.post{background:#fffbe6;border-radius:10px;padding:12px 14px;margin-top:10px;box-shadow:0 2px 0 #f1e3a6}
-.post b{display:block}
+.btn{min-height:48px;padding:0 20px;border-radius:24px;border:0;font-weight:800;font-size:.9375rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)} .btn svg{width:18px;height:18px}
+.btn.p{background:var(--brand);color:#fff} .btn.g{background:#1fa855;color:#fff} .btn.o{background:var(--soft);color:var(--ink)}
+.btn[disabled]{opacity:.5;cursor:default;transform:none}
+.okm{min-height:20px;font-size:.875rem;font-weight:700;color:var(--ok)}
+.board{border-radius:22px;padding:20px;background:repeating-linear-gradient(0deg,#fbfbfc,#fbfbfc 28px,#f2f3f5 28px,#f2f3f5 29px);border:1px solid var(--line)}
+.board h3{font:800 1.35rem/1.2 Newsreader,Georgia,serif;margin:0 0 4px}
+.post{position:relative;background:#fff6c9;border-radius:4px 4px 14px 4px;padding:18px 16px 14px;margin-top:18px;box-shadow:0 10px 20px rgba(120,90,0,.12);transform:rotate(-1.2deg)}
+.post:nth-child(even){transform:rotate(1deg);background:#e4f4ff}
+.post::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--red);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.post b{display:block;font-size:1rem;margin-bottom:4px}
 </style>
 <section class="env" id="envie" aria-label="Envie sua notícia">
   <div class="w eg">
-    <div>
-      <h2 class="h">Viu alguma coisa acontecendo? Mande pra gente.</h2>
-      <p class="lede">Notícia, foto, vídeo, anúncio, achado e perdido ou nota de falecimento. A redação confere antes de publicar.</p>
+    <div class="rv">
+      <h2>Viu alguma coisa acontecendo em Oeiras? Mande pra gente.</h2>
+      <p class="lede">Notícia, foto, vídeo, anúncio, achado e perdido ou nota de falecimento. A redação confere tudo antes de publicar.</p>
       <form class="frm" id="frm">
-        <div class="chips" id="tipos" role="group" aria-label="Tipo de envio"></div>
+        <div class="tps" id="tps" role="group" aria-label="Tipo de envio"></div>
         <label>O que aconteceu<textarea id="ftx" required placeholder="Conte com suas palavras: o quê, onde e quando."></textarea></label>
         <label>Bairro ou localidade<input id="fbr" placeholder="Ex.: Centro, Rodagem de Picos, zona rural"></label>
         <label>Seu nome (opcional)<input id="fnm" autocomplete="name"></label>
-        <div class="prev" id="fpv">A mensagem pronta aparece aqui.</div>
-        <div class="btns"><button class="bt g" type="submit" id="fwa">Enviar pelo WhatsApp</button><button class="bt o" type="button" id="fcp">Copiar mensagem</button></div>
-        <div class="ok" id="fok" aria-live="polite"></div>
+        <div class="pv" id="fpv">A mensagem pronta aparece aqui.</div>
+        <div class="btns"><button class="btn g" type="submit" id="fwa"></button><button class="btn o" type="button" id="fcp"></button></div>
+        <div class="okm" id="fok" aria-live="polite"></div>
       </form>
     </div>
-    <div class="board rv">
+    <div class="board rv" id="mural">
       <h3>Mural do leitor</h3>
       <p class="meta" style="margin:0">Classificados e achados e perdidos enviados pelos leitores.</p>
-      <div id="mural"></div>
+      <div id="muralL"></div>
     </div>
   </div>
 </section>
 
 <style>
-.sob{background:var(--field);border-top:1px solid var(--line);padding:40px 0}
-.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:16px}
-.sg h3{font:700 19px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
-.sg p{margin:0;color:var(--mut);font-size:15px}
+.sob{padding:54px 0;border-top:1px solid var(--line)}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:8px}
+@media(max-width:900px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sg{grid-template-columns:minmax(0,1fr)}}
+.sg .ii{width:46px;height:46px;border-radius:14px;background:#fff1ea;color:var(--brand);margin-bottom:12px}
+.sg .ii svg{width:22px;height:22px}
+.sg h3{font:800 1.15rem/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
+.sg p{margin:0;color:var(--ink2);font-size:.9375rem}
+.sg a{text-decoration:underline;text-underline-offset:3px}
 </style>
 <section class="sob" id="sobre" aria-label="Quem somos">
   <div class="w">
-    <h2 class="h">Quem somos</h2>
-    <p class="lede" style="max-width:70ch">O Noticiário Oeirense reúne num só lugar o que acontece em Oeiras e na região, atualizado ao longo do dia.</p>
+    <div class="sh"><h2>Quem somos</h2><span class="ln"></span></div>
+    <p class="lede">O Noticiário Oeirense reúne num só lugar o que acontece em Oeiras e na região, atualizado ao longo do dia.</p>
     <div class="sg">
-      <div class="rv"><h3>Como trabalhamos</h3><p>Acompanhamos veículos locais, órgãos públicos e o envio dos leitores. Toda notícia de outro veículo aparece com o nome da fonte e o link para a matéria original.</p></div>
-      <div class="rv"><h3>O que conferimos</h3><p>Envio de leitor só é publicado depois de checado. Acusações aparecem como acusações, e quem é citado tem espaço para se manifestar.</p></div>
-      <div class="rv"><h3>Política de correção</h3><p>Errou, corrige. A correção é feita na própria notícia, com aviso de que o texto foi alterado e o motivo.</p></div>
-      <div class="rv"><h3>Fale com a redação</h3><p>Use o formulário <a href="#envie" style="text-decoration:underline">Envie sua notícia</a>, escolhendo "Correção" ou "Outro assunto".</p></div>
+      <div class="rv"><span class="ii" data-ic="eye"></span><h3>Como trabalhamos</h3><p>Acompanhamos veículos locais, órgãos públicos e o envio dos leitores. Toda notícia de outro veículo aparece com o nome da fonte e o link para a matéria original.</p></div>
+      <div class="rv"><span class="ii" data-ic="check"></span><h3>O que conferimos</h3><p>Envio de leitor só é publicado depois de checado. Acusações aparecem como acusações, e quem é citado tem espaço para se manifestar.</p></div>
+      <div class="rv"><span class="ii" data-ic="edit"></span><h3>Política de correção</h3><p>Errou, corrige. A correção é feita na própria notícia, com aviso de que o texto foi alterado e o motivo.</p></div>
+      <div class="rv"><span class="ii" data-ic="chat"></span><h3>Fale com a redação</h3><p>Use o formulário <a href="#envie">Envie sua notícia</a>, escolhendo "Correção" ou "Outro assunto".</p></div>
     </div>
   </div>
 </section>
 
 <style>
-footer{background:var(--field);color:var(--mut);font-size:14px;padding:30px 0;border-top:1px solid var(--line)}
-footer .logo{font-size:30px;color:var(--ink)}
-footer a{color:var(--ink);text-decoration:underline}
-.src{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0}
+footer{background:var(--soft);border-top:1px solid var(--line);padding:46px 0 calc(30px + env(safe-area-inset-bottom));font-size:.875rem;color:var(--mut)}
+.fg2{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:800px){.fg2{grid-template-columns:repeat(2,minmax(0,1fr))}.fg2>:first-child{grid-column:1/-1}}
+footer h4{font:700 .875rem/1 Inter,sans-serif;color:var(--ink);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a:hover,.lkb:hover{color:var(--ink);text-decoration:underline}
+.lkb{border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit}
+.fbrand{display:flex;align-items:center;gap:10px;font:800 1.6rem/1 Newsreader,Georgia,serif;color:var(--ink);letter-spacing:-.02em}
+.fbrand b{color:var(--brand)} .fbrand .lg{width:36px;height:36px}
+.fsrc{margin-top:28px;padding-top:18px;border-top:1px solid #e3e5e9;display:flex;flex-wrap:wrap;gap:6px 16px}
+.fsrc a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 </style>
 <footer>
   <div class="w">
-    <div class="logo">Noticiário <span style="color:var(--blue)">Oeirense</span></div>
-    <p>Curadoria de notícias publicadas por veículos e órgãos de Oeiras e do Piauí. Cada manchete leva à matéria original, com crédito à fonte.</p>
-    <div class="src" id="fontes">Fontes desta edição:</div>
-    <p><a href="#sobre">Quem somos</a> · <a href="#envie">Envie sua notícia</a> · <a href="#servicos">Serviços</a></p>
-    <p class="meta" id="ed">Edição de 7 de dezembro de 2026, 21h50 (horário de Brasília).</p>
+    <div class="fg2">
+      <div><div class="fbrand"><span class="lgw"></span><span>Noticiário <b>Oeirense</b></span></div><p style="max-width:42ch;margin:12px 0 0">Notícias de Oeiras e da região reunidas ao longo do dia, sempre com crédito e link para a fonte original.</p></div>
+      <div><h4>Editorias</h4><ul id="fSecs"></ul></div>
+      <div><h4>Serviços</h4><ul><li><a href="#tempo">Tempo</a></li><li><a href="#onibus">Ônibus</a></li><li><a href="#farmacias">Farmácias</a></li><li><a href="#concursos">Concursos</a></li><li><a href="#festa">Agenda</a></li></ul></div>
+      <div><h4>Noticiário</h4><ul><li><a href="#sobre">Quem somos</a></li><li><a href="#envie">Envie sua notícia</a></li><li><button class="lkb" type="button" data-inst>Colocar na tela de início</button></li></ul></div>
+    </div>
+    <div class="fsrc" id="fontes"></div>
+    <p class="meta" id="ed" style="margin:14px 0 0"></p>
   </div>
 </footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:80;visibility:hidden;transition:visibility 0s .4s}
+.ov.on{visibility:visible;transition:none}
+.ov .bk{position:absolute;inset:0;width:100%;border:0;background:rgba(15,17,22,.38);opacity:0;transition:opacity .3s}
+.ov.on .bk{opacity:1}
+.drp{position:absolute;left:0;top:0;bottom:0;width:min(88vw,380px);background:#fff;transform:translateX(-102%);transition:transform .38s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));box-shadow:20px 0 50px rgba(0,0,0,.12)}
+.ov.on .drp{transform:none}
+.drh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.drh .brand{font-size:1.3rem;justify-self:auto}
+.drp h4{font:700 .75rem/1 Inter,sans-serif;color:var(--mut);margin:22px 6px 8px}
+.dl{list-style:none;margin:0;padding:0}
+.dl button,.dl a{width:100%;display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:none;padding:0 8px;border-radius:12px;font-weight:700;font-size:1rem;text-align:left}
+.dl button:hover,.dl a:hover{background:var(--soft)}
+.dl i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.dl .n{margin-left:auto;font-size:.8125rem;color:var(--mut);font-weight:600}
+.dl svg{width:20px;height:20px;color:var(--mut);flex:none}
+.fsz{display:flex;gap:8px;padding:0 6px}
+.fsz button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800}
+.fsz button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.srp{position:absolute;left:0;right:0;top:0;max-height:100%;background:#fff;transform:translateY(-104%);transition:transform .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);border-radius:0 0 24px 24px;box-shadow:0 20px 50px rgba(0,0,0,.14)}
+.ov.on .srp{transform:none}
+.srh{display:flex;align-items:center;gap:8px;padding:12px var(--gut);border-bottom:1px solid var(--line)}
+.srh label{flex:1;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:0 14px;min-height:50px}
+.srh label svg{width:20px;height:20px;color:var(--mut);flex:none}
+.srh input{flex:1;border:0;background:transparent;font:16px Inter,sans-serif;color:var(--ink);outline:0;min-height:48px}
+.srb{overflow-y:auto;padding:10px var(--gut) 26px;width:100%;max-width:860px;margin:0 auto}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sug button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.875rem}
+.res{list-style:none;margin:0;padding:0}
+.res a{display:block;padding:13px 4px;border-bottom:1px solid var(--line)}
+.res a:hover b{color:var(--brand)}
+.res b{display:block;font:700 1.08rem/1.3 Newsreader,Georgia,serif;margin:3px 0}
+mark{background:#ffe1cf;color:inherit;border-radius:3px;padding:0 2px}
+.svw{position:fixed;inset:0;z-index:95;background:rgba(10,12,16,.92);display:none}
+.svw.on{display:block;animation:fade .25s ease}
+.svb{position:absolute;inset:0;margin:0 auto;max-width:480px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:600px){.svb{top:20px;bottom:20px;border-radius:22px}}
+.sva{position:relative;flex:1 1 auto;min-height:220px;overflow:hidden;background:var(--soft)}
+.sva>svg{position:absolute;inset:0;width:100%;height:100%;animation:kb 9s ease-out both}
+.svt{position:absolute;left:0;right:0;top:0;z-index:3;padding:calc(10px + env(safe-area-inset-top)) 12px 40px;background:linear-gradient(rgba(10,12,16,.5),rgba(10,12,16,0));color:#fff;pointer-events:none}
+.svbars{display:flex;gap:4px}
+.svbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.45);overflow:hidden}
+.svbars b{display:block;height:100%;width:0;background:#fff}
+.svbars i.dn b{width:100%}
+.svbars i.cu b{animation:prog var(--dur,7s) linear forwards}
+.svw.ps .svbars i.cu b{animation-play-state:paused}
+@keyframes prog{to{width:100%}}
+.svh{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.8125rem;font-weight:700}
+.svcat{background:var(--c);color:#fff;border-radius:6px;padding:4px 8px}
+.svx{pointer-events:auto;margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center}
+.svx svg{width:22px;height:22px}
+.svz{position:absolute;inset:0;z-index:2;display:flex}
+.svz button{flex:1;border:0;background:transparent;-webkit-tap-highlight-color:transparent}
+.svz button:first-child{flex:0 0 32%}
+.svd{flex:0 0 auto;padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+.svdi{animation:up .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.svd h3{font:800 1.55rem/1.12 Newsreader,Georgia,serif;margin:6px 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.svd p{margin:0;color:var(--ink2)}
+.svd .meta{display:block;margin-top:8px}
+.sva2{display:flex;gap:8px;margin-top:16px}
+.sva2 .btn{flex:1}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;max-width:460px;margin:0 auto;background:#fff;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(20,22,26,.22);display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.inst.on{transform:none}
+.inst .lg{width:52px;height:52px}
+.inst b{display:block;font-size:.95rem}
+.inst p{margin:4px 0 0;font-size:.8125rem;color:var(--ink2)}
+.inst p svg{display:inline;width:15px;height:15px;vertical-align:-2px}
+.inst .btns{grid-column:1/-1}
+.inst .btn{min-height:42px;flex:1}
+.toTop{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(20,22,26,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.toTop.on{opacity:1;transform:none;pointer-events:auto}
+.toTop svg{width:22px;height:22px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:99;transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:.875rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="ov" id="menu" aria-hidden="true">
+  <button class="bk" type="button" aria-label="Fechar menu" data-close></button>
+  <nav class="drp" aria-label="Menu">
+    <div class="drh"><span class="brand"><span class="lgw"></span><span>Noticiário <b>Oeirense</b></span></span><button class="ib" type="button" data-close aria-label="Fechar menu" data-icn="close"></button></div>
+    <h4>Editorias</h4><ul class="dl" id="mSecs"></ul>
+    <h4>Atalhos</h4>
+    <ul class="dl">
+      <li><a href="#historias" data-close><span data-icn="play"></span>Histórias do dia</a></li>
+      <li><a href="#ultimas" data-close><span data-icn="clock"></span>Últimas notícias</a></li>
+      <li><a href="#servicos" data-close><span data-icn="sun"></span>Tempo, ônibus e farmácias</a></li>
+      <li><a href="#festa" data-close><span data-icn="cal"></span>Agenda e aniversário</a></li>
+      <li><a href="#envie" data-close><span data-icn="chat"></span>Envie sua notícia</a></li>
+      <li><a href="#sobre" data-close><span data-icn="eye"></span>Quem somos</a></li>
+    </ul>
+    <h4>Tamanho do texto</h4>
+    <div class="fsz"><button type="button" data-fs="0" aria-pressed="true">A normal</button><button type="button" data-fs="1" aria-pressed="false" style="font-size:1.1rem">A maior</button></div>
+    <h4>No celular</h4>
+    <ul class="dl"><li><button type="button" data-inst data-close><span data-icn="home"></span>Colocar na tela de início</button></li></ul>
+  </nav>
+</div>
+
+<div class="ov" id="busca" aria-hidden="true">
+  <button class="bk" type="button" aria-label="Fechar busca" data-close></button>
+  <div class="srp" role="dialog" aria-label="Buscar notícias">
+    <div class="srh"><label><span data-icn="search"></span><span class="sr">Buscar</span><input id="sIn" type="search" placeholder="Buscar em todas as notícias" autocomplete="off" enterkeyhint="search"></label><button class="ib" type="button" data-close aria-label="Fechar busca" data-icn="close"></button></div>
+    <div class="srb" id="sRes"></div>
+  </div>
+</div>
+
+<div class="svw" id="sv" role="dialog" aria-modal="true" aria-label="Histórias do dia" aria-hidden="true">
+  <div class="svb" id="svB">
+    <div class="sva" id="svA">
+      <div class="svt"><div class="svbars" id="svBars"></div><div class="svh"><span class="svcat" id="svC"></span><span id="svW"></span><button class="svx" id="svX" type="button" aria-label="Fechar histórias" data-icn="close"></button></div></div>
+      <div class="svz"><button type="button" id="svP" aria-label="História anterior"></button><button type="button" id="svN" aria-label="Próxima história"></button></div>
+    </div>
+    <div class="svd" id="svD"></div>
+  </div>
+</div>
+
+<div class="inst" id="inst" role="dialog" aria-label="Colocar o Noticiário Oeirense na tela de início"><span class="lgw"></span><div><b>Leve o Noticiário Oeirense na tela de início</b><p id="instT"></p></div><div class="btns"><button class="btn o" type="button" id="instX">Agora não</button></div></div>
+<button class="toTop" id="toTop" type="button" aria-label="Voltar ao topo" data-icn="up"></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- DADOS:INICIO -->
 <script id="dados" type="application/json">
 {
-"atualizado": "2026-12-08T08:08:00-03:00",
+"atualizado": "2026-12-08T09:10:00-03:00",
 "noticias": [
 {
 "c": "Polícia",
@@ -347,7 +608,7 @@ footer a{color:var(--ink);text-decoration:underline}
 "s": "A PM encontrou com ele substâncias parecidas com maconha e crack, além de celular e dinheiro, depois de uma queda da moto durante a abordagem na PI-224, na zona rural.",
 "f": "Portal Integração",
 "u": "https://portalintegracao.com.br/motociclista-e-detido-com-suspeita-de-trafico-em-francinopolis/",
-"k": "court",
+"k": "police",
 "id": 26
 },
 {
@@ -383,7 +644,7 @@ footer a{color:var(--ink);text-decoration:underline}
 "s": "A cidade vizinha ganhou decoração natalina na praça, que virou ponto de visita das famílias.",
 "f": "Mural da Vila",
 "u": "https://www.muraldavila.com.br/noticias/luzes-natalinas-transformam-praca-de-eventos-de-colonia-do-piaui-em-cenario-de-magia-e-emocao-89257.html",
-"k": "praca",
+"k": "christmas",
 "id": 17
 },
 {
@@ -407,8 +668,20 @@ footer a{color:var(--ink);text-decoration:underline}
 "s": "Segundo a polícia, ele teria feito a prova no lugar de outro candidato; a prisão faz parte da Operação Hexágono e a investigação continua.",
 "f": "Portal Integração",
 "u": "https://portalintegracao.com.br/homem-e-preso-apos-suposta-fraude-no-concurso-da-pm-do-pi/",
-"k": "court",
+"k": "police",
 "id": 29
+},
+{
+"c": "Economia",
+"lo": 1,
+"d": "2026-12-07",
+"h": "10h45",
+"t": "Óticas Canoa comemora cinco anos em Oeiras com sorteio de viagem a Canoa Quebrada",
+"s": "A loja marcou o aniversário com um sorteio pelo Instagram no sábado, que deu uma viagem com acompanhante ao litoral do Ceará e uma camisa de time a clientes da região.",
+"f": "Portal Integração",
+"u": "https://portalintegracao.com.br/oticas-canoa-celebra-cinco-anos-com-sorteio-de-premios-e-viagem-para-canoa-quebrada/",
+"k": "money",
+"id": 30
 },
 {
 "c": "Política",
@@ -420,7 +693,8 @@ footer a{color:var(--ink);text-decoration:underline}
 "f": "O Oeirense",
 "u": "https://ooeirense.com.br/politica/operacao-conectados-avanca-e-mpf-denuncia-quatro-por-fraudes-em-licitacoes-de-oeiras-entre-2020-e-2022-na-gestao-passada",
 "k": "court",
-"id": 1
+"id": 1,
+"dest": 1
 },
 {
 "c": "Cidade",
@@ -515,7 +789,7 @@ footer a{color:var(--ink);text-decoration:underline}
 "s": "Após denúncia, a PM localizou o idoso na zona rural, que admitiu o ato; os policiais também recolheram uma espingarda artesanal e material para munição.",
 "f": "O Oeirense",
 "u": "https://ooeirense.com.br/seguranca/idoso-de-73-anos-confessa-ter-matado-cadela-a-pauladas-na-zona-rural-de-pio-ix",
-"k": "court",
+"k": "police",
 "id": 23
 },
 {
@@ -565,18 +839,6 @@ footer a{color:var(--ink);text-decoration:underline}
 "u": "https://www.muraldavila.com.br/noticias/prefeitura-de-oeiras-realiza-pagamento-de-premiacoes-e-bolsas-de-formacao-da-pnab-89250.html",
 "k": "heritage",
 "id": 15
-},
-{
-"c": "Polícia",
-"lo": 1,
-"d": "2026-12-04",
-"h": "16h40",
-"t": "PM reforça o policiamento em Oeiras durante todo o mês de dezembro",
-"s": "O 14º Batalhão lançou a Operação Boas Festas 2026, com mais presença policial na cidade e em municípios vizinhos no período de compras, viagens e festas de fim de ano.",
-"f": "Portal Integração",
-"u": "https://portalintegracao.com.br/14o-bpm-reforca-policiamento-em-oeiras-durante-dezembro/",
-"k": "praca",
-"id": 22
 }
 ],
 "agenda": [
@@ -733,9 +995,74 @@ footer a{color:var(--ink);text-decoration:underline}
 <!-- DADOS:FIM -->
 <script>
 {
-const D=JSON.parse(document.getElementById("dados").textContent);
-const N=D.noticias,AG=D.agenda;
-const KC={"Cidade":"build","Política":"court","Polícia":"praca","Educação":"school","Cultura":"stage","Região":"storm","Economia":"agro","Esporte":"sport"};
+const WHATS=""; /* WhatsApp da redação: só números com 55 e DDD, ex.: 5589999999999 */
+const SITE="https://hailtonalves559-boop.github.io/";
+const D=(()=>{try{return JSON.parse(document.getElementById("dados").textContent)||{}}catch(e){return {}}})();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const okU=u=>/^https:\/\//i.test(String(u||""));
+const href=u=>okU(u)?esc(u):"#";
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const INFRAME=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,"-");
+const OFF=108e5;
+const fz=()=>new Date(Date.now()-OFF);
+const todayN=()=>Math.floor((Date.now()-OFF)/864e5);
+const dayN=s=>{const p=String(s||"").split("-").map(Number);return p.length===3&&p.every(x=>!isNaN(x))?Math.floor(Date.UTC(p[0],p[1]-1,p[2])/864e5):NaN};
+const dd=n=>todayN()-dayN(n.d);
+const tmin=h=>{const m=/(\d{1,2})h(\d{2})?/.exec(String(h||""));return m?(+m[1])*60+(+(m[2]||0)):-1};
+const ddmm=s=>{const p=String(s||"").split("-");return p.length===3?`${p[2]}/${p[1]}`:""};
+const ago=n=>{const x=dd(n);if(isNaN(x))return"";return x<=0?(n.h?`Hoje, ${n.h}`:"Hoje"):x===1?(n.h?`Ontem, ${n.h}`:"Ontem"):x<7?`Há ${x} dias`:ddmm(n.d)};
+const sAgo=n=>{const x=dd(n);return x<=0?(n.h||"Hoje"):x===1?"Ontem":ddmm(n.d)};
+const byNew=(a,b)=>String(b.d).localeCompare(String(a.d))||tmin(b.h)-tmin(a.h)||(+a.id||0)-(+b.id||0);
+const N=(Array.isArray(D.noticias)?D.noticias:[]).filter(n=>n&&n.t&&n.d).sort(byNew);
+N.forEach((n,i)=>{if(n.id==null)n.id="x"+i});
+const AG=(Array.isArray(D.agenda)?D.agenda:[]).filter(a=>Array.isArray(a)&&a.length>=3);
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESL=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const CAT={"Cidade":"#e8541c","Política":"#2563eb","Polícia":"#d7261e","Saúde":"#0d9488","Educação":"#16a34a","Cultura":"#9333ea","Esporte":"#db2777","Economia":"#b7791f","Região":"#0284c7"};
+const cc=c=>CAT[c]||"#e8541c";
+const SECS=["Tudo",...Object.keys(CAT)];
+
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={
+menu:ic('<path d="M4 7h16M4 12h16M4 17h10"/>'),
+search:ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+close:ic('<path d="M6 6l12 12M18 6 6 18"/>'),
+share:ic('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>'),
+chat:ic('<path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/>'),
+phone:ic('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
+bus:ic('<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/>'),
+cal:ic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+party:ic('<path d="M4 20 9 6l9 9z"/><path d="M14 4c1 1 1 2 0 3M19 9c1-1 2-1 3 0M17 3v.01M21 6v.01"/>'),
+play:ic('<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor"/>'),
+spk:ic('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),
+spark:ic('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
+left:ic('<path d="m15 18-6-6 6-6"/>'),
+right:ic('<path d="m9 18 6-6-6-6"/>'),
+up:ic('<path d="M12 19V5M5 12l7-7 7 7"/>'),
+cross:ic('<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>'),
+brief:ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'),
+candle:ic('<path d="M12 3c1.5 2 2 3 2 4a2 2 0 0 1-4 0c0-1 .5-2 2-4z"/><rect x="9" y="11" width="6" height="10" rx="1"/>'),
+sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>'),
+eye:ic('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+check:ic('<path d="M20 6 9 17l-5-5"/>'),
+edit:ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+home:ic('<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+copy:ic('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
+clock:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ext:ic('<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),
+plus:ic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>')
+};
+const LOGO=`<svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#e8541c"/><g fill="#fff" opacity=".22"><rect x="20" y="34" width="7" height="30"/><rect x="37" y="34" width="7" height="30"/><rect x="27" y="40" width="10" height="24"/></g><text x="32" y="42" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-weight="800" font-size="27" fill="#fff" letter-spacing="-1.5">NO</text></svg>`;
+$$(".lgw").forEach(e=>e.outerHTML=LOGO);
+$$("[data-icn]").forEach(e=>{if(IC[e.dataset.icn])e.insertAdjacentHTML("afterbegin",IC[e.dataset.icn])});
+$$("[data-ic]").forEach(e=>{if(IC[e.dataset.ic])e.innerHTML=IC[e.dataset.ic]});
+$("#bMenu").innerHTML=IC.menu;$("#bSearch").innerHTML=IC.search;
+$$(".cb").forEach(b=>b.innerHTML=b.dataset.dir==="1"?IC.right:IC.left);
+
+/* ilustrações */
 const SKY='<linearGradient id="s$" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="A"/><stop offset="1" stop-color="B"/></linearGradient>';
 const bg=(i,a,b)=>`<defs>${SKY.replace("$",i).replace("A",a).replace("B",b)}</defs><rect width="320" height="180" fill="url(#s${i})"/>`;
 const sun=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c||"#ffcf3f"}"/>`;
@@ -748,87 +1075,268 @@ stage:i=>bg(i,"#1a1033","#3b1f5e")+`<path d="M0 0 H70 Q60 90 40 180 H0Z" fill="#
 water:i=>bg(i,"#8fd0f0","#e2f4fb")+sun(60,40,16)+`<path d="M0 96 Q80 70 160 92 T320 86 V120 H0Z" fill="#6aa06a"/><rect x="0" y="112" width="320" height="68" fill="#2c7fb8"/>${[0,1,2,3].map(r=>`<path d="M${r*20} ${126+r*12} q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#8fd0f0" stroke-width="2" opacity=".7"/>`).join("")}<path d="M210 104 H320 V180 H236Z" fill="#b9a27c"/><path d="M210 104 H320 V112 H214Z" fill="#d6c19a"/><rect x="250" y="80" width="8" height="26" fill="#f2a900"/><rect x="242" y="76" width="24" height="6" fill="#f2a900"/>`,
 procon:i=>bg(i,"#fff3ea","#ffe3cf")+`<rect x="0" y="150" width="320" height="30" fill="#f6c9a8"/><g stroke="#e8541c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60 H64 L84 126 H150 L166 76 H72"/></g><g fill="#e8541c"><circle cx="92" cy="142" r="8"/><circle cx="140" cy="142" r="8"/></g><g fill="#fff"><rect x="90" y="84" width="20" height="30" rx="3"/><rect x="114" y="92" width="18" height="22" rx="3" fill="#d7261e"/><rect x="136" y="88" width="14" height="26" rx="3" fill="#8fb6ea"/></g><g stroke="#5b6472" stroke-width="4" fill="none"><path d="M240 40 V140"/><path d="M200 60 H280"/><path d="M200 60 l-16 36 h32Z"/><path d="M280 60 l-16 36 h32Z"/></g><rect x="220" y="138" width="40" height="8" rx="2" fill="#5b6472"/>`,
 poem:i=>bg(i,"#fbe8c8","#f6d39a")+`<path d="M60 60 Q110 46 160 62 V150 Q110 136 60 150Z" fill="#fff"/><path d="M160 62 Q210 46 260 60 V150 Q210 136 160 150Z" fill="#f4f4f4"/><path d="M160 62 V150" stroke="#c9b48a" stroke-width="2"/>${[0,1,2,3,4].map(r=>`<rect x="76" y="${76+r*13}" width="${64-r%2*12}" height="3" fill="#b9b2a4"/><rect x="176" y="${76+r*13}" width="${58-r%3*10}" height="3" fill="#b9b2a4"/>`).join("")}<path d="M236 20 L248 66 L236 58 L224 66Z" fill="#d7261e"/><path d="M252 20 L264 66 L252 58 L240 66Z" fill="#0d2b52"/><circle cx="244" cy="76" r="20" fill="#c98a1a"/><circle cx="244" cy="76" r="14" fill="#e3a63b"/><text x="244" y="82" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#fff">3</text>`,
-storm:i=>bg(i,"#2b323d","#56606e")+`<g fill="#1c2129"><ellipse cx="90" cy="46" rx="70" ry="26"/><ellipse cx="160" cy="36" rx="60" ry="28"/><ellipse cx="240" cy="48" rx="80" ry="26"/></g><path d="M170 60 L150 100 H168 L152 140 L196 88 H176 L192 60Z" fill="#ffe066"/>${Array.from({length:40},(_,k)=>`<circle cx="${(k*53)%320}" cy="${70+(k*29)%70}" r="2.4" fill="#e8f1ff" opacity=".85"/>`).join("")}<g><path d="M0 140 L30 120 L60 140Z" fill="#7a3b2a"/><rect x="6" y="140" width="48" height="40" fill="#c9b79c"/><path d="M220 136 L260 110 L300 136Z" fill="#7a3b2a"/><rect x="228" y="136" width="64" height="44" fill="#d8c6a8"/><rect x="80" y="150" width="120" height="30" fill="#3a4250"/></g>`,
+storm:i=>bg(i,"#2b323d","#56606e")+`<g fill="#1c2129"><ellipse cx="90" cy="46" rx="70" ry="26"/><ellipse cx="160" cy="36" rx="60" ry="28"/><ellipse cx="240" cy="48" rx="80" ry="26"/></g><path class="bolt" d="M170 60 L150 100 H168 L152 140 L196 88 H176 L192 60Z" fill="#ffe066"/>${Array.from({length:40},(_,k)=>`<circle cx="${(k*53)%320}" cy="${70+(k*29)%70}" r="2.4" fill="#e8f1ff" opacity=".85"/>`).join("")}<g><path d="M0 140 L30 120 L60 140Z" fill="#7a3b2a"/><rect x="6" y="140" width="48" height="40" fill="#c9b79c"/><path d="M220 136 L260 110 L300 136Z" fill="#7a3b2a"/><rect x="228" y="136" width="64" height="44" fill="#d8c6a8"/><rect x="80" y="150" width="120" height="30" fill="#3a4250"/></g>`,
 agro:i=>bg(i,"#8fd0f0","#e8f6fc")+sun(60,40,18)+`<rect x="0" y="104" width="320" height="76" fill="#8cb33a"/>${[0,1,2,3,4,5].map(r=>`<path d="M${-40+r*10} ${180} L${120+r*28} 104" stroke="#6d9128" stroke-width="5"/>`).join("")}<rect x="200" y="62" width="90" height="56" fill="#e9eef6"/><path d="M200 62 l22 -14 v14 l22 -14 v14 l22 -14 v14 l24 -14 v14Z" fill="#c9d3e2"/><rect x="270" y="24" width="12" height="40" fill="#9aa6b6"/><circle cx="282" cy="18" r="8" fill="#fff" opacity=".7"/><rect x="214" y="78" width="14" height="14" fill="#2f6db3"/><rect x="238" y="78" width="14" height="14" fill="#2f6db3"/><rect x="262" y="96" width="16" height="22" fill="#5b6472"/><g fill="#f2a900"><rect x="140" y="88" width="10" height="20"/><rect x="156" y="82" width="10" height="26"/><rect x="172" y="92" width="10" height="16"/></g>`,
 energy:i=>bg(i,"#7cc0ea","#d9f0fb")+sun(64,38,18)+hills("#b48a52","#9c7440")+`<g transform="translate(250 30)"><rect x="-2" y="0" width="4" height="96" fill="#f4f6f9"/><g fill="#fff"><path d="M0 0 L-6 -32 L6 -32Z"/><path d="M0 0 L30 12 L24 22Z"/><path d="M0 0 L-28 18 L-22 26Z"/></g></g>${[0,1,2].map(k=>`<rect x="${40+k*62}" y="104" width="54" height="40" rx="3" fill="#e9eef6"/><rect x="${40+k*62}" y="104" width="54" height="8" fill="#2f6db3"/><rect x="${58+k*62}" y="120" width="18" height="12" rx="2" fill="#3fb36b"/><rect x="${76+k*62}" y="124" width="3" height="4" fill="#3fb36b"/>`).join("")}`,
 sport:i=>bg(i,"#e0f2fe","#bae6fd")+`<rect x="0" y="150" width="320" height="30" fill="#f2a900" opacity=".35"/><rect x="130" y="96" width="60" height="64" fill="#e8541c"/><rect x="70" y="116" width="60" height="44" fill="#94a3b8"/><rect x="190" y="126" width="60" height="34" fill="#b7791f"/><text x="160" y="140" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#fff">1</text><text x="100" y="146" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#fff">2</text><text x="220" y="150" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#fff">3</text>${[[136,"#d7261e"],[160,"#2563eb"],[184,"#d7261e"]].map(([x,c],k)=>`<path d="M${x-8} 22 L${x} 50 L${x+8} 22Z" fill="${c}"/><circle cx="${x}" cy="${60+k%2*4}" r="13" fill="${k==2?"#cd7f32":"#f2c230"}" stroke="#fff" stroke-width="2"/>`).join("")}`,
 heritage:i=>bg(i,"#fde7d3","#fbd0ae")+sun(262,40,18,"#ffcf3f")+`<rect x="0" y="152" width="320" height="28" fill="#e0b48c"/><g fill="#fff7ef" stroke="#e8b48c"><rect x="10" y="108" width="70" height="44"/><rect x="240" y="112" width="74" height="40"/></g><g fill="#e8541c" opacity=".8"><path d="M6 110 L45 92 L84 110Z"/><path d="M236 114 L277 96 L318 114Z"/></g><g fill="#f39a5e"><rect x="22" y="120" width="12" height="18"/><rect x="56" y="120" width="12" height="18"/><rect x="254" y="124" width="12" height="18"/><rect x="288" y="124" width="12" height="18"/></g><g fill="#fffaf5" stroke="#e8b48c"><rect x="112" y="70" width="28" height="82"/><rect x="180" y="70" width="28" height="82"/><rect x="140" y="88" width="40" height="64"/></g><g fill="#e8541c"><path d="M112 70 L126 46 L140 70Z"/><path d="M180 70 L194 46 L208 70Z"/><path d="M140 88 L160 72 L180 88Z"/></g><path d="M152 152 v-20 a8 8 0 0 1 16 0 v20Z" fill="#b45309"/>`,
-school:i=>bg(i,"#eaf7ef","#cdeed9")+sun(270,40,16,"#ffcf3f")+`<rect x="0" y="150" width="320" height="30" fill="#9bd3ae"/>${[["#d7261e",70],["#ffcf3f",84],["#3fb36b",98],["#8fb6ea",112]].map(([c,y])=>`<rect x="60" y="${y+38}" width="${150-y/3}" height="14" rx="2" fill="${c}"/>`).join("")}<path d="M110 60 L180 34 L250 60 L180 86Z" fill="#1f2937"/><path d="M142 72 V100 Q180 116 218 100 V72 L180 86Z" fill="#1f2937"/><path d="M240 64 V96" stroke="#ffcf3f" stroke-width="3"/><circle cx="240" cy="100" r="5" fill="#ffcf3f"/>`
+school:i=>bg(i,"#eaf7ef","#cdeed9")+sun(270,40,16,"#ffcf3f")+`<rect x="0" y="150" width="320" height="30" fill="#9bd3ae"/>${[["#d7261e",70],["#ffcf3f",84],["#3fb36b",98],["#8fb6ea",112]].map(([c,y])=>`<rect x="60" y="${y+38}" width="${150-y/3}" height="14" rx="2" fill="${c}"/>`).join("")}<path d="M110 60 L180 34 L250 60 L180 86Z" fill="#1f2937"/><path d="M142 72 V100 Q180 116 218 100 V72 L180 86Z" fill="#1f2937"/><path d="M240 64 V96" stroke="#ffcf3f" stroke-width="3"/><circle cx="240" cy="100" r="5" fill="#ffcf3f"/>`,
+police:i=>bg(i,"#cfe6f7","#eef7fd")+`<rect y="132" width="320" height="48" fill="#5b6270"/><rect y="128" width="320" height="6" fill="#c9ced6"/>${[0,1,2,3,4].map(k=>`<rect x="${10+k*66}" y="154" width="34" height="4" fill="#f4f4f4"/>`).join("")}<g transform="translate(60 62)"><circle class="tw" cx="100" cy="18" r="22" fill="#2563eb" opacity=".18"/><path d="M10 62 Q12 40 40 38 L70 22 H130 L160 38 Q186 40 188 62 Z" fill="#fff" stroke="#d7dbe2" stroke-width="2"/><rect x="10" y="50" width="178" height="12" fill="#1d4ed8"/><path d="M78 26 H124 L146 38 H64 Z" fill="#9cc7ea"/><rect x="88" y="12" width="14" height="8" rx="2" fill="#d7261e"/><rect x="102" y="12" width="14" height="8" rx="2" fill="#2563eb"/><circle cx="50" cy="64" r="14" fill="#1f2937"/><circle cx="50" cy="64" r="6" fill="#9ca3af"/><circle cx="150" cy="64" r="14" fill="#1f2937"/><circle cx="150" cy="64" r="6" fill="#9ca3af"/></g>`,
+health:i=>bg(i,"#e6f6f0","#c9eee0")+sun(276,36,14)+`<rect y="150" width="320" height="30" fill="#a7dcc4"/><rect x="70" y="62" width="180" height="92" rx="4" fill="#fff"/><rect x="70" y="62" width="180" height="12" fill="#e2ece8"/>${[0,1,2].map(r=>[0,1,2,3,4].map(c=>`<rect x="${84+c*32}" y="${84+r*20}" width="18" height="11" rx="2" fill="#bfe1f2"/>`).join("")).join("")}<rect x="138" y="128" width="44" height="26" fill="#9fd3bd"/><g transform="translate(160 38)"><circle r="22" fill="#fff" stroke="#d7261e" stroke-width="3"/><rect x="-5" y="-14" width="10" height="28" fill="#d7261e"/><rect x="-14" y="-5" width="28" height="10" fill="#d7261e"/></g>`,
+christmas:i=>bg(i,"#fff1ec","#ffd9cc")+`<path d="M0 30 Q80 60 160 30 T320 30" fill="none" stroke="#7a4b2a" stroke-width="2"/>${[...Array(9)].map((_,k)=>`<circle class="tw" cx="${18+k*36}" cy="${k%2?44:36}" r="5" fill="${["#ffc531","#d7261e","#16a34a","#2563eb"][k%4]}" style="animation-delay:${(k%4)*.4}s"/>`).join("")}<rect y="150" width="320" height="30" fill="#f6c4b4"/><path d="M160 46 L206 150 H114 Z" fill="#15803d"/><path d="M160 46 L196 112 H124 Z" fill="#16a34a"/><path d="M160 46 L186 80 H134 Z" fill="#22c55e"/><rect x="152" y="150" width="16" height="14" fill="#7a4b2a"/><path d="M160 34 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1Z" fill="#ffc531"/>${[[142,100,"#ffc531"],[176,118,"#d7261e"],[150,132,"#2563eb"],[170,90,"#fff"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`).join("")}<rect x="216" y="128" width="34" height="30" fill="#d7261e"/><rect x="230" y="128" width="6" height="30" fill="#ffc531"/><rect x="64" y="134" width="28" height="24" fill="#2563eb"/><rect x="75" y="134" width="6" height="24" fill="#fff"/>`,
+road:i=>bg(i,"#bfe3f7","#f1f9fe")+sun(250,46,18)+hills("#d9b98a","#c9a46b")+`<path d="M120 180 L154 112 H166 L200 180Z" fill="#5b6270"/><path d="M160 118 v8 M160 136 v12 M160 158 v18" stroke="#fff" stroke-width="3"/><g transform="translate(240 92)"><rect x="-2" y="18" width="4" height="52" fill="#6b7280"/><path d="M-22 -6 h44 v22 q0 10 -22 14 q-22 -4 -22 -14Z" fill="#fff" stroke="#111827" stroke-width="2"/><text x="0" y="12" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="12" fill="#111827">PI</text></g>`,
+money:i=>bg(i,"#fff7e6","#ffe9bf")+`<rect y="150" width="320" height="30" fill="#f6d79a"/>${[[60,110,40],[100,86,64],[140,64,86],[180,98,52]].map(([x,y,h])=>`<rect x="${x}" y="${y}" width="28" height="${h}" rx="3" fill="#e8541c" opacity=".85"/>`).join("")}<path d="M54 104 L114 80 L154 58 L196 92" fill="none" stroke="#111827" stroke-width="3"/>${[0,1,2,3].map(k=>`<ellipse cx="250" cy="${146-k*9}" rx="26" ry="8" fill="${k%2?"#f2c230":"#e3a63b"}" stroke="#b7791f"/>`).join("")}<g transform="rotate(-10 260 87)"><rect x="228" y="70" width="64" height="34" rx="4" fill="#16a34a"/><circle cx="260" cy="87" r="9" fill="#86efac"/></g>`
 };
+const KC={"Cidade":"build","Política":"court","Polícia":"police","Saúde":"health","Educação":"school","Cultura":"stage","Região":"road","Economia":"money","Esporte":"sport"};
 let uid=0;
-const art=n=>`<span class="pic"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ART[n.k]||ART[KC[n.c]]||ART.build)(uid++)}</svg><small>Ilustração</small></span>`;
-const TC={"Cidade":"#e8541c","Política":"#2563eb","Polícia":"#d7261e","Educação":"#0f9d58","Cultura":"#c026d3","Região":"#0891b2","Economia":"#b7791f","Esporte":"#db2777"};
-const tg=c=>`<span class="tag" style="color:${TC[c]||"#d7261e"}">${esc(c)}</span>`;
-const SECS=["Tudo","Cidade","Política","Polícia","Educação","Cultura","Esporte","Região","Economia"];
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
-const UP=new Date(D.atualizado);const ref=new Date(UP.getFullYear(),UP.getMonth(),UP.getDate());
-const now=new Date();const base=(now>ref&&now-ref<864e5*400)?new Date(now.getFullYear(),now.getMonth(),now.getDate()):ref;
-const ago=n=>{const x=Math.round((base-pd(n.d))/864e5);return x<=0?(n.h?"Hoje, "+n.h:"Hoje"):x==1?"Ontem":"Há "+x+" dias"};
-const short=n=>{const x=Math.round((base-pd(n.d))/864e5);return x<=0?(n.h||"Hoje"):x==1?"Ontem":pd(n.d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})};
-let sec="Tudo",q="";
-try{sec=SECS.find(s=>s.toLowerCase()==decodeURIComponent(location.hash.slice(1)))||"Tudo"}catch(e){}
-const nav=document.getElementById("secs");
-nav.innerHTML=SECS.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join("")+`<a class="jl" href="#servicos">Serviços</a><a class="jl" href="#envie">Envie</a><a class="jl" href="#sobre">Quem somos</a>`+`<label class="find"><span class="meta" style="position:absolute;left:-9999px">Buscar</span><input id="q" type="search" placeholder="Buscar notícia"></label>`;
-document.getElementById("track").innerHTML=[...N,...N].map(n=>`<a href="${esc(n.u)}">${esc(n.t)}</a>`).join("");
-function match(n){return (sec=="Tudo"||n.c==sec)&&(!q||(n.t+" "+n.s+" "+n.c).toLowerCase().includes(q))}
-function card(n,cls){return `<a href="${esc(n.u)}">${art(n)}${tg(n.c)}<${cls}>${esc(n.t)}</${cls}><p>${esc(n.s)}</p><div class="meta">${esc(n.f)} · ${ago(n)}</div></a>`}
-let io=null,ok=false;setTimeout(()=>{if(!ok)document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"))},1500);try{io=new IntersectionObserver(es=>es.forEach(e=>{ok=true;if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px 0px"})}catch(e){}
-function reveal(){document.querySelectorAll(".rv:not(.in)").forEach((el,k)=>{if(io){el.style.transitionDelay=(k%4)*70+"ms";io.observe(el)}else el.classList.add("in")})}
-function render(){
-  nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==sec));
-  const L=N.filter(n=>n.lo&&match(n)).sort((a,b)=>b.d.localeCompare(a.d)||a.id-b.id);
-  const R=N.filter(n=>!n.lo&&match(n));
-  const top=document.getElementById("top");
-  if(!L.length&&!R.length){top.innerHTML=`<p class="empty">Nenhuma notícia encontrada${q?` para “${esc(q)}”`:""}.</p>`}
-  else if(!L.length){top.innerHTML=""}
-  else{const[a,...rest]=L;top.innerHTML=`<div class="lead rv">${card(a,"h2")}</div><div class="subs">${rest.slice(0,6).map(n=>card(n,"h3").replace("<a ","<a class=\"rv\" ")).join("")}</div>`}
-  document.getElementById("reg").innerHTML=R.length?R.map(n=>`<a class="rv" href="${esc(n.u)}">${art(n)}<div>${tg(n.c)}<span class="t">${esc(n.t)}</span><span class="meta">${esc(n.f)} · ${ago(n)}</span></div></a>`).join(""):`<p class="meta">Sem notícias da região nesta seleção.</p>`;
-  document.getElementById("feed").innerHTML=N.slice().sort((a,b)=>b.d.localeCompare(a.d)||a.id-b.id).map(n=>`<li class="rv"><time>${short(n)}</time><a href="${esc(n.u)}" class="t">${esc(n.t)}${Math.round((base-pd(n.d))/864e5)<=0?'<span class="novo">NOVO</span>':""}</a></li>`).join("");
-  reveal();
-}
-nav.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sec=b.dataset.s;try{history.replaceState(null,"",sec=="Tudo"?location.pathname:"#"+encodeURIComponent(sec.toLowerCase()))}catch(_){}render()});
-document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
-document.getElementById("ag").innerHTML=AG.map(a=>`<li><div class="d"><b>${a[0]}</b><span>${a[1]}</span></div><div><strong>${esc(a[2])}</strong><span class="meta">${esc(a[3])}</span></div></li>`).join("");
-function tick(){const t=new Date(2026,11,26)-new Date();const el=document.getElementById("cd");if(t<=0){el.innerHTML=`<div><b>Hoje</b><span>é festa</span></div>`;return}
-  const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,ss=Math.floor(t/1e3)%60;el.innerHTML=`<div><b>${d}</b><span>dias</span></div><div><b>${h}</b><span>horas</span></div><div><b>${m}</b><span>min</span></div><div><b class="tk">${ss}</b><span>seg</span></div>`}
-tick();setInterval(tick,1000);
-render();
-try{const tz={timeZone:"America/Fortaleza"};const dt=UP.toLocaleDateString("pt-BR",{...tz,weekday:"long",day:"numeric",month:"long",year:"numeric"});document.getElementById("today").textContent=dt.charAt(0).toUpperCase()+dt.slice(1);const hm=UP.toLocaleTimeString("pt-BR",{...tz,hour:"2-digit",minute:"2-digit"}).replace(":","h");document.getElementById("uph").textContent=hm;document.getElementById("ed").textContent=`Edição de ${UP.toLocaleDateString("pt-BR",{...tz,day:"numeric",month:"long",year:"numeric"})}, ${hm} (horário de Brasília).`}catch(e){}
-const PUB=UP.getTime();function upd(){const m=Math.floor((Date.now()-PUB)/6e4);const e=document.getElementById("upd");if(m<0||m>1440){e.textContent="";return}e.textContent=m<1?"· agora mesmo":m<60?`· há ${m} min`:`· há ${Math.floor(m/60)}h`}upd();setInterval(upd,30000);
+const art=n=>`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ART[n.k]||ART[KC[n.c]]||ART.build)(uid++)}</svg>`;
+const pic=(n,c="")=>`<a class="pic ${c}" href="${href(n.u)}" tabindex="-1" aria-hidden="true">${art(n)}<small>Ilustração</small></a>`;
+const tagH=n=>`<span class="tag" style="color:${cc(n.c)}">${esc(n.c)}</span>`;
+const shareTxt=n=>`${n.t}\n${okU(n.u)?n.u:""}\n\nMais notícias de Oeiras: ${SITE}`;
+const wa=n=>"https://wa.me/?text="+encodeURIComponent(shareTxt(n));
+const shb=n=>`<a class="shb" href="${esc(wa(n))}" target="_blank" rel="noopener" data-share="${esc(n.id)}" aria-label="Compartilhar: ${esc(n.t)}">${IC.share}<span>Compartilhar</span></a>`;
+const card=(n,rv=true)=>`<article class="card${rv?" rv":""}">${pic(n)}<div class="ct">${tagH(n)}<h3><a href="${href(n.u)}">${esc(n.t)}</a></h3><p>${esc(n.s)}</p><div class="mr"><span class="meta">${esc(n.f)} · ${esc(ago(n))}</span>${shb(n)}</div></div></article>`;
+const leadH=n=>`<article class="lead rv">${pic(n)}<div class="ct">${tagH(n)}<h2><a href="${href(n.u)}">${esc(n.t)}</a></h2><p>${esc(n.s)}</p><div class="mr"><span class="meta">${esc(n.f)} · ${esc(ago(n))}</span>${shb(n)}</div></div></article>`;
 
-const WHATS="";
-const fmtD=d=>pd(d).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit"}).replace(".","");
-const wxIcon=c=>/trovo|chuva|pancad/i.test(c)?'<svg viewBox="0 0 32 32"><path d="M9 21a6 6 0 0 1 1-12 8 8 0 0 1 15 3 4.5 4.5 0 0 1-1 9Z" fill="#94a3b8"/><path d="M15 20l-3 6h3l-2 5 6-8h-3l2-3Z" fill="#f2a900"/></svg>':'<svg viewBox="0 0 32 32"><circle cx="12" cy="12" r="6" fill="#f2a900"/><path d="M10 26a6 6 0 0 1 1-11 7 7 0 0 1 13 2.5 4.3 4.3 0 0 1-.5 8.5Z" fill="#e2e8f0"/></svg>';
-try{const T=D.tempo;document.getElementById("wx").innerHTML=T.dias.map(([d,mn,mx,c,ch],k)=>`<div title="${esc(c)}"><b>${k==0&&Math.round((base-pd(d))/864e5)==0?"Hoje":esc(fmtD(d))}</b>${wxIcon(c)}<span class="mx">${+mx}°</span> <span class="mn">${+mn}°</span><div class="ch">${ch?"☂ "+(+ch)+"%":"&nbsp;"}</div></div>`).join("");const a=document.getElementById("wxs");a.textContent=T.fonte;if(/^https:\/\//.test(T.u))a.href=T.u}catch(e){}
-try{const B=D.onibus;document.getElementById("ida").innerHTML=B.ida.map(t=>`<span>${esc(t)}</span>`).join("");document.getElementById("volta").innerHTML=B.volta.map(t=>`<span>${esc(t)}</span>`).join("");document.getElementById("busn").textContent=B.nota}catch(e){}
-try{document.getElementById("farm").innerHTML=D.farmacias.map(([n,e,t])=>`<li><strong>${esc(n)}</strong><br><span class="meta">${esc(e)}${t?" · "+esc(t):""}</span></li>`).join("")}catch(e){}
-try{document.getElementById("conc").textContent=D.concursos.texto;document.getElementById("concl").innerHTML=D.concursos.links.filter(l=>/^https:\/\//.test(l[1])).map(([t,u])=>`<li><a class="lk" href="${esc(u)}">${esc(t)}</a></li>`).join("")}catch(e){}
-try{document.getElementById("obit").innerHTML=D.falecimentos.map(([n,x,d,u])=>`<li>${/^https:\/\//.test(u)?`<a href="${esc(u)}"><strong>${esc(n)}</strong></a>`:`<strong>${esc(n)}</strong>`}<br><span class="meta">${esc(x)} ${pd(d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}</span></li>`).join("")}catch(e){}
-try{const M=D.mural||[];document.getElementById("mural").innerHTML=M.length?M.map(([t,x,d])=>`<div class="post"><b>${esc(t)}</b><span>${esc(x)}</span><div class="meta">${esc(d||"")}</div></div>`).join(""):`<div class="post"><b>Seja o primeiro a anunciar</b><span>Vende, aluga, perdeu ou achou alguma coisa? Mande pelo formulário e o seu recado aparece aqui.</span></div>`}catch(e){}
-try{document.getElementById("fontes").innerHTML="Fontes desta edição: "+D.fontes.filter(f=>/^https:\/\//.test(f[1])).map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join("")}catch(e){}
+/* manchete: destaque marcado ou a notícia mais forte do dia mais recente de Oeiras */
+const WT=["Política","Cidade","Polícia","Saúde","Educação","Economia","Cultura","Esporte","Região"];
+function pickLead(){const loc=N.filter(n=>+n.lo===1),pool=loc.length?loc:N;if(!pool.length)return null;const marked=pool.find(n=>+n.dest===1&&dd(n)<=1);if(marked)return marked;const top=pool.reduce((a,n)=>n.d>a?n.d:a,"");return pool.filter(n=>n.d===top).sort((a,b)=>((WT.indexOf(a.c)+1)||99)-((WT.indexOf(b.c)+1)||99)||byNew(a,b))[0]}
+const LEAD=pickLead();
+const HOME=LEAD?[LEAD,...N.filter(n=>n!==LEAD)]:N.slice();
+
+/* tempo */
+const T=D.tempo||{},DAYS=(Array.isArray(T.dias)?T.dias:[]).filter(d=>Array.isArray(d)&&d.length>=4);
+const tdS=fz().toISOString().slice(0,10);
+const TODAY=DAYS.find(d=>d[0]===tdS)||DAYS.find(d=>dayN(d[0])>=todayN())||null;
+function wkind(c){c=norm(c);const sol=/sol/.test(c);if(/trovo/.test(c))return sol?"sunstorm":"storm";if(/chuv|pancad|garoa/.test(c))return sol?"sunrain":"rain";if(/encoberto|nublado/.test(c)&&!sol)return"cloud";if(/nuve/.test(c))return"partly";return"sun"}
+const WL={sun:"Sol",partly:"Sol e nuvens",cloud:"Nublado",rain:"Chuva",sunrain:"Sol e pancadas",storm:"Trovoadas",sunstorm:"Sol e trovoadas"};
+const rays=(cx,cy,r1,r2,n,w)=>`<g class="spin" stroke="#f5a524" stroke-width="${w}" stroke-linecap="round">${[...Array(n)].map((_,k)=>`<path d="M${cx} ${cy-r1}v-${r2}" transform="rotate(${k*360/n} ${cx} ${cy})"/>`).join("")}</g>`;
+const CLD=(y,f,s)=>`<path d="M13 ${y}h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2A9 9 0 0 0 13 ${y}Z" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const drops=(y,xs)=>xs.map((x,k)=>`<path class="drop" style="animation-delay:${k*.25}s" d="M${x} ${y}l-2 6" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round"/>`).join("");
+const WI={
+sun:`<svg viewBox="0 0 48 48" aria-hidden="true">${rays(24,24,14,5,8,3)}<circle cx="24" cy="24" r="10" fill="#ffc531"/></svg>`,
+partly:`<svg viewBox="0 0 48 48" aria-hidden="true">${rays(18,18,11,4,6,2.6)}<circle cx="18" cy="18" r="8" fill="#ffc531"/>${CLD(40,"#fff","#cfd6de")}</svg>`,
+cloud:`<svg viewBox="0 0 48 48" aria-hidden="true">${CLD(38,"#e7ebf0","#b9c2cc")}</svg>`,
+rain:`<svg viewBox="0 0 48 48" aria-hidden="true">${CLD(30,"#e7ebf0","#9fb0c2")}${drops(34,[16,24,32])}</svg>`,
+sunrain:`<svg viewBox="0 0 48 48" aria-hidden="true">${rays(17,15,10,4,6,2.4)}<circle cx="17" cy="15" r="7" fill="#ffc531"/>${CLD(32,"#fff","#a9b6c4")}${drops(36,[18,26,34])}</svg>`,
+storm:`<svg viewBox="0 0 48 48" aria-hidden="true">${CLD(28,"#cfd6de","#8796a7")}<path class="bolt" d="M25 28l-6 10h5l-3 8 9-12h-5l3-6Z" fill="#ffc531"/>${drops(32,[14,34])}</svg>`,
+sunstorm:`<svg viewBox="0 0 48 48" aria-hidden="true">${rays(17,15,10,4,6,2.4)}<circle cx="17" cy="15" r="7" fill="#ffc531"/>${CLD(32,"#eef1f5","#8796a7")}<path class="bolt" d="M27 32l-5 8h4l-2 6 7-9h-4l2-5Z" fill="#f5a524"/></svg>`,
+moon:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8a16 16 0 1 0 10 26A13 13 0 0 1 30 8Z" fill="#f5d77a"/></svg>`};
+function period(){const f=fz(),h=f.getUTCHours()+f.getUTCMinutes()/60;return{h,p:h>=5&&h<6.6?"dawn":h>=6.6&&h<16?"day":h>=16&&h<17.6?"gold":h>=17.6&&h<18.6?"dusk":"night"}}
+const wIcon=(c,nowFlag)=>{const k=wkind(c);if(nowFlag&&period().p==="night"&&(k==="sun"||k==="partly"))return WI.moon;return WI[k]};
+
+/* cenário de Oeiras agora */
+const hx=h=>{h=h.replace("#","");return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const mix=(a,b,t)=>"#"+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,"0")).join("");
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const PAL={dawn:{sky:["#8fb1e3","#ffd8b4"],tint:"#9db8e6",tt:.12,hill:"#c6ad8c"},day:{sky:["#4fa9ee","#d3ebfb"],tint:"#ffffff",tt:0,hill:"#cdb98f"},gold:{sky:["#f59e63","#ffe1a4"],tint:"#ffb070",tt:.14,hill:"#c49a72"},dusk:{sky:["#55509f","#f29b84"],tint:"#6b5c9a",tt:.32,hill:"#8a7393"},night:{sky:["#1b2456","#46498d"],tint:"#1e2458",tt:.58,hill:"#353a72"}};
+function sceneSVG(){
+ seed=7;const{h,p}=period(),P=PAL[p],night=p==="night"||p==="dusk";
+ const W=TODAY?String(TODAY[3]):"",kind=wkind(W),wet=/rain|storm/.test(kind),grey=wet&&!/sol/i.test(W);
+ const dec=fz().getUTCMonth()===11,Tn=c=>P.tt?mix(c,P.tint,P.tt):c;
+ const sky=grey&&!night?["#8fa4b6","#d6dee5"]:P.sky;
+ let s=`<defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="sung"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient><radialGradient id="lmp"><stop offset="0" stop-color="#ffd36b" stop-opacity=".8"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs><rect x="-800" y="-10" width="2800" height="350" fill="url(#skg)"/>`;
+ if(p==="night")for(let i=0;i<80;i++){const x=-700+rnd()*2600,y=rnd()*180,r=rnd()*1.4+.4;s+=`<circle class="tw" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff" style="animation-delay:${(rnd()*3).toFixed(2)}s"/>`}
+ if(night&&p==="night")s+=`<g transform="translate(860 72)"><circle r="46" fill="url(#sung)" opacity=".45"/><circle r="20" fill="#f6f1d8"/><circle cx="9" cy="-6" r="17" fill="${sky[0]}"/></g>`;
+ else{const t=Math.min(1,Math.max(0,(h-5.3)/13.4)),x=300+t*600,y=236-190*Math.sin(Math.PI*t);s+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><circle r="74" fill="url(#sung)"/><circle r="${p==="day"?26:30}" fill="${p==="day"?"#ffd34a":"#ffb347"}"/></g>`}
+ const cl=(x,y,sc,c,k)=>`<g class="${k}"><g transform="translate(${x} ${y}) scale(${sc})"><ellipse cx="0" cy="0" rx="46" ry="18" fill="${c}"/><ellipse cx="-26" cy="5" rx="28" ry="14" fill="${c}"/><ellipse cx="22" cy="-8" rx="30" ry="20" fill="${c}"/><ellipse cx="36" cy="6" rx="26" ry="12" fill="${c}"/></g></g>`;
+ const cw=night?"#c9c9e6":grey?"#eef2f5":"#ffffff";
+ s+=cl(140,70,1.1,cw,"cl")+cl(-180,52,.9,cw,"cl c2")+cl(560,44,.8,cw,"cl c2")+cl(1000,88,1.25,cw,"cl c3");
+ if(wet){const rc=night?"#8c8fb8":"#9aa8b6";s+=`<g>${cl(800,66,1.5,rc,"")}${[...Array(14)].map((_,i)=>`<path class="rn" d="M${750+i*9} 92 l-6 18" stroke="${night?"#c7cbea":"#7f93a6"}" stroke-width="2" stroke-linecap="round" style="animation-delay:${((i%5)*.18).toFixed(2)}s"/>`).join("")}</g>`;if(/storm/.test(kind))s+=`<path class="bolt" d="M812 90 l-12 26 h10 l-8 22 22-30 h-11 l9-18Z" fill="#ffe066"/>`}
+ s+=`<path d="M-800 250 Q-560 170 -330 222 T120 208 Q300 150 470 214 T900 200 Q1120 150 1300 210 T2000 220 V330 H-800Z" fill="${P.hill}" opacity=".92"/><path d="M-800 268 Q-500 232 -200 258 T400 250 T1000 252 T1600 246 T2000 256 V330 H-800Z" fill="${mix(P.hill,"#000000",.08)}"/>`;
+ const palm=(x,b,sc,col)=>{let g=`<g transform="translate(${x} ${b}) scale(${sc})"><path d="M0 0 C3 -40 -3 -80 4 -118" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/>`;for(let a=-170;a<=-10;a+=16){const r=a*Math.PI/180,L=36+(((a+170)/16)%2?6:0);g+=`<path d="M4 -118 L${(4+Math.cos(r)*L).toFixed(1)} ${(-118+Math.sin(r)*L).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`}for(let a=-160;a<=-20;a+=35){const r=a*Math.PI/180;g+=`<path d="M4 -118 L${(4+Math.cos(r)*24).toFixed(1)} ${(-104+Math.sin(r)*12).toFixed(1)}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`}return g+"</g>"};
+ const pc=Tn("#5d7a4a");s+=palm(250,292,.95,pc)+palm(320,292,.7,pc)+palm(1000,292,.92,pc)+palm(-130,292,.85,pc)+palm(1360,292,.8,pc);
+ const cols=["#fbe3c4","#ffffff","#cfe3ef","#f6cfc0","#fff0a6","#d6ead0","#f2d7e6","#e9e2d4"];let x=-760,i=0;
+ while(x<1960){const w=70+Math.floor(rnd()*60);if(x+w>440&&x<760){x=762;continue}
+  const hh=60+Math.floor(rnd()*44),y=292-hh,c=Tn(cols[i%cols.length]),rf=Tn("#c4572e"),tr=Tn("#e8dccb"),lit=night&&(i*7)%3!==0,wc=night?(lit?"#ffd36b":"#2c3160"):Tn("#7d98ad"),sh=Tn("#3f6f8f");
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="6" fill="${tr}"/><path d="M${x-4} ${y} L${x+6} ${y-14} H${x+w-6} L${x+w+4} ${y}Z" fill="${rf}"/><path d="M${x+w/2-9} 292 V262 a9 9 0 0 1 18 0 V292Z" fill="${Tn("#6b4a33")}"/>`;
+  [x+10,x+w-26].forEach(wx=>{s+=`${lit?`<rect x="${wx-6}" y="${y+10}" width="28" height="34" rx="6" fill="#ffd36b" opacity=".2"/>`:""}<rect x="${wx}" y="${y+16}" width="16" height="22" rx="2" fill="${wc}"/><rect x="${wx-3}" y="${y+16}" width="3" height="22" fill="${sh}"/><rect x="${wx+16}" y="${y+16}" width="3" height="22" fill="${sh}"/>`});
+  x+=w+2+Math.floor(rnd()*6);i++}
+ const F=night?"#f3e4c2":"#fbf8f1",Tr=night?"#d8c193":"#e6dccb",Sh=night?"#e5cfa0":"#efe7da",Dk=night?"#6b4a2b":"#5e4535",Gl=night?"#ffd36b":"#7d98ad",Cr=night?"#f3e4c2":"#6b5b4a";
+ if(night)s+=`<ellipse cx="600" cy="292" rx="220" ry="54" fill="#ffd36b" opacity=".16"/>`;
+ const tower=x0=>`<rect x="${x0}" y="122" width="60" height="170" fill="${F}"/><rect x="${x0+44}" y="122" width="16" height="170" fill="${Sh}"/><path d="M${x0-2} 116 Q${x0+30} 64 ${x0+62} 116Z" fill="${F}" stroke="${Tr}" stroke-width="3"/><rect x="${x0-5}" y="112" width="70" height="10" fill="${Tr}"/><rect x="${x0-3}" y="196" width="66" height="7" fill="${Tr}"/><path d="M${x0+14} 172 V146 a16 16 0 0 1 32 0 V172Z" fill="${Dk}"/><path d="M${x0+20} 254 V226 a10 10 0 0 1 20 0 V254Z" fill="${Gl}"/><rect x="${x0+26}" y="72" width="8" height="20" fill="${Tr}"/><path d="M${x0+30} 50 V74 M${x0+23} 58 H${x0+37}" stroke="${Cr}" stroke-width="3" stroke-linecap="round"/>`;
+ s+=tower(478)+tower(662)+`<rect x="538" y="150" width="124" height="142" fill="${F}"/><path d="M528 154 L600 100 L672 154Z" fill="${F}" stroke="${Tr}" stroke-width="4" stroke-linejoin="round"/><path d="M600 76 V102 M590 86 H610" stroke="${Cr}" stroke-width="3.5" stroke-linecap="round"/><circle cx="600" cy="186" r="14" fill="${Gl}" stroke="${Tr}" stroke-width="4"/><rect x="536" y="210" width="128" height="7" fill="${Tr}"/><path d="M578 292 V250 a22 22 0 0 1 44 0 V292Z" fill="${Dk}"/>${night?`<path d="M585 292 V252 a15 15 0 0 1 30 0 V292Z" fill="#ffcf6b" opacity=".5"/>`:""}<rect x="512" y="290" width="176" height="6" fill="${Tr}"/>`;
+ if(dec){const gar=(x1,y1,x2,y2,cy,n)=>{const mx=(x1+x2)/2;let g=`<path d="M${x1} ${y1} Q${mx} ${cy} ${x2} ${y2}" stroke="${night?"#5a4a3a":"#7a6a5a"}" stroke-width="1.5" fill="none"/>`;for(let k=1;k<n;k++){const t=k/n,xx=(1-t)*(1-t)*x1+2*(1-t)*t*mx+t*t*x2,yy=(1-t)*(1-t)*y1+2*(1-t)*t*cy+t*t*y2;g+=`<circle class="tw" cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="3.4" fill="${["#ffc531","#d7261e","#22c55e","#60a5fa"][k%4]}" style="animation-delay:${((k%5)*.3).toFixed(1)}s"/>`}return g};s+=gar(508,114,300,214,196,14)+gar(692,114,900,214,196,14)+gar(538,152,662,152,178,9)}
+ [180,380,820,1020,-220,1290].forEach(lx=>{s+=`${night?`<circle cx="${lx}" cy="236" r="36" fill="url(#lmp)"/>`:""}<rect x="${lx-2}" y="240" width="4" height="52" fill="${Tn("#3b3f4a")}"/><path d="M${lx-9} 240 h18 l-4 -10 h-10Z" fill="${night?"#ffe39a":Tn("#3b3f4a")}"/>`});
+ s+=`<rect x="-800" y="292" width="2800" height="40" fill="${Tn("#eadcc2")}"/><rect x="-800" y="292" width="2800" height="3" fill="${Tn("#d9c7a6")}"/>${[...Array(30)].map((_,k)=>`<path d="M${-760+k*96} 334 l40 -40" stroke="${Tn("#dccdb0")}" stroke-width="2"/>`).join("")}`;
+ return s}
+const vb=()=>innerWidth>=900?"-300 0 1200 320":"0 0 1200 320";
+function drawScene(){$("#scene").innerHTML=`<svg id="scs" viewBox="${vb()}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${sceneSVG()}</svg>`}
+
+/* horários */
+const nowMin=()=>{const f=fz();return f.getUTCHours()*60+f.getUTCMinutes()};
+const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)}h${String(m%60).padStart(2,"0")}`;
+function busInfo(list){const t=(Array.isArray(list)?list:[]).map(s=>({s:String(s),m:tmin(s)})).filter(x=>x.m>=0).sort((a,b)=>a.m-b.m);if(!t.length)return null;const now=nowMin();let nx=t.find(x=>x.m>now),tom=false;if(!nx){nx=t[0];tom=true}return{t,nx,tom,now,dm:(tom?nx.m+1440:nx.m)-now}}
+function agDays(a){const mi=MES.indexOf(norm(a[1]).slice(0,3));const d=+a[0];if(mi<0||!d)return NaN;const y=fz().getUTCFullYear();let x=Math.floor(Date.UTC(y,mi,d)/864e5)-todayN();if(x<-200)x=Math.floor(Date.UTC(y+1,mi,d)/864e5)-todayN();return x}
+function anniv(){const a=AG.find(x=>/anivers/i.test(x[2]||""))||["26","dez","Aniversário de Oeiras","Feriado municipal"];const mi=Math.max(0,MES.indexOf(norm(a[1]).slice(0,3))),d=+a[0]||26,y=fz().getUTCFullYear();let t=Date.UTC(y,mi,d)+OFF;if(t+864e5<=Date.now())t=Date.UTC(y+1,mi,d)+OFF;return{a,t,mi,d}}
+const FER=AG.map(a=>({a,d:agDays(a)})).filter(o=>o.d>=0&&o.d<=1&&/feriado/i.test((o.a[2]||"")+" "+(o.a[3]||""))).sort((x,y)=>x.d-y.d)[0]||null;
+
+/* cabeçalho e saudação */
+function renderTop(){
+ const f=fz(),hr=f.getUTCHours();
+ const longD=(()=>{try{const s=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Fortaleza",weekday:"long",day:"numeric",month:"long"}).format(new Date());return s.charAt(0).toUpperCase()+s.slice(1)}catch(e){return`${f.getUTCDate()} de ${MESL[f.getUTCMonth()]}`}})();
+ $("#uDate").textContent=`${longD} de ${f.getUTCFullYear()} · Oeiras, Piauí`;
+ $("#greet").textContent=(hr>=5&&hr<12?"Bom dia":hr>=12&&hr<18?"Boa tarde":"Boa noite")+", Oeiras";
+ $("#gsub").textContent=`${longD} · Oeiras, Piauí`;
+ if(TODAY)$("#uWx").innerHTML=`${wIcon(TODAY[3],1)}${+TODAY[2]}° / ${+TODAY[1]}°`;
+ const up=new Date(D.atualizado||"");let u="Atualizado hoje";if(!isNaN(up)){const m=Math.max(0,Math.round((Date.now()-up)/6e4));const hm=new Date(up.getTime()-OFF);const hs=`${String(hm.getUTCHours()).padStart(2,"0")}h${String(hm.getUTCMinutes()).padStart(2,"0")}`;u=m<1?"Atualizado agora":m<60?`Atualizado há ${m} min`:m<24*60?`Atualizado às ${hs}`:`Atualizado em ${String(hm.getUTCDate()).padStart(2,"0")}/${String(hm.getUTCMonth()+1).padStart(2,"0")}`;$("#ed").textContent=`Edição de ${hm.getUTCDate()} de ${MESL[hm.getUTCMonth()]} de ${hm.getUTCFullYear()}, ${hs} (horário de Brasília).`}
+ $("#uUpd").textContent=u}
+let aiOn=false,aiFn=null,speaking=false;
+function renderPills(){const o=[];
+ if(TODAY){const k=wkind(TODAY[3]);o.push(`<a class="pill" href="#tempo">${wIcon(TODAY[3],1)}<span>${+TODAY[2]}° · ${esc(WL[k])}<small>Mínima ${+TODAY[1]}°${+TODAY[4]?` · chuva ${+TODAY[4]}%`:""}</small></span></a>`)}
+ if(FER)o.push(`<a class="pill hot" href="#festa">${IC.cal}<span>${FER.d===0?"Hoje é feriado":"Amanhã é feriado"}<small>${esc(/feriado/i.test(FER.a[2])?FER.a[3]:FER.a[2])}</small></span></a>`);
+ const bi=busInfo((D.onibus||{}).ida);if(bi)o.push(`<a class="pill" href="#onibus">${IC.bus}<span>Ônibus para Teresina<small>${bi.tom?`Amanhã às ${esc(bi.nx.s)}`:`Às ${esc(bi.nx.s)} · em ${dur(bi.dm)}`}</small></span></a>`);
+ const an=anniv(),dl=Math.ceil((an.t-Date.now())/864e5);o.push(`<a class="pill" href="#festa">${IC.party}<span>${dl<=0?"Hoje é aniversário de Oeiras":`Faltam ${dl} ${dl===1?"dia":"dias"}`}<small>${dl<=0?"Feliz aniversário, Oeiras!":"Aniversário de Oeiras"}</small></span></a>`);
+ const td=N.filter(n=>dd(n)<=0).length;if(HOME.length)o.push(`<button class="pill" type="button" data-story="0">${IC.play}<span>${td?`${td} ${td===1?"notícia":"notícias"} hoje`:"Histórias do dia"}<small>Ver em tela cheia</small></span></button>`);
+ if("speechSynthesis" in window&&HOME.length)o.push(`<button class="pill" type="button" data-speak>${IC.spk}<span>${speaking?"Parar leitura":"Ouvir manchetes"}<small>Leitura em voz alta</small></span></button>`);
+ if(aiOn)o.push(`<button class="pill dark" type="button" data-ai>${IC.spark}<span>Resumo com IA<small>As notícias do dia em 4 frases</small></span></button>`);
+ $("#pills").innerHTML=o.join("")}
+
+/* editorias */
+let sec="Tudo";
+function renderChips(){const cnt=s=>s==="Tudo"?N.length:N.filter(x=>x.c===s).length;const list=SECS.filter(s=>s==="Tudo"||cnt(s));
+ $("#chips").innerHTML=list.map(s=>`<button class="chip" type="button" data-s="${esc(s)}" aria-pressed="${s===sec}" style="--c:${s==="Tudo"?"#14161a":cc(s)}">${s==="Tudo"?"":"<i></i>"}${esc(s)}</button>`).join("");
+ $("#mSecs").innerHTML=list.map(s=>`<li><button type="button" data-s="${esc(s)}" data-close style="--c:${s==="Tudo"?"#14161a":cc(s)}"><i></i>${s==="Tudo"?"Todas as notícias":esc(s)}<span class="n">${cnt(s)}</span></button></li>`).join("");
+ $("#fSecs").innerHTML=list.filter(s=>s!=="Tudo").map(s=>`<li><a href="#${slug(s)}">${esc(s)}</a></li>`).join("")}
+function setSec(s,scroll){sec=SECS.includes(s)&&(s==="Tudo"||N.some(n=>n.c===s))?s:"Tudo";$$("#chips .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===sec)));const f=sec!=="Tudo";document.body.classList.toggle("filt",f);
+ if(f){const L=N.filter(n=>n.c===sec);$("#lT").style.setProperty("--c",cc(sec));$("#lT span").textContent=sec;$("#lN").textContent=`${L.length} ${L.length===1?"notícia":"notícias"}`;$("#lC").innerHTML=L.map(n=>card(n)).join("")||`<p class="empty">Nenhuma notícia de ${esc(sec)} nesta edição.</p>`;reveal();const c=$(`#chips [data-s="${sec}"]`);if(c)c.scrollIntoView({block:"nearest",inline:"center"});if(scroll)$("#lista").scrollIntoView({behavior:"smooth",block:"start"})}
+ try{history.replaceState(null,"",f?"#"+slug(sec):location.pathname+location.search)}catch(e){}}
+function fromHash(sc){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}const s=SECS.find(x=>x!=="Tudo"&&slug(x)===h);if(s)setSec(s,sc)}
+
+/* notícias */
+let feedAll=false;
+function renderFeed(){const L=feedAll?N:N.slice(0,9);$("#feed").innerHTML=L.map(n=>`<li class="${dd(n)<=0?"nw":""}" style="--c:${cc(n.c)}"><time>${esc(sAgo(n))}</time><span class="d"></span><div><span class="tg">${esc(n.c)}</span><a href="${href(n.u)}">${esc(n.t)}</a></div></li>`).join("")||`<li class="empty">Sem notícias no momento.</li>`;const b=$("#feedMore");b.hidden=N.length<=9;b.textContent=feedAll?"Mostrar menos":`Ver todas as ${N.length} notícias`}
+function renderHome(){const rest=HOME.slice(1),loc=rest.filter(n=>+n.lo===1),reg=rest.filter(n=>+n.lo!==1);
+ $("#lead").innerHTML=LEAD?leadH(LEAD):`<p class="empty">As notícias de hoje aparecem aqui em instantes.</p>`;
+ $("#subs").innerHTML=loc.slice(0,3).map(n=>card(n)).join("");$("#subs").hidden=!loc.length;
+ $("#oe").innerHTML=loc.slice(3).map(n=>card(n)).join("");$("#oeSec").hidden=loc.length<=3;
+ $("#reg").innerHTML=reg.map(n=>card(n,false)).join("");$("#regSec").hidden=!reg.length;
+ const tk=HOME.slice(0,12),dup=[...tk,...tk];$("#tk").innerHTML=dup.map((n,i)=>`<a href="${href(n.u)}" style="--c:${cc(n.c)}"${i>=tk.length?' tabindex="-1" aria-hidden="true"':""}>${esc(n.t)}</a>`).join("");$("#tk").style.setProperty("--tkd",Math.max(40,tk.length*9)+"s");
+ renderFeed()}
+
+/* histórias */
+const SN=HOME.slice(0,10);let seen=new Set((store.get("no-vistos",[])||[]).map(String));
+const shortT=t=>{const w=String(t).split(/\s+/);return w.slice(0,4).join(" ")+(w.length>4?"…":"")};
+function renderStories(){$("#st").innerHTML=SN.map((n,i)=>`<button class="sb${seen.has(String(n.id))?" seen":""}" type="button" data-story="${i}" aria-label="Ver história: ${esc(n.t)}"><span class="ring"><span>${art(n)}</span></span><em>${esc(shortT(n.t))}</em></button>`).join("");$("#historias").hidden=!SN.length}
+const svw=$("#sv");let si=0,downAt=0,lastF=null;const DUR=7000;svw.style.setProperty("--dur",DUR+"ms");
+function lock(on){document.documentElement.classList.toggle("lock",on||!!$(".ov.on")||svw.classList.contains("on"))}
+function openSt(i){if(!SN.length)return;lastF=document.activeElement;si=Math.max(0,Math.min(SN.length-1,i));svw.classList.add("on");svw.setAttribute("aria-hidden","false");lock(true);showSt();setTimeout(()=>{try{$("#svX").focus({preventScroll:true})}catch(e){}},50)}
+function closeSt(){svw.classList.remove("on","ps");svw.setAttribute("aria-hidden","true");lock(false);renderStories();try{lastF&&lastF.focus({preventScroll:true})}catch(e){}}
+function showSt(){const n=SN[si];if(!n)return closeSt();const old=$("#svA>svg");if(old)old.remove();$("#svA").insertAdjacentHTML("afterbegin",art(n));
+ $("#svBars").innerHTML=SN.map((_,k)=>`<i class="${k<si?"dn":k===si?"cu":""}"><b></b></i>`).join("");
+ const c=$("#svC");c.textContent=n.c;c.style.setProperty("--c",cc(n.c));$("#svW").textContent=ago(n);
+ $("#svD").innerHTML=`<div class="svdi">${tagH(n)}<h3>${esc(n.t)}</h3><p>${esc(n.s)}</p><span class="meta">Fonte: ${esc(n.f)}</span><div class="sva2"><a class="btn p" href="${href(n.u)}" target="_blank" rel="noopener">${IC.ext}Ler matéria</a><a class="btn g" href="${esc(wa(n))}" target="_blank" rel="noopener" data-share="${esc(n.id)}">${IC.share}Compartilhar</a></div></div>`;
+ seen.add(String(n.id));store.set("no-vistos",[...seen].slice(-300))}
+const nextSt=()=>{if(si<SN.length-1){si++;showSt()}else closeSt()};const prevSt=()=>{if(si>0)si--;showSt()};
+svw.addEventListener("animationend",e=>{if(e.animationName==="prog"&&svw.classList.contains("on"))nextSt()});
+$("#svN").addEventListener("click",e=>{if(e.detail===0||Date.now()-downAt<400)nextSt()});
+$("#svP").addEventListener("click",e=>{if(e.detail===0||Date.now()-downAt<400)prevSt()});
+$("#svX").addEventListener("click",closeSt);
+const svz=$(".svz");svz.addEventListener("pointerdown",()=>{downAt=Date.now();svw.classList.add("ps")});["pointerup","pointercancel","pointerleave"].forEach(ev=>svz.addEventListener(ev,()=>svw.classList.remove("ps")));
+let ty=null;$("#svB").addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});$("#svB").addEventListener("touchend",e=>{if(ty!=null&&e.changedTouches[0].clientY-ty>90)closeSt();ty=null},{passive:true});
+svw.addEventListener("click",e=>{if(e.target===svw)closeSt()});
+
+/* festa e agenda */
+let cdPrev=[];
+function renderFesta(){const an=anniv(),a=an.a;$("#fzT").textContent=a[2]||"Aniversário de Oeiras";$("#fzK").innerHTML=`${IC.cal}${esc(`${an.d} de ${MESL[an.mi]}`)}${/feriado/i.test(a[3]||"")?" · feriado municipal":""}`;$("#fzP").textContent=String(a[3]||"").replace(/^Feriado municipal\.?\s*/i,"")||"A cidade celebra mais um ano de história.";
+ $("#cdn").innerHTML=["dias","horas","min","seg"].map(l=>`<div><b>0</b><span>${l}</span></div>`).join("");cdPrev=[];tickCd();
+ const L=AG.map(x=>({x,d:agDays(x)})).filter(o=>o.d>=0).sort((p,q)=>p.d-q.d);
+ $("#ag").innerHTML=L.map(({x,d})=>`<li><div class="dt"><b>${esc(String(x[0]).padStart(2,"0"))}</b><span>${esc(String(x[1]).slice(0,3).toLowerCase())}</span></div><div><strong>${esc(x[2])}</strong><span class="ms">${esc(x[3]||"")}</span><br><span class="q${d===0?" hj":""}">${d===0?"Hoje":d===1?"Amanhã":`Em ${d} dias`}</span></div></li>`).join("")||`<li><div></div><div class="ms">Nenhum evento confirmado na agenda.</div></li>`}
+function tickCd(){const an=anniv();let ms=an.t-Date.now();const box=$("#cdn");if(!box)return;if(ms<=0&&ms>-864e5){box.innerHTML=`<div style="grid-column:1/-1"><b>Hoje é dia de festa!</b><span>Feliz aniversário, Oeiras</span></div>`;cdPrev=[];return}ms=Math.max(0,ms);const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];const bs=box.querySelectorAll("b");if(bs.length!==4)return;v.forEach((x,k)=>{if(cdPrev[k]!==x){bs[k].textContent=x;bs[k].classList.remove("fl");void bs[k].offsetWidth;bs[k].classList.add("fl")}});cdPrev=v}
+
+/* serviços */
+function renderServ(){
+ if(DAYS.length){const t=TODAY||DAYS[0],k=wkind(t[3]),lo=Math.min(...DAYS.map(d=>+d[1])),hi=Math.max(...DAYS.map(d=>+d[2])),rg=Math.max(1,hi-lo);
+  $("#wxB").innerHTML=`<div class="wn">${wIcon(t[3],t===TODAY)}<div><div class="t">${+t[2]}°<small>${+t[1]}°</small></div><div class="c">${esc(t[3])}</div><div class="r">${+t[4]?`Chance de chuva: ${+t[4]}%`:"Sem chuva prevista"}</div></div></div><ul class="wd">${DAYS.slice(0,7).map(d=>{const x=dayN(d[0])-todayN(),nm=x===0?"Hoje":x===1?"Amanhã":(()=>{try{return new Intl.DateTimeFormat("pt-BR",{weekday:"short",timeZone:"UTC"}).format(new Date(dayN(d[0])*864e5)).replace(".","")}catch(e){return ddmm(d[0])}})();return`<li><span class="dn">${esc(nm.charAt(0).toUpperCase()+nm.slice(1))}</span>${WI[wkind(d[3])]}<span class="ch">${+d[4]?+d[4]+"%":""}</span><span class="mn">${+d[1]}°</span><span class="rb"><i style="left:${((+d[1]-lo)/rg*100).toFixed(0)}%;width:${Math.max(6,(+d[2]-+d[1])/rg*100).toFixed(0)}%"></i></span><span class="mx">${+d[2]}°</span></li>`}).join("")}</ul>`}
+ else $("#wxB").innerHTML=`<p class="meta">Previsão indisponível no momento.</p>`;
+ const ws=$("#wxS");ws.textContent=T.fonte||"Climatempo";if(okU(T.u))ws.href=T.u;
+ const B=D.onibus||{};const mk=(tt,list)=>{const i=busInfo(list);if(!i)return"";return`<div class="bt"><div class="rt">${IC.bus}${esc(tt)}</div><div class="nx">${esc(i.nx.s)}</div><div class="in">${i.tom?"Próxima saída amanhã":"Sai em "+dur(i.dm)}</div><div class="tms">${i.t.map(x=>`<span class="${x===i.nx?"nx2":!i.tom&&x.m<=i.now?"ps":""}">${esc(x.s)}</span>`).join("")}</div></div>`};
+ $("#bus").innerHTML=mk("Saindo de Oeiras",B.ida)+mk("Saindo de Teresina",B.volta)||`<p class="meta">Horários indisponíveis.</p>`;$("#busN").textContent=B.nota||"";
+ $("#farm").innerHTML=(Array.isArray(D.farmacias)?D.farmacias:[]).map(([n,e,t])=>`<li><div><strong>${esc(n)}</strong><span class="meta">${esc(e)}</span></div>${t?`<a class="call" href="tel:+55${esc(String(t).replace(/\D/g,""))}">${IC.phone}${esc(t)}</a>`:""}</li>`).join("");
+ const C=D.concursos||{};$("#conc").textContent=C.texto||"";$("#concL").innerHTML=(Array.isArray(C.links)?C.links:[]).filter(l=>okU(l[1])).map(([t,u])=>`<li><a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
+ $("#obit").innerHTML=(Array.isArray(D.falecimentos)?D.falecimentos:[]).map(([n,x,d,u])=>`<li><div>${okU(u)?`<a href="${esc(u)}" target="_blank" rel="noopener"><strong>${esc(n)}</strong></a>`:`<strong>${esc(n)}</strong>`}<span class="meta">${esc(x)} ${esc(ddmm(d))}</span></div></li>`).join("")||`<li class="meta">Nenhuma nota recente.</li>`;
+ const M=Array.isArray(D.mural)?D.mural:[];$("#muralL").innerHTML=M.length?M.map(([t,x,d])=>`<div class="post"><b>${esc(t)}</b><span>${esc(x)}</span><div class="meta">${esc(d||"")}</div></div>`).join(""):`<div class="post"><b>Seja o primeiro a anunciar</b><span>Vende, aluga, perdeu ou achou alguma coisa? Mande pelo formulário e o seu recado aparece aqui.</span></div>`;
+ $("#fontes").innerHTML="Fontes desta edição:"+(Array.isArray(D.fontes)?D.fontes:[]).filter(f=>okU(f[1])).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}
+
+/* envio do leitor */
 const TIP=["Notícia","Foto ou vídeo","Classificado","Achado e perdido","Nota de falecimento","Correção","Outro assunto"];
-let tipo=TIP[0];const tw=document.getElementById("tipos");
-const drawTip=()=>{tw.innerHTML=TIP.map(t=>`<button type="button" aria-pressed="${t==tipo}">${t}</button>`).join("")};drawTip();
-const ftx=document.getElementById("ftx"),fbr=document.getElementById("fbr"),fnm=document.getElementById("fnm"),fpv=document.getElementById("fpv"),fok=document.getElementById("fok");
-try{const dr=JSON.parse(localStorage.getItem("no-rascunho")||"null");if(dr){ftx.value=dr.t||"";fbr.value=dr.b||"";fnm.value=dr.n||"";if(TIP.includes(dr.k))tipo=dr.k;drawTip()}}catch(e){}
+let tipo=TIP[0];const ftx=$("#ftx"),fbr=$("#fbr"),fnm=$("#fnm"),fpv=$("#fpv"),fok=$("#fok"),fwa=$("#fwa");
+const drawTip=()=>{$("#tps").innerHTML=TIP.map(t=>`<button type="button" aria-pressed="${t===tipo}">${t}</button>`).join("")};
 const msg=()=>`*Noticiário Oeirense: ${tipo}*\n${ftx.value.trim()}${fbr.value.trim()?"\nLocal: "+fbr.value.trim():""}${fnm.value.trim()?"\nEnviado por: "+fnm.value.trim():""}`;
-const upPrev=()=>{fpv.textContent=ftx.value.trim()?msg():"A mensagem pronta aparece aqui.";try{localStorage.setItem("no-rascunho",JSON.stringify({t:ftx.value,b:fbr.value,n:fnm.value,k:tipo}))}catch(e){}};
-tw.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipo=b.textContent;drawTip();upPrev()});
-[ftx,fbr,fnm].forEach(el=>el.addEventListener("input",upPrev));upPrev();
-const fwa=document.getElementById("fwa");if(!WHATS){fwa.textContent="Enviar pelo WhatsApp (em breve)";fwa.disabled=true;fwa.style.opacity=".55";fwa.style.cursor="default"}
-document.getElementById("frm").addEventListener("submit",e=>{e.preventDefault();if(!ftx.value.trim()){ftx.focus();return}if(!WHATS)return;const a=document.createElement("a");a.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg());a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();fok.textContent="Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar."});
-document.getElementById("fcp").addEventListener("click",async()=>{if(!ftx.value.trim()){ftx.focus();fok.textContent="Escreva o que aconteceu primeiro.";return}try{await navigator.clipboard.writeText(msg());fok.textContent="Mensagem copiada."}catch(e){fok.textContent="Não deu para copiar automaticamente. Selecione o texto acima e copie."}});
-try{const MO=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];const box=document.getElementById("fer");const hit=AG.map(a=>{const mi=MO.indexOf(String(a[1]).slice(0,3).toLowerCase());return {a,mi,x:Math.round((new Date(base.getFullYear(),mi,+a[0])-base)/864e5)}}).filter(o=>o.mi>=0&&/feriado/i.test(o.a[2]+" "+o.a[3])).find(o=>o.x>=0&&o.x<=1);if(hit){document.getElementById("ferT").textContent=hit.x==0?"Hoje é feriado em Oeiras":"Amanhã é feriado em Oeiras";document.getElementById("ferP").textContent=(/feriado/i.test(hit.a[2])?hit.a[3]:hit.a[2])+". Confira o funcionamento de órgãos e comércio."}else box.hidden=true}catch(e){}
-reveal();
-(typeof claude!=="undefined"&&claude.use?claude.use("sample"):Promise.resolve(null)).then(sample=>{
-  if(!sample)return;const box=document.getElementById("ai"),out=document.getElementById("aiOut"),btn=document.getElementById("aiBtn");box.hidden=false;
-  btn.addEventListener("click",async()=>{btn.disabled=true;out.textContent="Lendo as manchetes...";
-    const list=N.map(n=>`- [${n.c}] ${n.t} (${n.d}): ${n.s}`).join("\n");
-    try{await sample(`Você é editor de um portal de notícias de Oeiras, Piauí. Escreva um resumo do dia em português do Brasil, em 4 frases curtas e neutras, com as notícias mais importantes primeiro, usando SOMENTE os fatos abaixo, sem inventar nada. Texto puro, sem markdown.\n\n${list}`,{modelTier:"quick",onText:({text})=>{out.textContent=text}})}
-    catch(e){if(e&&e.code==="not_granted"){box.hidden=true}else{out.textContent="Não foi possível gerar o resumo agora. Tente de novo em instantes."}}
-    btn.disabled=false;btn.textContent="Gerar de novo"});
-}).catch(()=>{});
+const upPrev=()=>{fpv.textContent=ftx.value.trim()?msg():"A mensagem pronta aparece aqui.";store.set("no-rascunho",{t:ftx.value,b:fbr.value,n:fnm.value,k:tipo})};
+function initForm(){const dr=store.get("no-rascunho",null);if(dr){ftx.value=dr.t||"";fbr.value=dr.b||"";fnm.value=dr.n||"";if(TIP.includes(dr.k))tipo=dr.k}drawTip();upPrev();
+ fwa.innerHTML=IC.chat+(WHATS?"Enviar pelo WhatsApp":"WhatsApp da redação em breve");fwa.disabled=!WHATS;$("#fcp").innerHTML=IC.copy+"Copiar mensagem";
+ $("#tps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipo=b.textContent;drawTip();upPrev()});
+ [ftx,fbr,fnm].forEach(el=>el.addEventListener("input",upPrev));
+ $("#frm").addEventListener("submit",e=>{e.preventDefault();if(!ftx.value.trim()){ftx.focus();return}if(!WHATS)return;const a=document.createElement("a");a.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg());a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();fok.textContent="Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar."});
+ $("#fcp").addEventListener("click",async()=>{if(!ftx.value.trim()){ftx.focus();fok.textContent="Escreva o que aconteceu primeiro.";return}try{await navigator.clipboard.writeText(msg());fok.textContent="Mensagem copiada."}catch(e){fok.textContent="Não deu para copiar automaticamente. Selecione o texto acima e copie."}})}
+
+/* busca */
+const sIn=$("#sIn");
+function hl(t,q){t=String(t||"");const nt=norm(t),nq=norm(q);if(!nq||nt.length!==t.length)return esc(t);let out="",i=0,j;while((j=nt.indexOf(nq,i))>-1){out+=esc(t.slice(i,j))+"<mark>"+esc(t.slice(j,j+nq.length))+"</mark>";i=j+nq.length}return out+esc(t.slice(i))}
+function doSearch(){const q=sIn.value.trim(),box=$("#sRes");if(!q){box.innerHTML=`<p class="meta">Sugestões</p><div class="sug">${["Prefeitura","Polícia","Escola","Natal","Cultura","Picos","Esporte"].map(w=>`<button type="button" data-q="${w}">${w}</button>`).join("")}</div>`;return}
+ const nq=norm(q),R=N.filter(n=>norm([n.t,n.s,n.c,n.f].join(" ")).includes(nq));
+ box.innerHTML=R.length?`<p class="meta">${R.length} ${R.length===1?"resultado":"resultados"}</p><ul class="res">${R.map(n=>`<li><a href="${href(n.u)}" target="_blank" rel="noopener"><span class="tag" style="color:${cc(n.c)}">${esc(n.c)}</span><b>${hl(n.t,q)}</b><span class="meta">${hl(n.s,q)} · ${esc(n.f)} · ${esc(ago(n))}</span></a></li>`).join("")}</ul>`:`<p class="empty">Nada encontrado para “${esc(q)}”. Tente outra palavra.</p>`}
+sIn.addEventListener("input",doSearch);
+$("#sRes").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){sIn.value=b.dataset.q;doSearch();sIn.focus()}});
+
+/* janelas */
+function openOv(id){lastF=document.activeElement;const o=$(id);o.classList.add("on");o.setAttribute("aria-hidden","false");lock(true)}
+function closeOv(o){o.classList.remove("on");o.setAttribute("aria-hidden","true");lock(false);try{lastF&&lastF.focus({preventScroll:true})}catch(e){}}
+$$(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeOv(o)}));
+$("#bMenu").addEventListener("click",()=>{openOv("#menu");setTimeout(()=>{try{$("#menu .drh .ib").focus({preventScroll:true})}catch(e){}},60)});
+$("#bSearch").addEventListener("click",()=>{openOv("#busca");doSearch();setTimeout(()=>{try{sIn.focus()}catch(e){}},60)});
+$("#brand").addEventListener("click",e=>{e.preventDefault();setSec("Tudo");scrollTo({top:0,behavior:"smooth"})});
+function setFs(v){document.documentElement.classList.toggle("big",!!v);$$("[data-fs]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.fs===+v)));store.set("no-fs",v?1:0)}
+$$("[data-fs]").forEach(b=>b.addEventListener("click",()=>setFs(+b.dataset.fs)));
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+const shareI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>`;
+$("#instT").innerHTML=isIOS?`No Safari, toque em ${shareI} Compartilhar e depois em <b style="display:inline">Adicionar à Tela de Início</b>.`:`No navegador, abra o menu ⋮ e toque em <b style="display:inline">Adicionar à tela inicial</b> ou <b style="display:inline">Instalar app</b>.`;
+const showInst=()=>$("#inst").classList.add("on");
+$("#instX").addEventListener("click",()=>{$("#inst").classList.remove("on");store.set("no-inst",1)});
+if(!INFRAME&&!standalone&&!store.get("no-inst",0)&&/Mobi|iPhone|Android/.test(navigator.userAgent))setTimeout(showInst,8000);
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)}
+
+/* leitura em voz alta e IA */
+function speak(){try{const ss=window.speechSynthesis;if(speaking){ss.cancel();speaking=false;renderPills();return}const u=new SpeechSynthesisUtterance("Noticiário Oeirense. Principais notícias. "+HOME.slice(0,6).map((n,i)=>`${i+1}. ${n.t}.`).join(" "));u.lang="pt-BR";const v=(ss.getVoices()||[]).find(v=>/pt[-_]BR/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=()=>{speaking=false;renderPills()};ss.cancel();ss.speak(u);speaking=true;renderPills()}catch(e){toast("A leitura em voz alta não funciona neste navegador.")}}
+async function runAI(){const o=$("#aio");o.hidden=false;o.textContent="Lendo as manchetes...";try{await aiFn(`Você é editor de um portal de notícias de Oeiras, Piauí. Escreva um resumo do dia em português do Brasil, em 4 frases curtas e neutras, com as notícias mais importantes primeiro, usando SOMENTE os fatos abaixo, sem inventar nada. Texto puro, sem markdown.\n\n${HOME.slice(0,14).map(n=>`- [${n.c}] ${n.t} (${n.d}): ${n.s}`).join("\n")}`,{modelTier:"quick",onText:({text})=>{o.textContent=text}})}catch(e){if(e&&e.code==="not_granted"){aiOn=false;o.hidden=true;renderPills()}else o.textContent="Não foi possível gerar o resumo agora. Tente de novo em instantes."}}
+
+/* cliques gerais */
+document.addEventListener("click",e=>{
+ const st=e.target.closest("[data-story]");if(st){openSt(+st.dataset.story);return}
+ const s=e.target.closest("[data-s]");if(s){setSec(s.dataset.s,s.dataset.s!=="Tudo");if(s.dataset.s==="Tudo"&&s.closest("#chips"))$("#homeTop").scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(e.target.closest("[data-inst]")){showInst();return}
+ if(e.target.closest("[data-speak]")){speak();return}
+ if(e.target.closest("[data-ai]")&&aiFn){runAI();return}
+ const sh=e.target.closest("[data-share]");if(sh&&!INFRAME&&navigator.share){const n=N.find(x=>String(x.id)===sh.dataset.share);if(n){e.preventDefault();navigator.share({title:n.t,text:n.t,url:okU(n.u)?n.u:SITE}).catch(()=>{})}}
+});
+$("#lX").addEventListener("click",()=>{setSec("Tudo");$("#homeTop").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#feedMore").addEventListener("click",()=>{feedAll=!feedAll;renderFeed()});
+$$(".cb").forEach(b=>b.addEventListener("click",()=>{const c=$("#reg");c.scrollBy({left:(+b.dataset.dir)*c.clientWidth*.85,behavior:"smooth"})}));
+$("#reg").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const c=$("#reg");c.scrollBy({left:(e.key==="ArrowRight"?1:-1)*c.clientWidth*.85,behavior:"smooth"})}});
+document.addEventListener("keydown",e=>{if(svw.classList.contains("on")){if(e.key==="Escape")closeSt();else if(e.key==="ArrowRight")nextSt();else if(e.key==="ArrowLeft")prevSt();else if(e.key===" "){e.preventDefault();svw.classList.toggle("ps")}return}if(e.key==="Escape"){const o=$(".ov.on");if(o)closeOv(o)}});
+addEventListener("hashchange",()=>fromHash(true));
+
+/* animação de entrada */
+let io=null,ioOk=false;try{io=new IntersectionObserver(es=>{ioOk=true;es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -40px 0px"})}catch(e){}
+function reveal(){$$(".rv:not(.in)").forEach((el,k)=>{if(io){el.style.transitionDelay=(k%4)*70+"ms";io.observe(el)}else el.classList.add("in")})}
+setTimeout(()=>{if(!ioOk)$$(".rv").forEach(e=>e.classList.add("in"))},1600);
+
+/* cabeçalho, topo e relógios */
+const hd=$("#hd"),setHH=()=>document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px");setHH();try{new ResizeObserver(setHH).observe(hd)}catch(e){addEventListener("resize",setHH)}
+let rafS=false;addEventListener("scroll",()=>{if(rafS)return;rafS=true;requestAnimationFrame(()=>{const y=scrollY;document.body.classList.toggle("sc",y>24);$("#toTop").classList.toggle("on",y>900);rafS=false})},{passive:true});
+$("#toTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+let lastVb=vb();addEventListener("resize",()=>{const v=vb();if(v!==lastVb){lastVb=v;const s=$("#scs");if(s)s.setAttribute("viewBox",v)}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&speaking){try{speechSynthesis.cancel()}catch(e){}speaking=false;renderPills()}});
+
+/* início */
+if(store.get("no-fs",0))setFs(1);
+renderTop();drawScene();renderPills();renderChips();renderHome();renderStories();renderFesta();renderServ();initForm();
+fromHash(true);reveal();
+setInterval(tickCd,1000);
+setInterval(()=>{renderTop();renderPills();renderServ()},60000);
+setInterval(drawScene,10*60000);
+(typeof claude!=="undefined"&&claude&&claude.use?claude.use("sample"):Promise.resolve(null)).then(fn=>{if(!fn)return;aiFn=fn;aiOn=true;renderPills()}).catch(()=>{});
 }
 </script>
 </body>
