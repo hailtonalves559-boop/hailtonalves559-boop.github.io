@@ -864,9 +864,10 @@ footer .meta{color:#9aa6b4}
 </style>
 <style id="fix-cel">
 @media(max-width:899px){
- .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:0;padding:0;gap:8px}
- .pill{min-width:0;width:auto}
- .pill b,.pill span,.pill small{overflow:hidden;text-overflow:ellipsis}
+ .pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5em),1fr));overflow:visible;margin:0;padding:0;gap:8px}
+ .pill{display:flex;width:auto;min-width:0;transform:none!important}
+ .pill>span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal}
+ .pill svg{width:26px!important;height:26px!important;flex:none}
  .hc{overflow:hidden}
 }
 .tl li{grid-template-columns:46px 28px minmax(0,1fr)}
