@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noticiário Oeirense</title>
+<meta name="claude:search" content="Portal de notícias local no estilo de grande jornal, com manchete, últimas notícias, editorias filtráveis, busca, agenda da cidade, serviços (tempo, ônibus, farmácias, concursos, notas de falecimento), formulário para o leitor enviar notícias e resumo do dia gerado por IA. Cada matéria leva à fonte original. Parece a capa de um portal como UOL ou Folha, em versão de cidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700;6..72,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: jornal de cidade sério e rápido, como a capa de um grande portal.
+   IDEA: a primeira página impressa de um diário, com faixa "Agora" correndo no topo.
+   PICTURE: cabeçalho com a silhueta da Catedral de N. Sra. da Vitória e casario colonial.
+   COLOUR and TYPE: branco de portal, laranja sol #e8541c como marca, uma cor por editoria, vermelho urgente; Newsreader + Inter.
+   LAYOUT: faixa ao vivo, cabeçalho, editorias, manchete + secundárias, coluna de últimas, agenda, região, rodapé. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111827;--mut:#5b6472;--line:#e7e9ee;--blue:#e8541c;--field:#f6f7f9;--red:#d7261e;--soft:#f4f5f7}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover h2,a:hover h3,a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.serif{font-family:Newsreader,Georgia,serif}
+.tag{font:700 12px/1 Inter,sans-serif;color:var(--red);letter-spacing:.02em}
+.meta{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.live{background:var(--red);color:#fff;font-size:14px;display:flex;align-items:center;overflow:hidden;height:38px}
+.live b{flex:none;padding:0 14px;height:100%;display:flex;align-items:center;gap:8px;background:#a9170f;font-weight:700}
+.live b i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.track{display:flex;gap:48px;white-space:nowrap;animation:run 60s linear infinite;padding-left:24px}
+.track a{flex:none;white-space:nowrap}
+.sky .cl{animation:drift 38s linear infinite}.sky .c2{animation-duration:55s;animation-delay:-20s}
+@keyframes drift{to{transform:translateX(480px)}}
+.sky .glow{transform-box:fill-box;transform-origin:center;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.35);opacity:.1}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.lead .pic svg{animation:kb 16s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.09)}}
+.novo{display:inline-block;margin-left:6px;font:700 10px/1 Inter,sans-serif;color:#fff;background:var(--red);padding:3px 5px;border-radius:4px;vertical-align:2px;animation:pulse 1.6s infinite}
+.cd b.tk{animation:tk .4s ease}@keyframes tk{from{transform:translateY(-6px);opacity:.3}}
+.secs button{transition:color .2s,border-color .25s}.subs a,.rl a{transition:transform .25s}.subs a:hover,.rl a:hover{transform:translateY(-3px)}
+.live:hover .track{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<div class="live" aria-label="Últimas manchetes"><b><i></i>AGORA</b><div class="track" id="track"></div></div>
+
+<style>
+header{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:end;gap:24px;padding-top:22px}
+.logo{font:800 clamp(34px,6.4vw,64px)/1 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0}
+.logo span{color:var(--blue)}
+.sub{margin:8px 0 18px;color:var(--mut);font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);padding-bottom:16px}
+.bar strong{color:var(--ink)}
+.sky{width:100%;height:auto;display:block}
+@media(max-width:700px){.mast{grid-template-columns:1fr}.sky{max-height:110px;margin-top:-6px}}
+</style>
+<header>
+  <div class="w mast">
+    <div>
+      <h1 class="logo">Noticiário <span>Oeirense</span></h1>
+      <p class="sub">Notícias da primeira capital do Piauí, atualizadas ao longo do dia.</p>
+      <div class="bar"><span id="today">Segunda-feira, 7 de dezembro de 2026</span><span>Atualizado às <strong id="uph">21h50</strong> <em id="upd" style="font-style:normal"></em></span><span>Oeiras · PI</span></div>
+    </div>
+    <svg class="sky" viewBox="0 0 420 150" role="img" aria-label="Silhueta da Catedral de Nossa Senhora da Vitória e do casario colonial">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f39a5e"/><stop offset="1" stop-color="#e8541c"/></linearGradient></defs>
+      <circle class="glow" cx="356" cy="40" r="30" fill="#ffcf3f" opacity=".25"/><circle cx="356" cy="40" r="22" fill="#ffcf3f" opacity=".9"/><g class="cl" fill="#fff" stroke="#f3e3d6"><ellipse cx="-30" cy="34" rx="26" ry="9"/><ellipse cx="-14" cy="28" rx="14" ry="9"/></g><g class="cl c2" fill="#fff" stroke="#f3e3d6"><ellipse cx="-30" cy="60" rx="20" ry="7"/><ellipse cx="-20" cy="55" rx="10" ry="7"/></g>
+      <path d="M0 150V118h34v-14l16-10 16 10v14h40v-8h52v8h12V150Z" fill="#fbd9c2"/>
+      <g fill="url(#g)">
+        <rect x="170" y="62" width="34" height="88"/><path d="M170 62l17-26 17 26Z"/><rect x="183" y="24" width="8" height="14"/>
+        <rect x="266" y="62" width="34" height="88"/><path d="M266 62l17-26 17 26Z"/><rect x="279" y="24" width="8" height="14"/>
+        <rect x="204" y="78" width="62" height="72"/><path d="M204 78l31-22 31 22Z"/>
+      </g>
+      <g fill="#fff" opacity=".9"><path d="M227 150v-30a8 8 0 0 1 16 0v30Z"/><rect x="182" y="84" width="10" height="16" rx="5"/><rect x="278" y="84" width="10" height="16" rx="5"/><circle cx="235" cy="94" r="7"/></g>
+      <path d="M300 150v-28h40v-10h44v10h36V150Z" fill="#fbd9c2"/>
+      <g fill="#f0b48c"><rect x="14" y="128" width="8" height="12"/><rect x="58" y="124" width="8" height="12"/><rect x="118" y="126" width="8" height="12"/><rect x="318" y="130" width="8" height="12"/><rect x="356" y="126" width="8" height="12"/><rect x="396" y="130" width="8" height="12"/></g>
+      <rect x="0" y="146" width="420" height="4" fill="#ffcf3f" opacity=".5"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+nav.sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.secs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.secs button{flex:none;font:600 14px Inter,sans-serif;background:none;border:0;color:var(--ink);padding:0 12px;height:48px;border-bottom:3px solid transparent;cursor:pointer}
+.secs button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.secs .jl{flex:none;font:600 14px Inter,sans-serif;padding:0 12px;height:48px;display:flex;align-items:center;color:var(--blue)}
+.find{margin-left:auto;flex:none;display:flex;align-items:center}
+.find input{font:16px Inter,sans-serif;width:180px;height:36px;border:1px solid var(--line);border-radius:18px;padding:0 14px;background:var(--soft);color:var(--ink)}
+@media(max-width:600px){.find input{width:130px}}
+</style>
+<nav class="sec" aria-label="Editorias"><div class="w secs" id="secs"></div></nav>
+
+<style>
+main{padding:24px 0 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.lead{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+.lead h2{font:800 clamp(30px,4.6vw,48px)/1.05 Newsreader,Georgia,serif;margin:8px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+.lead p{font-size:18px;color:var(--mut);margin:0 0 10px;max-width:70ch}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.subs a{padding-top:4px}
+.subs h3{font:700 21px/1.18 Newsreader,Georgia,serif;margin:6px 0 8px;text-wrap:balance}
+.subs p{margin:0 0 6px;font-size:15px;color:var(--mut)}
+@media(max-width:700px){.subs{grid-template-columns:1fr}}
+.empty{padding:40px 0;color:var(--mut)}
+.pic{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft);margin-bottom:10px}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .5s}
+a:hover .pic svg{transform:scale(1.04)}
+.pic small{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font:500 11px Inter,sans-serif;padding:2px 6px;border-radius:4px}
+.lead .pic{aspect-ratio:2/1;border-radius:10px}
+@media(max-width:600px){.lead .pic{aspect-ratio:16/9}}
+</style>
+
+<main class="w">
+  <div class="grid">
+    <section aria-label="Destaques">
+      <div id="top"></div>
+
+<style>
+.ai{margin:28px 0;background:var(--soft);border-radius:10px;padding:18px 20px}
+.ai h2{font:700 22px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
+.ai button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.ai p{margin:10px 0 0;white-space:pre-wrap}
+</style>
+      <div class="ai" id="ai" hidden>
+        <h2>Resumo do dia em 30 segundos</h2>
+        <div class="meta">Gerado por IA a partir das manchetes desta página.</div>
+        <p id="aiOut"></p>
+        <button id="aiBtn" type="button" style="margin-top:12px">Resumir as notícias de hoje</button>
+      </div>
+
+<style>
+.reg h2{font:800 26px/1.1 Newsreader,Georgia,serif;margin:30px 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
+.rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.rl a{padding-bottom:14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start}
+.rl .pic{margin:0;aspect-ratio:4/3}
+.rl .t{font:700 19px/1.2 Newsreader,Georgia,serif;display:block;margin:4px 0}
+@media(max-width:600px){.rl{grid-template-columns:1fr}}
+</style>
+      <div class="reg"><h2>Região e Piauí</h2><div class="rl" id="reg"></div></div>
+    </section>
+
+<style>
+aside h2{font:800 22px/1.1 Newsreader,Georgia,serif;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+aside h2 i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+.feed{list-style:none;margin:0 0 28px;padding:0}
+.feed li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.feed time{font:700 13px Inter,sans-serif;color:var(--red);white-space:nowrap;padding-top:2px}
+.feed .t{font:600 16px/1.3 Inter,sans-serif}
+.box{background:var(--field);color:var(--ink);border-radius:12px;padding:18px 20px;margin-bottom:24px}
+.box h3{margin:0 0 4px;font:700 20px/1.2 Newsreader,Georgia,serif}
+.box p{margin:0;color:var(--mut);font-size:15px}
+.cd{display:flex;gap:10px;margin-top:12px}
+.cd div{background:var(--bg);border-radius:8px;padding:8px 10px;text-align:center;flex:1}
+.cd b{display:block;font:800 28px/1 Newsreader,Georgia,serif;color:var(--blue)}
+.cd span{font-size:12px;color:var(--mut)}
+.ag{list-style:none;margin:0;padding:0}
+.ag li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ag .d{text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px 0;line-height:1.1}
+.ag .d b{display:block;font:800 22px Newsreader,Georgia,serif;color:var(--blue)}
+.ag .d span{font-size:12px;color:var(--mut)}
+.ag strong{display:block;font-size:15px}
+</style>
+    <aside aria-label="Últimas e agenda">
+      <h2><i></i>Últimas</h2>
+      <ul class="feed" id="feed"></ul>
+
+      <div class="box">
+        <h3>Amanhã é feriado municipal</h3>
+        <p>Terça, 8 de dezembro: Imaculada Conceição. Confira o funcionamento de órgãos e comércio.</p>
+      </div>
+
+      <div class="box">
+        <h3>Aniversário de Oeiras</h3>
+        <p>Sábado, 26 de dezembro, feriado municipal e festa na cidade.</p>
+        <div class="cd" id="cd"></div>
+      </div>
+
+      <h2 style="margin-bottom:6px">Agenda de dezembro</h2>
+      <ul class="ag" id="ag"></ul>
+    </aside>
+  </div>
+</main>
+
+<style>
+.svc{background:var(--field);border-top:1px solid var(--line);padding:36px 0}
+.svc h2.h,.env h2.h,.sob h2.h{font:800 clamp(26px,3.4vw,34px)/1.1 Newsreader,Georgia,serif;margin:0 0 6px}
+.lede{color:var(--mut);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.c{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .25s,box-shadow .25s}
+.c:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(17,24,39,.07)}
+.c h3{font:700 19px/1.2 Newsreader,Georgia,serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.c h3 svg{width:24px;height:24px;flex:none}
+.c ul{list-style:none;margin:0;padding:0}.c li{padding:8px 0;border-bottom:1px solid var(--line)}.c li:last-child{border:0}
+.wx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.wx div{background:var(--soft);border-radius:10px;padding:8px 2px}
+.wx b{display:block;font-size:13px}.wx svg{width:30px;height:30px;margin:4px auto;display:block}
+.wx .mx{font:700 16px Inter,sans-serif;color:var(--blue)}.wx .mn{font-size:13px;color:var(--mut)}
+.wx .ch{font-size:11px;color:#2563eb}
+.times{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.times span{background:var(--soft);border-radius:8px;padding:4px 10px;font-weight:600;font-size:15px;white-space:nowrap}
+.emerg{display:flex;gap:8px;margin-top:12px}
+.emerg a{flex:1;text-align:center;border-radius:10px;padding:8px 4px;background:#fdecea;color:var(--red);font-weight:700;line-height:1.2}
+.emerg small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.c a.lk{color:#2563eb;text-decoration:underline}
+</style>
+<section class="svc" id="servicos" aria-label="Serviços">
+  <div class="w">
+    <h2 class="h">Serviços</h2>
+    <p class="lede">O que você precisa saber para o dia a dia em Oeiras.</p>
+    <div class="cards">
+      <div class="c rv" style="grid-column:1/-1">
+        <h3><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4.5" fill="#f2a900"/><path d="M8 20a5 5 0 0 1 0-10 6 6 0 0 1 11 2.5A3.8 3.8 0 0 1 18.5 20Z" fill="#cbd5e1"/></svg>Tempo em Oeiras</h3>
+        <div class="wx" id="wx"></div>
+        <p class="meta" style="margin:10px 0 0">Previsão: <a class="lk" id="wxs" href="#">Climatempo</a></p>
+      </div>
+      <div class="c rv">
+        <h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="3" fill="#e8541c"/><rect x="5" y="6" width="14" height="5" rx="1" fill="#fff"/><circle cx="7.5" cy="19" r="2" fill="#111827"/><circle cx="16.5" cy="19" r="2" fill="#111827"/></svg>Ônibus Oeiras ↔ Teresina</h3>
+        <div class="meta">Saídas de Oeiras</div><div class="times" id="ida"></div>
+        <div class="meta">Saídas de Teresina</div><div class="times" id="volta"></div>
+        <p class="meta" id="busn" style="margin:0"></p>
+      </div>
+      <div class="c rv">
+        <h3><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#0f9d58"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Farmácias e emergência</h3>
+        <ul id="farm"></ul>
+        <p class="meta" style="margin:8px 0 0">A escala de plantão não é publicada na internet. Ligue antes de sair de casa.</p>
+        <div class="emerg"><a href="tel:192">192<small>SAMU</small></a><a href="tel:193">193<small>Bombeiros</small></a><a href="tel:190">190<small>Polícia</small></a></div>
+      </div>
+      <div class="c rv">
+        <h3><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="#2563eb"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Vagas e concursos</h3>
+        <p style="margin:0 0 8px" id="conc"></p>
+        <ul id="concl"></ul>
+      </div>
+      <div class="c rv">
+        <h3><svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-4 3-6 5-9Z" fill="#94a3b8"/><rect x="11" y="13" width="2" height="8" fill="#64748b"/></svg>Notas de falecimento</h3>
+        <ul id="obit"></ul>
+        <p class="meta" style="margin:8px 0 0">Para publicar uma nota, use o formulário abaixo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.env{padding:40px 0}
+.eg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px}
+@media(max-width:860px){.eg{grid-template-columns:1fr}}
+.frm{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+.frm label{font-weight:600;font-size:14px;display:grid;gap:6px}
+.frm select,.frm input,.frm textarea{font:16px Inter,sans-serif;border:1px solid #d5d9e0;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
+.frm textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.bt{font:700 15px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:23px;border:0;cursor:pointer;background:var(--blue);color:#fff}
+.bt.g{background:#16a34a}.bt.o{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.prev{background:var(--soft);border-radius:10px;padding:12px;font-size:14px;white-space:pre-wrap;color:var(--mut)}
+.ok{color:#16a34a;font-weight:600;font-size:14px;min-height:20px}
+.board{border:1px dashed #cfd5de;border-radius:16px;padding:20px}
+.board h3{font:700 21px/1.2 Newsreader,Georgia,serif;margin:0 0 4px}
+.post{background:#fffbe6;border-radius:10px;padding:12px 14px;margin-top:10px;box-shadow:0 2px 0 #f1e3a6}
+.post b{display:block}
+</style>
+<section class="env" id="envie" aria-label="Envie sua notícia">
+  <div class="w eg">
+    <div>
+      <h2 class="h">Viu alguma coisa acontecendo? Mande pra gente.</h2>
+      <p class="lede">Notícia, foto, vídeo, anúncio, achado e perdido ou nota de falecimento. A redação confere antes de publicar.</p>
+      <form class="frm" id="frm">
+        <div class="chips" id="tipos" role="group" aria-label="Tipo de envio"></div>
+        <label>O que aconteceu<textarea id="ftx" required placeholder="Conte com suas palavras: o quê, onde e quando."></textarea></label>
+        <label>Bairro ou localidade<input id="fbr" placeholder="Ex.: Centro, Rodagem de Picos, zona rural"></label>
+        <label>Seu nome (opcional)<input id="fnm" autocomplete="name"></label>
+        <div class="prev" id="fpv">A mensagem pronta aparece aqui.</div>
+        <div class="btns"><button class="bt g" type="submit" id="fwa">Enviar pelo WhatsApp</button><button class="bt o" type="button" id="fcp">Copiar mensagem</button></div>
+        <div class="ok" id="fok" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="board rv">
+      <h3>Mural do leitor</h3>
+      <p class="meta" style="margin:0">Classificados e achados e perdidos enviados pelos leitores.</p>
+      <div id="mural"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sob{background:var(--field);border-top:1px solid var(--line);padding:40px 0}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:16px}
+.sg h3{font:700 19px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
+.sg p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<section class="sob" id="sobre" aria-label="Quem somos">
+  <div class="w">
+    <h2 class="h">Quem somos</h2>
+    <p class="lede" style="max-width:70ch">O Noticiário Oeirense reúne num só lugar o que acontece em Oeiras e na região, atualizado ao longo do dia.</p>
+    <div class="sg">
+      <div class="rv"><h3>Como trabalhamos</h3><p>Acompanhamos veículos locais, órgãos públicos e o envio dos leitores. Toda notícia de outro veículo aparece com o nome da fonte e o link para a matéria original.</p></div>
+      <div class="rv"><h3>O que conferimos</h3><p>Envio de leitor só é publicado depois de checado. Acusações aparecem como acusações, e quem é citado tem espaço para se manifestar.</p></div>
+      <div class="rv"><h3>Política de correção</h3><p>Errou, corrige. A correção é feita na própria notícia, com aviso de que o texto foi alterado e o motivo.</p></div>
+      <div class="rv"><h3>Fale com a redação</h3><p>Use o formulário <a href="#envie" style="text-decoration:underline">Envie sua notícia</a>, escolhendo "Correção" ou "Outro assunto".</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--field);color:var(--mut);font-size:14px;padding:30px 0;border-top:1px solid var(--line)}
+footer .logo{font-size:30px;color:var(--ink)}
+footer a{color:var(--ink);text-decoration:underline}
+.src{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0}
+</style>
+<footer>
+  <div class="w">
+    <div class="logo">Noticiário <span style="color:var(--blue)">Oeirense</span></div>
+    <p>Curadoria de notícias publicadas por veículos e órgãos de Oeiras e do Piauí. Cada manchete leva à matéria original, com crédito à fonte.</p>
+    <div class="src" id="fontes">Fontes desta edição:</div>
+    <p><a href="#sobre">Quem somos</a> · <a href="#envie">Envie sua notícia</a> · <a href="#servicos">Serviços</a></p>
+    <p class="meta" id="ed">Edição de 7 de dezembro de 2026, 21h50 (horário de Brasília).</p>
+  </div>
+</footer>
+
+<!-- DADOS:INICIO -->
+<script id="dados" type="application/json">
+{
+"atualizado": "2026-12-07T21:50:00-03:00",
+"noticias": [
+{
+"c": "Política",
+"lo": 1,
+"d": "2026-12-07",
+"h": "",
+"t": "MPF denuncia quatro pessoas por fraudes em licitações de informática da Prefeitura de Oeiras",
+"s": "Denúncia da Operação Conectados aponta pregões direcionados entre 2020 e 2022, empresa de fachada e preços acima de 200% do mercado. MPF pede bloqueio de até R$ 3,32 milhões; ainda não há condenação.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/politica/operacao-conectados-avanca-e-mpf-denuncia-quatro-por-fraudes-em-licitacoes-de-oeiras-entre-2020-e-2022-na-gestao-passada",
+"k": "court",
+"id": 1
+},
+{
+"c": "Cidade",
+"lo": 1,
+"d": "2026-12-07",
+"h": "",
+"t": "Paredes da nova creche ao lado do Morro do Leme sobem; obra do PAC vai ampliar vagas",
+"s": "Prefeitura diz que a unidade vai ampliar o atendimento na educação infantil.",
+"f": "Prefeitura de Oeiras",
+"u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/07-12-2026/prefeitura-de-oeiras-ergue-paredes-da-nova-creche-ao-lado-do-morro-do-leme",
+"k": "build",
+"id": 2
+},
+{
+"c": "Esporte",
+"lo": 1,
+"d": "2026-12-07",
+"h": "11h13",
+"t": "Oeirense Israel Júnior conquista dois ouros e um bronze nos Jogos Escolares Sul-Americanos, no Equador",
+"s": "Atleta de Oeiras volta da competição com três medalhas.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/oeirense-israel-junior-conquista-dois-ouros-e-um-bronze-nos-jogos-escolares-sul-americanos-no-equador-89256.html",
+"k": "sport",
+"id": 3
+},
+{
+"c": "Polícia",
+"lo": 1,
+"d": "2026-12-06",
+"h": "10h04",
+"t": "Homem de 70 anos morre após cair de moto em frente à Praça Assis Carvalho",
+"s": "Acidente aconteceu no Centro da cidade.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/cidades/homem-de-70-anos-morre-apos-cair-de-moto-em-frente-a-praca-assis-carvalho-em-oeiras",
+"k": "praca",
+"id": 4
+},
+{
+"c": "Cultura",
+"lo": 1,
+"d": "2026-12-06",
+"h": "",
+"t": "SEMEART 2026 leva música, teatro e literatura às escolas municipais",
+"s": "Festival reuniu estudantes da zona urbana e da zona rural.",
+"f": "Prefeitura de Oeiras",
+"u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/06-12-2026/semeart-2026-leva-musica-teatro-e-literatura-as-escolas-municipais-de-oeiras",
+"k": "stage",
+"id": 5
+},
+{
+"c": "Cidade",
+"lo": 1,
+"d": "2026-12-05",
+"h": "",
+"t": "Açude Municipal Tanque Velho, no Buriti do Rei, recebe melhorias",
+"s": "Secretaria de Obras executa serviços na estrutura do açude.",
+"f": "Prefeitura de Oeiras",
+"u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/05-12-2026/prefeitura-de-oeiras-executa-melhorias-no-acude-municipal-tanque-velho",
+"k": "water",
+"id": 6
+},
+{
+"c": "Cidade",
+"lo": 1,
+"d": "2026-12-04",
+"h": "",
+"t": "Procon de Oeiras alinha fiscalização com o Procon do MPPI em Teresina",
+"s": "Encontro tratou de fiscalização e educação para o consumo.",
+"f": "Prefeitura de Oeiras",
+"u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/04-12-2026/procon-oeiras-se-reune-no-procon-do-mppi-para-fortalecer-atuacao-no-municipio",
+"k": "procon",
+"id": 7
+},
+{
+"c": "Educação",
+"lo": 1,
+"d": "2026-12-04",
+"h": "",
+"t": "Aluna do 5º ano conquista 3º lugar em Poesia no Prêmio MPT na Escola",
+"s": "Estudante é da Escola Anna Júlia Monte Veloso, da rede municipal.",
+"f": "Prefeitura de Oeiras",
+"u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/04-12-2026/aluna-da-rede-municipal-de-oeiras-conquista-3-lugar-no-premio-mpt-na-escola",
+"k": "poem",
+"id": 8
+},
+{
+"c": "Região",
+"lo": 0,
+"d": "2026-12-05",
+"h": "",
+"t": "Temporal com granizo e rajadas de até 77 km/h causa estragos em Picos",
+"s": "Chuva forte atingiu a cidade vizinha.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/cidades/temporal-com-granizo-e-rajadas-de-ate-77-kmh-causa-estragos-em-picos",
+"k": "storm",
+"id": 9
+},
+{
+"c": "Economia",
+"lo": 0,
+"d": "2026-12-05",
+"h": "",
+"t": "Agroindústria do Piauí prevê R$ 5,3 bilhões em investimentos e 9,4 mil empregos",
+"s": "Levantamento soma projetos previstos no estado.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/economia-agro/agroindustria-do-piaui-soma-r-53-bilhoes-em-investimentos-previstos-e-projeta-94-mil-empregos",
+"k": "agro",
+"id": 10
+},
+{
+"c": "Economia",
+"lo": 0,
+"d": "2026-12-04",
+"h": "",
+"t": "Piauí terá mais de R$ 1,7 bilhão em investimentos após primeiro leilão de baterias do país",
+"s": "Projetos de armazenamento de energia vencedores ficam no estado.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/infraestrutura/piaui-tera-mais-de-r-17-bilhao-em-investimentos-apos-primeiro-leilao-de-baterias-do-pais",
+"k": "energy",
+"id": 11
+},
+{
+"c": "Educação",
+"lo": 0,
+"d": "2026-12-04",
+"h": "",
+"t": "Beneficiários do Bolsa Família com ensino médio ou superior dobram em dez anos no Piauí",
+"s": "Dado mostra avanço da escolaridade entre famílias atendidas.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/educacao/beneficiarios-do-bolsa-familia-com-ensino-medio-ou-superior-dobram-em-dez-anos-no-piaui",
+"k": "school",
+"id": 12
+},
+{
+"c": "Educação",
+"lo": 1,
+"d": "2026-12-06",
+"h": "10h53",
+"t": "Alunos de escola municipal conhecem o patrimônio histórico de Oeiras em passeio educativo",
+"s": "Estudantes da Escola Municipal Inácio Vieira de Sá visitaram pontos históricos da cidade.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/alunos-da-escola-municipal-inacio-vieira-de-sa-conhecem-patrimonio-historico-de-oeiras-durante-passeio-educativo-89254.html",
+"k": "heritage",
+"id": 13
+},
+{
+"c": "Cultura",
+"lo": 1,
+"d": "2026-12-05",
+"h": "15h50",
+"t": "Colégio Paulo Freire celebra 34 anos com o espetáculo (RE)VIVER na XXIX Mostra Cultural",
+"s": "Escola comemorou o aniversário com apresentação dos alunos.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/colegio-paulo-freire-celebra-34-anos-de-historia-com-espetaculo-reviver-na-xxix-mostra-cultural-89252.html",
+"k": "stage",
+"id": 14
+},
+{
+"c": "Cultura",
+"lo": 1,
+"d": "2026-12-04",
+"h": "18h31",
+"t": "Prefeitura de Oeiras paga premiações e bolsas de formação da PNAB",
+"s": "Pagamentos fazem parte da Política Nacional Aldir Blanc de fomento à cultura.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/prefeitura-de-oeiras-realiza-pagamento-de-premiacoes-e-bolsas-de-formacao-da-pnab-89250.html",
+"k": "heritage",
+"id": 15
+},
+{
+"c": "Educação",
+"lo": 1,
+"d": "2026-12-03",
+"h": "17h14",
+"t": "Estudantes do CETI Rocha Neto fazem intercâmbio científico no Rio de Janeiro",
+"s": "Viagem faz parte do programa estadual Do Piauí Para o Mundo.",
+"f": "Mural da Vila",
+"u": "https://www.muraldavila.com.br/noticias/estudantes-do-ceti-rocha-neto-participam-de-intercambio-cientifico-no-rio-de-janeiro-pelo-programa-do-piaui-para-o-mundo-89246.html",
+"k": "school",
+"id": 16
+}
+],
+"agenda": [
+[
+"2026-12-08",
+"Feriado municipal",
+"Imaculada Conceição"
+],
+[
+"2026-12-25",
+"Festividades de Natal",
+"Show de Davi Sacer, horário a confirmar"
+],
+[
+"2026-12-26",
+"Aniversário de Oeiras",
+"Feriado municipal. Atrações anunciadas: Toca do Vale, Iguinho e Lulinha"
+]
+],
+"tempo": {
+"fonte": "Climatempo",
+"u": "https://www.climatempo.com.br/previsao-do-tempo/15-dias/cidade/2669/oeiras-pi",
+"dias": [
+[
+"2026-12-07",
+24,
+39,
+"Sol com muitas nuvens",
+0
+],
+[
+"2026-12-08",
+24,
+39,
+"Sol, pancadas de chuva e trovoadas",
+49
+],
+[
+"2026-12-09",
+26,
+39,
+"Sol com muitas nuvens",
+0
+],
+[
+"2026-12-10",
+26,
+39,
+"Sol, pancadas de chuva e trovoadas",
+45
+],
+[
+"2026-12-11",
+25,
+39,
+"Sol, pancadas de chuva e trovoadas",
+49
+]
+]
+},
+"onibus": {
+"nota": "Empresa Líder, cerca de 5h30 de viagem. Horários vistos em sites de venda de passagem; confirme na rodoviária.",
+"ida": [
+"07h00",
+"13h00",
+"23h40"
+],
+"volta": [
+"14h30",
+"19h30"
+]
+},
+"farmacias": [
+[
+"Drogaria Sousa",
+"Rua Miguel Oliveira",
+"(89) 3462-2291"
+],
+[
+"Drogaria Cavalcante",
+"Praça Rocha Neto, 428, Centro",
+""
+],
+[
+"Farmácia Santana",
+"Praça Mafrense, 241, Centro",
+""
+],
+[
+"Farmácia Especializada do Estado (8ª Regional de Saúde)",
+"Av. Totonio Freitas, s/n, Centro",
+"(89) 3462-1436"
+]
+],
+"concursos": {
+"texto": "Nenhum edital com inscrições abertas para Oeiras foi confirmado nesta edição.",
+"links": [
+[
+"Concursos em Oeiras no PCI Concursos",
+"https://www.pciconcursos.com.br/concursos/pi/oeiras"
+],
+[
+"Concursos abertos no Piauí no Atlas Público",
+"https://atlaspublico.com.br/concursos/pi"
+]
+]
+},
+"falecimentos": [
+[
+"Francisco Gomes Barbosa, o Chapolin",
+"75 anos. Oeirense, faleceu em Santa Catarina.",
+"2026-12-02",
+"https://www.muraldavila.com.br/noticias/oeirense-francisco-gomes-barbosa-conhecido-como-chapolin-morre-aos-75-anos-em-santa-catarina-89236.html"
+],
+[
+"Paulo Roberto Rocha e Reis, o Paulim de Natércia",
+"70 anos. Faleceu em Oeiras.",
+"2026-11-27",
+"https://www.muraldavila.com.br/noticias/morre-aos-70-anos-paulo-roberto-rocha-e-reis-conhecido-como-paulim-de-natercia-em-oeiras-89212.html"
+]
+],
+"mural": [],
+"fontes": [
+[
+"O Oeirense",
+"https://ooeirense.com.br/"
+],
+[
+"Mural da Vila",
+"https://www.muraldavila.com.br/"
+],
+[
+"Prefeitura de Oeiras",
+"https://oeiras.pi.gov.br/oeiras/portalnoticias/noticias"
+],
+[
+"Climatempo",
+"https://www.climatempo.com.br/previsao-do-tempo/15-dias/cidade/2669/oeiras-pi"
+],
+[
+"Festas do Nordeste",
+"https://festasdonordeste.com.br/cidades/oeiras-pi/"
+]
+]
+}
+</script>
+<!-- DADOS:FIM -->
+<script>
+{
+const D=JSON.parse(document.getElementById("dados").textContent);
+const N=D.noticias,AG=D.agenda;
+const KC={"Cidade":"build","Política":"court","Polícia":"praca","Educação":"school","Cultura":"stage","Região":"storm","Economia":"agro","Esporte":"sport"};
+const SKY='<linearGradient id="s$" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="A"/><stop offset="1" stop-color="B"/></linearGradient>';
+const bg=(i,a,b)=>`<defs>${SKY.replace("$",i).replace("A",a).replace("B",b)}</defs><rect width="320" height="180" fill="url(#s${i})"/>`;
+const sun=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c||"#ffcf3f"}"/>`;
+const hills=(c1,c2)=>`<path d="M0 130 Q60 92 120 118 T240 108 T320 112 V180 H0Z" fill="${c1}"/><path d="M0 150 Q80 128 160 146 T320 138 V180 H0Z" fill="${c2}"/>`;
+const ART={
+court:i=>bg(i,"#bfe3f7","#eef8fe")+`<rect x="70" y="64" width="180" height="96" fill="#e9eef6"/><path d="M58 66 L160 24 L262 66Z" fill="#f6f8fb"/><rect x="58" y="62" width="204" height="8" fill="#c9d3e2"/>${[86,118,150,182,214].map(x=>`<rect x="${x}" y="74" width="16" height="78" fill="#cfd8e6"/><rect x="${x}" y="74" width="5" height="78" fill="#fff"/>`).join("")}<rect x="62" y="152" width="196" height="10" fill="#b9c5d8"/><rect x="0" y="162" width="320" height="18" fill="#cfd8e6"/><g transform="translate(232 104) rotate(-8)"><rect width="62" height="76" rx="3" fill="#fff"/><rect x="8" y="12" width="44" height="4" fill="#9aa6b6"/><rect x="8" y="22" width="38" height="4" fill="#9aa6b6"/><rect x="8" y="32" width="44" height="4" fill="#9aa6b6"/><circle cx="42" cy="56" r="12" fill="none" stroke="#d7261e" stroke-width="4"/></g>`,
+build:i=>bg(i,"#7cc0ea","#cfe9f7")+sun(270,40,18)+`<path d="M0 120 Q50 50 110 70 Q150 82 170 120Z" fill="#8a6b47"/><path d="M0 120 Q50 62 104 78 Q140 90 160 120Z" fill="#a88456"/>${hills("#c9a76b","#b48a52")}<g fill="#c4572e">${[0,1,2,3,4].map(r=>[0,1,2,3,4,5,6].map(c=>`<rect x="${150+c*16+(r%2)*8}" y="${134-r*11}" width="14" height="9"/>`).join("")).join("")}</g><rect x="248" y="30" width="6" height="120" fill="#f2a900"/><rect x="186" y="30" width="96" height="6" fill="#f2a900"/><path d="M200 36 V66" stroke="#333" stroke-width="2"/><rect x="194" y="66" width="14" height="10" fill="#555"/>`,
+praca:i=>bg(i,"#f6b26b","#fde3b8")+sun(250,70,24,"#fff3c4")+`<rect x="0" y="128" width="320" height="52" fill="#4a4f57"/><rect x="0" y="122" width="320" height="8" fill="#c9c9c9"/>${[20,70,120].map(x=>`<rect x="${x+16}" y="92" width="6" height="32" fill="#5b3b22"/><circle cx="${x+19}" cy="80" r="26" fill="#2f7d4a"/><circle cx="${x+12}" cy="74" r="12" fill="#3f9b5d"/>`).join("")}<rect x="218" y="60" width="4" height="64" fill="#26303e"/><rect x="210" y="56" width="20" height="6" rx="3" fill="#26303e"/>${[0,1,2,3,4,5].map(k=>`<rect x="${12+k*56}" y="152" width="30" height="4" fill="#f1f1f1"/>`).join("")}<path d="M280 128 l10 -28 l10 28Z" fill="#ff7a1a"/><rect x="284" y="112" width="12" height="4" fill="#fff"/>`,
+stage:i=>bg(i,"#1a1033","#3b1f5e")+`<path d="M0 0 H70 Q60 90 40 180 H0Z" fill="#b3142a"/><path d="M320 0 H250 Q260 90 280 180 H320Z" fill="#b3142a"/><rect x="0" y="0" width="320" height="18" fill="#8d0f20"/><path d="M110 18 L80 140 H140Z" fill="#fff3c4" opacity=".18"/><path d="M210 18 L180 140 H240Z" fill="#fff3c4" opacity=".18"/><rect x="40" y="140" width="240" height="40" fill="#6b4226"/><rect x="40" y="140" width="240" height="5" fill="#8b5a36"/><g fill="#ffcf3f"><circle cx="150" cy="78" r="7"/><rect x="155" y="44" width="3" height="34"/><circle cx="182" cy="66" r="7"/><rect x="187" y="36" width="3" height="30"/><rect x="155" y="36" width="35" height="6"/></g><g fill="#2a1a40"><circle cx="110" cy="112" r="9"/><rect x="102" y="120" width="16" height="22" rx="4"/><circle cx="214" cy="110" r="9"/><rect x="206" y="118" width="16" height="24" rx="4"/></g>`,
+water:i=>bg(i,"#8fd0f0","#e2f4fb")+sun(60,40,16)+`<path d="M0 96 Q80 70 160 92 T320 86 V120 H0Z" fill="#6aa06a"/><rect x="0" y="112" width="320" height="68" fill="#2c7fb8"/>${[0,1,2,3].map(r=>`<path d="M${r*20} ${126+r*12} q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#8fd0f0" stroke-width="2" opacity=".7"/>`).join("")}<path d="M210 104 H320 V180 H236Z" fill="#b9a27c"/><path d="M210 104 H320 V112 H214Z" fill="#d6c19a"/><rect x="250" y="80" width="8" height="26" fill="#f2a900"/><rect x="242" y="76" width="24" height="6" fill="#f2a900"/>`,
+procon:i=>bg(i,"#fff3ea","#ffe3cf")+`<rect x="0" y="150" width="320" height="30" fill="#f6c9a8"/><g stroke="#e8541c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60 H64 L84 126 H150 L166 76 H72"/></g><g fill="#e8541c"><circle cx="92" cy="142" r="8"/><circle cx="140" cy="142" r="8"/></g><g fill="#fff"><rect x="90" y="84" width="20" height="30" rx="3"/><rect x="114" y="92" width="18" height="22" rx="3" fill="#d7261e"/><rect x="136" y="88" width="14" height="26" rx="3" fill="#8fb6ea"/></g><g stroke="#5b6472" stroke-width="4" fill="none"><path d="M240 40 V140"/><path d="M200 60 H280"/><path d="M200 60 l-16 36 h32Z"/><path d="M280 60 l-16 36 h32Z"/></g><rect x="220" y="138" width="40" height="8" rx="2" fill="#5b6472"/>`,
+poem:i=>bg(i,"#fbe8c8","#f6d39a")+`<path d="M60 60 Q110 46 160 62 V150 Q110 136 60 150Z" fill="#fff"/><path d="M160 62 Q210 46 260 60 V150 Q210 136 160 150Z" fill="#f4f4f4"/><path d="M160 62 V150" stroke="#c9b48a" stroke-width="2"/>${[0,1,2,3,4].map(r=>`<rect x="76" y="${76+r*13}" width="${64-r%2*12}" height="3" fill="#b9b2a4"/><rect x="176" y="${76+r*13}" width="${58-r%3*10}" height="3" fill="#b9b2a4"/>`).join("")}<path d="M236 20 L248 66 L236 58 L224 66Z" fill="#d7261e"/><path d="M252 20 L264 66 L252 58 L240 66Z" fill="#0d2b52"/><circle cx="244" cy="76" r="20" fill="#c98a1a"/><circle cx="244" cy="76" r="14" fill="#e3a63b"/><text x="244" y="82" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#fff">3</text>`,
+storm:i=>bg(i,"#2b323d","#56606e")+`<g fill="#1c2129"><ellipse cx="90" cy="46" rx="70" ry="26"/><ellipse cx="160" cy="36" rx="60" ry="28"/><ellipse cx="240" cy="48" rx="80" ry="26"/></g><path d="M170 60 L150 100 H168 L152 140 L196 88 H176 L192 60Z" fill="#ffe066"/>${Array.from({length:40},(_,k)=>`<circle cx="${(k*53)%320}" cy="${70+(k*29)%70}" r="2.4" fill="#e8f1ff" opacity=".85"/>`).join("")}<g><path d="M0 140 L30 120 L60 140Z" fill="#7a3b2a"/><rect x="6" y="140" width="48" height="40" fill="#c9b79c"/><path d="M220 136 L260 110 L300 136Z" fill="#7a3b2a"/><rect x="228" y="136" width="64" height="44" fill="#d8c6a8"/><rect x="80" y="150" width="120" height="30" fill="#3a4250"/></g>`,
+agro:i=>bg(i,"#8fd0f0","#e8f6fc")+sun(60,40,18)+`<rect x="0" y="104" width="320" height="76" fill="#8cb33a"/>${[0,1,2,3,4,5].map(r=>`<path d="M${-40+r*10} ${180} L${120+r*28} 104" stroke="#6d9128" stroke-width="5"/>`).join("")}<rect x="200" y="62" width="90" height="56" fill="#e9eef6"/><path d="M200 62 l22 -14 v14 l22 -14 v14 l22 -14 v14 l24 -14 v14Z" fill="#c9d3e2"/><rect x="270" y="24" width="12" height="40" fill="#9aa6b6"/><circle cx="282" cy="18" r="8" fill="#fff" opacity=".7"/><rect x="214" y="78" width="14" height="14" fill="#2f6db3"/><rect x="238" y="78" width="14" height="14" fill="#2f6db3"/><rect x="262" y="96" width="16" height="22" fill="#5b6472"/><g fill="#f2a900"><rect x="140" y="88" width="10" height="20"/><rect x="156" y="82" width="10" height="26"/><rect x="172" y="92" width="10" height="16"/></g>`,
+energy:i=>bg(i,"#7cc0ea","#d9f0fb")+sun(64,38,18)+hills("#b48a52","#9c7440")+`<g transform="translate(250 30)"><rect x="-2" y="0" width="4" height="96" fill="#f4f6f9"/><g fill="#fff"><path d="M0 0 L-6 -32 L6 -32Z"/><path d="M0 0 L30 12 L24 22Z"/><path d="M0 0 L-28 18 L-22 26Z"/></g></g>${[0,1,2].map(k=>`<rect x="${40+k*62}" y="104" width="54" height="40" rx="3" fill="#e9eef6"/><rect x="${40+k*62}" y="104" width="54" height="8" fill="#2f6db3"/><rect x="${58+k*62}" y="120" width="18" height="12" rx="2" fill="#3fb36b"/><rect x="${76+k*62}" y="124" width="3" height="4" fill="#3fb36b"/>`).join("")}`,
+sport:i=>bg(i,"#e0f2fe","#bae6fd")+`<rect x="0" y="150" width="320" height="30" fill="#f2a900" opacity=".35"/><rect x="130" y="96" width="60" height="64" fill="#e8541c"/><rect x="70" y="116" width="60" height="44" fill="#94a3b8"/><rect x="190" y="126" width="60" height="34" fill="#b7791f"/><text x="160" y="140" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#fff">1</text><text x="100" y="146" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#fff">2</text><text x="220" y="150" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#fff">3</text>${[[136,"#d7261e"],[160,"#2563eb"],[184,"#d7261e"]].map(([x,c],k)=>`<path d="M${x-8} 22 L${x} 50 L${x+8} 22Z" fill="${c}"/><circle cx="${x}" cy="${60+k%2*4}" r="13" fill="${k==2?"#cd7f32":"#f2c230"}" stroke="#fff" stroke-width="2"/>`).join("")}`,
+heritage:i=>bg(i,"#fde7d3","#fbd0ae")+sun(262,40,18,"#ffcf3f")+`<rect x="0" y="152" width="320" height="28" fill="#e0b48c"/><g fill="#fff7ef" stroke="#e8b48c"><rect x="10" y="108" width="70" height="44"/><rect x="240" y="112" width="74" height="40"/></g><g fill="#e8541c" opacity=".8"><path d="M6 110 L45 92 L84 110Z"/><path d="M236 114 L277 96 L318 114Z"/></g><g fill="#f39a5e"><rect x="22" y="120" width="12" height="18"/><rect x="56" y="120" width="12" height="18"/><rect x="254" y="124" width="12" height="18"/><rect x="288" y="124" width="12" height="18"/></g><g fill="#fffaf5" stroke="#e8b48c"><rect x="112" y="70" width="28" height="82"/><rect x="180" y="70" width="28" height="82"/><rect x="140" y="88" width="40" height="64"/></g><g fill="#e8541c"><path d="M112 70 L126 46 L140 70Z"/><path d="M180 70 L194 46 L208 70Z"/><path d="M140 88 L160 72 L180 88Z"/></g><path d="M152 152 v-20 a8 8 0 0 1 16 0 v20Z" fill="#b45309"/>`,
+school:i=>bg(i,"#eaf7ef","#cdeed9")+sun(270,40,16,"#ffcf3f")+`<rect x="0" y="150" width="320" height="30" fill="#9bd3ae"/>${[["#d7261e",70],["#ffcf3f",84],["#3fb36b",98],["#8fb6ea",112]].map(([c,y])=>`<rect x="60" y="${y+38}" width="${150-y/3}" height="14" rx="2" fill="${c}"/>`).join("")}<path d="M110 60 L180 34 L250 60 L180 86Z" fill="#1f2937"/><path d="M142 72 V100 Q180 116 218 100 V72 L180 86Z" fill="#1f2937"/><path d="M240 64 V96" stroke="#ffcf3f" stroke-width="3"/><circle cx="240" cy="100" r="5" fill="#ffcf3f"/>`
+};
+let uid=0;
+const art=n=>`<span class="pic"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ART[n.k]||ART[KC[n.c]]||ART.build)(uid++)}</svg><small>Ilustração</small></span>`;
+const TC={"Cidade":"#e8541c","Política":"#2563eb","Polícia":"#d7261e","Educação":"#0f9d58","Cultura":"#c026d3","Região":"#0891b2","Economia":"#b7791f","Esporte":"#db2777"};
+const tg=c=>`<span class="tag" style="color:${TC[c]||"#d7261e"}">${esc(c)}</span>`;
+const SECS=["Tudo","Cidade","Política","Polícia","Educação","Cultura","Esporte","Região","Economia"];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const UP=new Date(D.atualizado);const ref=new Date(UP.getFullYear(),UP.getMonth(),UP.getDate());
+const now=new Date();const base=(now>ref&&now-ref<864e5*400)?new Date(now.getFullYear(),now.getMonth(),now.getDate()):ref;
+const ago=n=>{const x=Math.round((base-pd(n.d))/864e5);return x<=0?(n.h?"Hoje, "+n.h:"Hoje"):x==1?"Ontem":"Há "+x+" dias"};
+const short=n=>{const x=Math.round((base-pd(n.d))/864e5);return x<=0?(n.h||"Hoje"):x==1?"Ontem":pd(n.d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})};
+let sec="Tudo",q="";
+try{sec=SECS.find(s=>s.toLowerCase()==decodeURIComponent(location.hash.slice(1)))||"Tudo"}catch(e){}
+const nav=document.getElementById("secs");
+nav.innerHTML=SECS.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join("")+`<a class="jl" href="#servicos">Serviços</a><a class="jl" href="#envie">Envie</a><a class="jl" href="#sobre">Quem somos</a>`+`<label class="find"><span class="meta" style="position:absolute;left:-9999px">Buscar</span><input id="q" type="search" placeholder="Buscar notícia"></label>`;
+document.getElementById("track").innerHTML=[...N,...N].map(n=>`<a href="${esc(n.u)}">${esc(n.t)}</a>`).join("");
+function match(n){return (sec=="Tudo"||n.c==sec)&&(!q||(n.t+" "+n.s+" "+n.c).toLowerCase().includes(q))}
+function card(n,cls){return `<a href="${esc(n.u)}">${art(n)}${tg(n.c)}<${cls}>${esc(n.t)}</${cls}><p>${esc(n.s)}</p><div class="meta">${esc(n.f)} · ${ago(n)}</div></a>`}
+let io=null,ok=false;setTimeout(()=>{if(!ok)document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"))},1500);try{io=new IntersectionObserver(es=>es.forEach(e=>{ok=true;if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px 0px"})}catch(e){}
+function reveal(){document.querySelectorAll(".rv:not(.in)").forEach((el,k)=>{if(io){el.style.transitionDelay=(k%4)*70+"ms";io.observe(el)}else el.classList.add("in")})}
+function render(){
+  nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==sec));
+  const L=N.filter(n=>n.lo&&match(n)).sort((a,b)=>b.d.localeCompare(a.d)||a.id-b.id);
+  const R=N.filter(n=>!n.lo&&match(n));
+  const top=document.getElementById("top");
+  if(!L.length&&!R.length){top.innerHTML=`<p class="empty">Nenhuma notícia encontrada${q?` para “${esc(q)}”`:""}.</p>`}
+  else if(!L.length){top.innerHTML=""}
+  else{const[a,...rest]=L;top.innerHTML=`<div class="lead rv">${card(a,"h2")}</div><div class="subs">${rest.slice(0,6).map(n=>card(n,"h3").replace("<a ","<a class=\"rv\" ")).join("")}</div>`}
+  document.getElementById("reg").innerHTML=R.length?R.map(n=>`<a class="rv" href="${esc(n.u)}">${art(n)}<div>${tg(n.c)}<span class="t">${esc(n.t)}</span><span class="meta">${esc(n.f)} · ${ago(n)}</span></div></a>`).join(""):`<p class="meta">Sem notícias da região nesta seleção.</p>`;
+  document.getElementById("feed").innerHTML=N.slice().sort((a,b)=>b.d.localeCompare(a.d)||a.id-b.id).map(n=>`<li class="rv"><time>${short(n)}</time><a href="${esc(n.u)}" class="t">${esc(n.t)}${Math.round((base-pd(n.d))/864e5)<=0?'<span class="novo">NOVO</span>':""}</a></li>`).join("");
+  reveal();
+}
+nav.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sec=b.dataset.s;try{history.replaceState(null,"",sec=="Tudo"?location.pathname:"#"+encodeURIComponent(sec.toLowerCase()))}catch(_){}render()});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+document.getElementById("ag").innerHTML=AG.map(a=>`<li><div class="d"><b>${a[0]}</b><span>${a[1]}</span></div><div><strong>${esc(a[2])}</strong><span class="meta">${esc(a[3])}</span></div></li>`).join("");
+function tick(){const t=new Date(2026,11,26)-new Date();const el=document.getElementById("cd");if(t<=0){el.innerHTML=`<div><b>Hoje</b><span>é festa</span></div>`;return}
+  const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,ss=Math.floor(t/1e3)%60;el.innerHTML=`<div><b>${d}</b><span>dias</span></div><div><b>${h}</b><span>horas</span></div><div><b>${m}</b><span>min</span></div><div><b class="tk">${ss}</b><span>seg</span></div>`}
+tick();setInterval(tick,1000);
+render();
+try{const tz={timeZone:"America/Fortaleza"};const dt=UP.toLocaleDateString("pt-BR",{...tz,weekday:"long",day:"numeric",month:"long",year:"numeric"});document.getElementById("today").textContent=dt.charAt(0).toUpperCase()+dt.slice(1);const hm=UP.toLocaleTimeString("pt-BR",{...tz,hour:"2-digit",minute:"2-digit"}).replace(":","h");document.getElementById("uph").textContent=hm;document.getElementById("ed").textContent=`Edição de ${UP.toLocaleDateString("pt-BR",{...tz,day:"numeric",month:"long",year:"numeric"})}, ${hm} (horário de Brasília).`}catch(e){}
+const PUB=UP.getTime();function upd(){const m=Math.floor((Date.now()-PUB)/6e4);const e=document.getElementById("upd");if(m<0||m>1440){e.textContent="";return}e.textContent=m<1?"· agora mesmo":m<60?`· há ${m} min`:`· há ${Math.floor(m/60)}h`}upd();setInterval(upd,30000);
+
+const WHATS="";
+const fmtD=d=>pd(d).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit"}).replace(".","");
+const wxIcon=c=>/trovo|chuva|pancad/i.test(c)?'<svg viewBox="0 0 32 32"><path d="M9 21a6 6 0 0 1 1-12 8 8 0 0 1 15 3 4.5 4.5 0 0 1-1 9Z" fill="#94a3b8"/><path d="M15 20l-3 6h3l-2 5 6-8h-3l2-3Z" fill="#f2a900"/></svg>':'<svg viewBox="0 0 32 32"><circle cx="12" cy="12" r="6" fill="#f2a900"/><path d="M10 26a6 6 0 0 1 1-11 7 7 0 0 1 13 2.5 4.3 4.3 0 0 1-.5 8.5Z" fill="#e2e8f0"/></svg>';
+try{const T=D.tempo;document.getElementById("wx").innerHTML=T.dias.map(([d,mn,mx,c,ch],k)=>`<div title="${esc(c)}"><b>${k==0&&Math.round((base-pd(d))/864e5)==0?"Hoje":esc(fmtD(d))}</b>${wxIcon(c)}<span class="mx">${+mx}°</span> <span class="mn">${+mn}°</span><div class="ch">${ch?"☂ "+(+ch)+"%":"&nbsp;"}</div></div>`).join("");const a=document.getElementById("wxs");a.textContent=T.fonte;if(/^https:\/\//.test(T.u))a.href=T.u}catch(e){}
+try{const B=D.onibus;document.getElementById("ida").innerHTML=B.ida.map(t=>`<span>${esc(t)}</span>`).join("");document.getElementById("volta").innerHTML=B.volta.map(t=>`<span>${esc(t)}</span>`).join("");document.getElementById("busn").textContent=B.nota}catch(e){}
+try{document.getElementById("farm").innerHTML=D.farmacias.map(([n,e,t])=>`<li><strong>${esc(n)}</strong><br><span class="meta">${esc(e)}${t?" · "+esc(t):""}</span></li>`).join("")}catch(e){}
+try{document.getElementById("conc").textContent=D.concursos.texto;document.getElementById("concl").innerHTML=D.concursos.links.filter(l=>/^https:\/\//.test(l[1])).map(([t,u])=>`<li><a class="lk" href="${esc(u)}">${esc(t)}</a></li>`).join("")}catch(e){}
+try{document.getElementById("obit").innerHTML=D.falecimentos.map(([n,x,d,u])=>`<li>${/^https:\/\//.test(u)?`<a href="${esc(u)}"><strong>${esc(n)}</strong></a>`:`<strong>${esc(n)}</strong>`}<br><span class="meta">${esc(x)} ${pd(d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}</span></li>`).join("")}catch(e){}
+try{const M=D.mural||[];document.getElementById("mural").innerHTML=M.length?M.map(([t,x,d])=>`<div class="post"><b>${esc(t)}</b><span>${esc(x)}</span><div class="meta">${esc(d||"")}</div></div>`).join(""):`<div class="post"><b>Seja o primeiro a anunciar</b><span>Vende, aluga, perdeu ou achou alguma coisa? Mande pelo formulário e o seu recado aparece aqui.</span></div>`}catch(e){}
+try{document.getElementById("fontes").innerHTML="Fontes desta edição: "+D.fontes.filter(f=>/^https:\/\//.test(f[1])).map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join("")}catch(e){}
+const TIP=["Notícia","Foto ou vídeo","Classificado","Achado e perdido","Nota de falecimento","Correção","Outro assunto"];
+let tipo=TIP[0];const tw=document.getElementById("tipos");
+const drawTip=()=>{tw.innerHTML=TIP.map(t=>`<button type="button" aria-pressed="${t==tipo}">${t}</button>`).join("")};drawTip();
+const ftx=document.getElementById("ftx"),fbr=document.getElementById("fbr"),fnm=document.getElementById("fnm"),fpv=document.getElementById("fpv"),fok=document.getElementById("fok");
+try{const dr=JSON.parse(localStorage.getItem("no-rascunho")||"null");if(dr){ftx.value=dr.t||"";fbr.value=dr.b||"";fnm.value=dr.n||"";if(TIP.includes(dr.k))tipo=dr.k;drawTip()}}catch(e){}
+const msg=()=>`*Noticiário Oeirense: ${tipo}*\n${ftx.value.trim()}${fbr.value.trim()?"\nLocal: "+fbr.value.trim():""}${fnm.value.trim()?"\nEnviado por: "+fnm.value.trim():""}`;
+const upPrev=()=>{fpv.textContent=ftx.value.trim()?msg():"A mensagem pronta aparece aqui.";try{localStorage.setItem("no-rascunho",JSON.stringify({t:ftx.value,b:fbr.value,n:fnm.value,k:tipo}))}catch(e){}};
+tw.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipo=b.textContent;drawTip();upPrev()});
+[ftx,fbr,fnm].forEach(el=>el.addEventListener("input",upPrev));upPrev();
+const fwa=document.getElementById("fwa");if(!WHATS){fwa.textContent="Enviar pelo WhatsApp (em breve)";fwa.disabled=true;fwa.style.opacity=".55";fwa.style.cursor="default"}
+document.getElementById("frm").addEventListener("submit",e=>{e.preventDefault();if(!ftx.value.trim()){ftx.focus();return}if(!WHATS)return;const a=document.createElement("a");a.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg());a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();fok.textContent="Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar."});
+document.getElementById("fcp").addEventListener("click",async()=>{if(!ftx.value.trim()){ftx.focus();fok.textContent="Escreva o que aconteceu primeiro.";return}try{await navigator.clipboard.writeText(msg());fok.textContent="Mensagem copiada."}catch(e){fok.textContent="Não deu para copiar automaticamente. Selecione o texto acima e copie."}});
+reveal();
+(typeof claude!=="undefined"&&claude.use?claude.use("sample"):Promise.resolve(null)).then(sample=>{
+  if(!sample)return;const box=document.getElementById("ai"),out=document.getElementById("aiOut"),btn=document.getElementById("aiBtn");box.hidden=false;
+  btn.addEventListener("click",async()=>{btn.disabled=true;out.textContent="Lendo as manchetes...";
+    const list=N.map(n=>`- [${n.c}] ${n.t} (${n.d}): ${n.s}`).join("\n");
+    try{await sample(`Você é editor de um portal de notícias de Oeiras, Piauí. Escreva um resumo do dia em português do Brasil, em 4 frases curtas e neutras, com as notícias mais importantes primeiro, usando SOMENTE os fatos abaixo, sem inventar nada. Texto puro, sem markdown.\n\n${list}`,{modelTier:"quick",onText:({text})=>{out.textContent=text}})}
+    catch(e){if(e&&e.code==="not_granted"){box.hidden=true}else{out.textContent="Não foi possível gerar o resumo agora. Tente de novo em instantes."}}
+    btn.disabled=false;btn.textContent="Gerar de novo"});
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
