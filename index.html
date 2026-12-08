@@ -844,6 +844,16 @@ footer .meta{color:#9aa6b4}
 .toTop{background:linear-gradient(#6aa8ea,#2463ad);border:1px solid #1d4f8a}
 .svd h3{font-family:Georgia,serif}
 </style>
+<style id="fix-cel">
+@media(max-width:899px){
+ .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:0;padding:0;gap:8px}
+ .pill{min-width:0;width:auto}
+ .pill b,.pill span,.pill small{overflow:hidden;text-overflow:ellipsis}
+ .hc{overflow:hidden}
+}
+.tl li{grid-template-columns:46px 28px minmax(0,1fr)}
+.tl .d{margin-left:6px}
+</style>
 <!-- DADOS:INICIO -->
 <script id="dados" type="application/json">
 {
@@ -1718,7 +1728,7 @@ const shareI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 $("#instT").innerHTML=isIOS?`No Safari, toque em ${shareI} Compartilhar e depois em <b style="display:inline">Adicionar à Tela de Início</b>.`:`No navegador, abra o menu ⋮ e toque em <b style="display:inline">Adicionar à tela inicial</b> ou <b style="display:inline">Instalar app</b>.`;
 const showInst=()=>{if(DIP){DIP.prompt();DIP=null;return}$("#inst").classList.add("on")};
 $("#instX").addEventListener("click",()=>{$("#inst").classList.remove("on");store.set("no-inst",1)});
-if(!INFRAME&&!standalone&&!store.get("no-inst",0)&&/Mobi|iPhone|Android/.test(navigator.userAgent))setTimeout(showInst,8000);
+if(!INFRAME&&!standalone&&!store.get("no-inst",0)&&/Mobi|iPhone|Android/.test(navigator.userAgent))setTimeout(()=>{if(!store.get("no-inst",0)){store.set("no-inst",1);showInst()}},25000);
 
 /* baixar app */
 const UA=navigator.userAgent,OS=/iPhone|iPad|iPod|Android/.test(UA)?"cel":/Windows/.test(UA)?"win":/Macintosh|Mac OS X/.test(UA)?"mac":/Linux|CrOS/.test(UA)?"linux":"";
