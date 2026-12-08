@@ -1260,7 +1260,9 @@ footer .meta{color:#9aa6b4}
 "Festas do Nordeste",
 "https://festasdonordeste.com.br/cidades/oeiras-pi/"
 ]
-]
+],
+"voz": "speko1608",
+"voz_t": "7f1b69688e"
 }
 </script>
 <!-- DADOS:FIM -->
@@ -1590,9 +1592,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-dl]");if(!
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)}
 
 /* leitura em voz alta e IA */
-const VOZ={at:"2026-12-08T16:08:00-03:00",src:"manchetes.mp3"};let AUD=null;
+const VOZ={src:"manchetes.mp3"};let AUD=null;
 function speak(){if(speaking&&AUD){AUD.pause();AUD.currentTime=0;speaking=false;renderPills();return}
-if(!speaking&&D.atualizado===VOZ.at&&/^https?:/.test(location.protocol)){try{AUD=AUD||new Audio(VOZ.src+"?v="+encodeURIComponent(VOZ.at));AUD.onended=()=>{speaking=false;renderPills()};AUD.onerror=()=>{AUD=null;speaking=false;speakTTS()};AUD.currentTime=0;const p=AUD.play();speaking=true;renderPills();if(p&&p.catch)p.catch(()=>{AUD=null;speaking=false;speakTTS()});return}catch(e){AUD=null}}
+if(!speaking&&D.voz&&/^https?:/.test(location.protocol)){try{AUD=AUD||new Audio(VOZ.src+"?v="+encodeURIComponent(D.voz));AUD.onended=()=>{speaking=false;renderPills()};AUD.onerror=()=>{AUD=null;speaking=false;speakTTS()};AUD.currentTime=0;const p=AUD.play();speaking=true;renderPills();if(p&&p.catch)p.catch(()=>{AUD=null;speaking=false;speakTTS()});return}catch(e){AUD=null}}
 speakTTS()}
 function speakTTS(){try{const ss=window.speechSynthesis;if(speaking){ss.cancel();speaking=false;renderPills();return}const u=new SpeechSynthesisUtterance("Noticiário Oeirense. Principais notícias. "+HOME.slice(0,6).map((n,i)=>`${i+1}. ${n.t}.`).join(" "));u.lang="pt-BR";const v=(ss.getVoices()||[]).find(v=>/pt[-_]BR/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=()=>{speaking=false;renderPills()};ss.cancel();ss.speak(u);speaking=true;renderPills()}catch(e){toast("A leitura em voz alta não funciona neste navegador.")}}
 async function runAI(){const o=$("#aio");o.hidden=false;o.textContent="Lendo as manchetes...";try{await aiFn(`Você é editor de um portal de notícias de Oeiras, Piauí. Escreva um resumo do dia em português do Brasil, em 4 frases curtas e neutras, com as notícias mais importantes primeiro, usando SOMENTE os fatos abaixo, sem inventar nada. Texto puro, sem markdown.\n\n${HOME.slice(0,14).map(n=>`- [${n.c}] ${n.t} (${n.d}): ${n.s}`).join("\n")}`,{modelTier:"quick",onText:({text})=>{o.textContent=text}})}catch(e){if(e&&e.code==="not_granted"){aiOn=false;o.hidden=true;renderPills()}else o.textContent="Não foi possível gerar o resumo agora. Tente de novo em instantes."}}
