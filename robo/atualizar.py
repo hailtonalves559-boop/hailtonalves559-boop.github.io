@@ -296,6 +296,10 @@ def gravar_voz(d):
 def main():
     d = json.load(open(ARQ, encoding="utf-8"))
     novas = atualizar_noticias(d)
+    ultima = data_de(d.get("atualizado", ""))
+    if not novas and ultima and AGORA - ultima < timedelta(minutes=30):
+        print("nada novo; sem publicar")  # economiza publicações do GitHub Pages
+        return
     atualizar_tempo(d)
     gravar_voz(d)
     try:
