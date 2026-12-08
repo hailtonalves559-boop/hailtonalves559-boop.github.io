@@ -251,11 +251,27 @@ def atualizar_noticias(d):
 FEEDS_URG = [("https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml", "Agência Brasil"),
              ("https://g1.globo.com/rss/g1/", "g1"),
              ("https://www.cnnbrasil.com.br/feed/", "CNN Brasil")]
-URG_CHAVES = ["urgente", "ao vivo", "mortos", "morrem", "mortes", "tiroteio", "operacao policial", "massacre", "ataque", "atentado",
-              "explosao", "terremoto", "tsunami", "furacao", "enchente", "inundac", "deslizamento", "desabamento", "queda de aviao",
-              "acidente aereo", "aviao cai", "incendio", "tragedia", "chacina", "refens", "sequestro", "alerta", "emergencia",
-              "calamidade", "evacuac", "rompimento", "barragem", "apagao", "guerra", "bombardeio", "estado de sitio", "renuncia",
-              "e preso", "foi preso", "morre ", "morreu", "vitimas", "feridos", "stf decide", "pandemia", "surto"]
+URG_CHAVES = ["urgente", "tiroteio", "operacao policial", "massacre", "chacina", "atentado", "ataque a tiros", "ataque terrorista",
+              "explosao", "terremoto", "tsunami", "furacao", "ciclone", "enchente", "inundac", "deslizamento", "desabamento",
+              "queda de aviao", "acidente aereo", "aviao cai", "aeronave cai", "rompimento de barragem", "barragem rompe", "apagao",
+              "guerra", "bombardeio", "estado de sitio", "estado de calamidade", "calamidade publica", "refens", "evacuac",
+              "incendio de grandes proporcoes", "renuncia", "e eleito", "golpe de estado"]
+URG_FORA = ["quem era", "veja ", "video:", "assista", "se despedem", "despedida", "sepultad", "velorio", "enterro", "receita",
+            "horoscopo", "bbb", "novela", "jogo de hoje", "onde assistir", "melhores momentos"]
+NUM = r"(\d{1,4}|tres|quatro|cinco|seis|sete|oito|nove|dez|dezenas|centenas)"
+
+
+def e_urgente(txt):
+    t = " " + txt + " "
+    if any(x in t for x in URG_FORA):
+        return False
+    if any(c in t for c in URG_CHAVES):
+        return True
+    m = re.search(NUM + r"\s+(mortos|mortes|vitimas|feridos|pessoas morrem|morrem)", t)
+    if m:
+        n = m.group(1)
+        return (not n.isdigit()) or int(n) >= 3
+    return False
 
 
 def atualizar_urgente(d):
@@ -274,7 +290,7 @@ def atualizar_urgente(d):
                 continue
             k = chave_url(it["u"])
             txt = sem_acento(it["t"] + " " + (it.get("s") or ""))
-            if k in vistos or parecida(it["t"], tit) or not any(c in " " + txt + " " for c in URG_CHAVES):
+            if k in vistos or parecida(it["t"], tit) or not e_urgente(sem_acento(it["t"])):
                 continue
             if any(x in txt for x in ANUNCIO):
                 continue
