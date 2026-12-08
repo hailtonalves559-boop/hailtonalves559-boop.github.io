@@ -74,7 +74,8 @@ body.sc .hd{box-shadow:0 8px 28px rgba(20,22,26,.07)}
 .ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;display:grid;place-items:center;transition:background .2s}
 .ib:hover{background:var(--soft)} .ib svg{width:24px;height:24px}
 .bar>.ib:last-child{justify-self:end}
-.brand{justify-self:center;display:flex;align-items:center;gap:10px;font:800 1.45rem/1 Newsreader,Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+.brand{justify-self:center;max-width:100%;display:flex;align-items:center;gap:9px;font:800 min(1.45rem,5.4vw)/1 Newsreader,Georgia,serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.brand>span:last-child{overflow:hidden;text-overflow:ellipsis}
 .brand .lg{width:30px;height:30px;flex:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .brand:hover .lg{transform:rotate(-8deg) scale(1.06)}
 .brand b{color:var(--brand);font-weight:800}
