@@ -597,7 +597,7 @@ mark{background:#ffe1cf;color:inherit;border-radius:3px;padding:0 2px}
 <!-- DADOS:INICIO -->
 <script id="dados" type="application/json">
 {
-"atualizado": "2026-12-08T09:10:00-03:00",
+"atualizado": "2026-12-08T10:08:00-03:00",
 "noticias": [
 {
 "c": "Polícia",
@@ -997,7 +997,11 @@ mark{background:#ffe1cf;color:inherit;border-radius:3px;padding:0 2px}
 {
 const WHATS=""; /* WhatsApp da redação: só números com 55 e DDD, ex.: 5589999999999 */
 const SITE="https://hailtonalves559-boop.github.io/";
-const D=(()=>{try{return JSON.parse(document.getElementById("dados").textContent)||{}}catch(e){return {}}})();
+const INL=(()=>{try{return JSON.parse(document.getElementById("dados").textContent)||{}}catch(e){return {}}})();
+const stamp=d=>{const t=new Date(d&&d.atualizado||0).getTime();return isNaN(t)?0:t};
+/* no GitHub o site lê dados.json, que a atualização automática renova; aqui no Claude usa os dados da própria página */
+const boot=D=>{if(boot.ok)return;boot.ok=true;start(D)};
+function start(D){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const okU=u=>/^https:\/\//i.test(String(u||""));
@@ -1337,6 +1341,8 @@ setInterval(tickCd,1000);
 setInterval(()=>{renderTop();renderPills();renderServ()},60000);
 setInterval(drawScene,10*60000);
 (typeof claude!=="undefined"&&claude&&claude.use?claude.use("sample"):Promise.resolve(null)).then(fn=>{if(!fn)return;aiFn=fn;aiOn=true;renderPills()}).catch(()=>{});
+}
+if(/^https?:$/.test(location.protocol)&&typeof fetch==="function"){let to=setTimeout(()=>boot(INL),2500);fetch("dados.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{clearTimeout(to);boot(j&&typeof j==="object"&&stamp(j)>=stamp(INL)?j:INL)}).catch(()=>{clearTimeout(to);boot(INL)})}else boot(INL);
 }
 </script>
 </body>
