@@ -820,8 +820,32 @@ footer .meta{color:#9aa6b4}
 <!-- DADOS:INICIO -->
 <script id="dados" type="application/json">
 {
-"atualizado": "2026-12-08T10:08:00-03:00",
+"atualizado": "2026-12-08T16:08:00-03:00",
 "noticias": [
+{
+"c": "Educação",
+"lo": 1,
+"d": "2026-12-08",
+"h": "08h22",
+"t": "Câmara aprova mudança e bolsa universitária de Oeiras passa a aceitar oeirenses nascidos em Teresina",
+"s": "O projeto da prefeitura que altera a regra de naturalidade do programa foi aprovado por unanimidade na segunda-feira e agora aguarda a sanção do prefeito.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/educacao/bolsa-universitaria-de-oeiras-passa-a-incluir-oeirenses-nascidos-em-teresina",
+"k": "school",
+"id": 31
+},
+{
+"c": "Cidade",
+"lo": 1,
+"d": "2026-12-08",
+"h": "07h54",
+"t": "Oeiras recebe R$ 650 mil do Governo Federal para construir moradias",
+"s": "O dinheiro vem do programa Moradia Digna, do Ministério das Cidades, e será liberado pela Caixa conforme a obra avança, com contrapartida da prefeitura.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/infraestrutura/prefeitura-de-oeiras-recebe-repasse-de-r-650-mil-do-governo-federal-para-construcao-de-casas",
+"k": "build",
+"id": 32
+},
 {
 "c": "Polícia",
 "lo": 0,
@@ -907,6 +931,18 @@ footer .meta{color:#9aa6b4}
 "id": 30
 },
 {
+"c": "Região",
+"lo": 0,
+"d": "2026-12-07",
+"h": "10h35",
+"t": "Motociclista morre ao bater em árvore caída na PI-379, entre Picos e Aroeiras do Itaim",
+"s": "A árvore teria tombado com a chuva forte de domingo à noite, e o condutor não conseguiu desviar; o Samu chegou ao local, mas ele já estava sem vida.",
+"f": "Portal Integração",
+"u": "https://portalintegracao.com.br/acidente-fatal-e-registrado-entre-picos-e-aroeiras-do-itaim/",
+"k": "road",
+"id": 34
+},
+{
 "c": "Política",
 "lo": 1,
 "d": "2026-12-07",
@@ -978,6 +1014,18 @@ footer .meta{color:#9aa6b4}
 "u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/06-12-2026/semeart-2026-leva-musica-teatro-e-literatura-as-escolas-municipais-de-oeiras",
 "k": "stage",
 "id": 5
+},
+{
+"c": "Economia",
+"lo": 0,
+"d": "2026-12-05",
+"h": "19h37",
+"t": "Piauí tem R$ 5,3 bilhões em projetos de agroindústria previstos, com promessa de 9,4 mil empregos",
+"s": "Levantamento da Investe Piauí lista 31 empreendimentos em 13 municípios, dos quais cerca de R$ 609 milhões já foram aplicados e 841 vagas diretas já estão ocupadas.",
+"f": "O Oeirense",
+"u": "https://ooeirense.com.br/economia-agro/agroindustria-do-piaui-soma-r-53-bilhoes-em-investimentos-previstos-e-projeta-94-mil-empregos",
+"k": "agro",
+"id": 33
 },
 {
 "c": "Cultura",
@@ -1542,7 +1590,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-dl]");if(!
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)}
 
 /* leitura em voz alta e IA */
-const VOZ={at:"2026-12-08T10:08:00-03:00",src:"manchetes.mp3"};let AUD=null;
+const VOZ={at:"2026-12-08T16:08:00-03:00",src:"manchetes.mp3"};let AUD=null;
 function speak(){if(speaking&&AUD){AUD.pause();AUD.currentTime=0;speaking=false;renderPills();return}
 if(!speaking&&D.atualizado===VOZ.at&&/^https?:/.test(location.protocol)){try{AUD=AUD||new Audio(VOZ.src+"?v="+encodeURIComponent(VOZ.at));AUD.onended=()=>{speaking=false;renderPills()};AUD.onerror=()=>{AUD=null;speaking=false;speakTTS()};AUD.currentTime=0;const p=AUD.play();speaking=true;renderPills();if(p&&p.catch)p.catch(()=>{AUD=null;speaking=false;speakTTS()});return}catch(e){AUD=null}}
 speakTTS()}
