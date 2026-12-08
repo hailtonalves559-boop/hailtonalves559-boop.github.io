@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-08T18:48:00-03:00",
+ "atualizado": "2026-12-08T18:53:00-03:00",
  "noticias": [
   {
    "c": "Educação",
@@ -561,6 +561,20 @@
  "voz": "202612081623",
  "voz_t": "7f1b69688e",
  "urgente": [
+  {
+   "t": "Homem morre e adolescente fica ferido após ataque a tiros em partida de futebol na Bahia",
+   "s": "Homem é morto a tiros durante partida de futebol no extremo sul da Bahia Um homem de 25 anos foi morto a tiros enquanto participava de uma partida de futebol em Teixeira de...",
+   "u": "https://g1.globo.com/ba/bahia/noticia/2026/12/08/homem-morre-na-bahia.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T18:45:00-03:00"
+  },
+  {
+   "t": "Chuva forte provoca alagamentos, queda de árvores e desabamento em Ipuiúna, MG",
+   "s": "Chuva forte provoca alagamentos, queda de árvores e desabamento em Ipuiúna (MG) Uma forte chuva atingiu Ipuiúna (MG) na tarde desta terça-feira (8) e voltou a provocar estragos e...",
+   "u": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/08/chuva-forte-provoca-alagamentos-queda-de-arvores-e-desabamento-em-ipuiuna-mg.ghtml",
+   "f": "g1",
+   "dt": "2026-12-08T18:44:00-03:00"
+  },
   {
    "t": "Turcos são resgatados após explosão em mina deixar 60 pessoas presas",
    "s": "Um dos mineiros faleceu posteriormente no hospital; imagens mostram trabalhadores saindo do local com as roupas cobertas de fuligem, sendo que alguns pareciam visivelmente abalados",
