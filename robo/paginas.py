@@ -110,7 +110,7 @@ def pagina(n, outras):
 <header class="hd"><a href="../"><img src="../icone-192.png" alt=""><span>Noticiário <b>Oeirense</b></span></a></header>
 <main><article class="box"><img class="pic" src="{e(n['pi'].split('/')[-1])}" alt="" width="1200" height="630"><div class="ct">
 <span class="tag" style="background:{cor}">{e(n.get('c'))}</span><h1>{e(n['t'])}</h1><div class="meta">{e(data_br(n))} · Fonte: {e(n.get('f'))}</div>
-<p class="res">{e(n.get('s'))}</p><div class="btns">{fonte_link}<a class="btn g" href="https://wa.me/?text={quote(texto_wa)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="btn b" href="../">Mais notícias</a></div>
+<p class="res">{e(n.get('s'))}</p><div class="btns">{fonte_link}<a class="btn g" href="https://wa.me/?text={quote(texto_wa)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="btn g" href="https://whatsapp.com/channel/0029VbEqi3Y84OmAfFalbF0l" target="_blank" rel="noopener">Seguir canal no WhatsApp</a><a class="btn b" href="../">Mais notícias</a></div>
 <p class="nota">Resumo feito pelo Noticiário Oeirense a partir da matéria original. Todo o crédito é de {e(n.get('f'))}. Viu algo errado? Fale com a redação pelo <a href="https://wa.me/5589994097086">WhatsApp</a>.</p></div></article>
 <section class="box" style="margin-top:16px"><h2 class="sh">Mais notícias</h2><ul>{mais}</ul></section></main>
 <footer>© Noticiário Oeirense · <a href="../">Página inicial</a> · <a href="https://www.instagram.com/noticiariooeirense/">Instagram</a></footer></body></html>"""
