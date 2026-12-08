@@ -10,6 +10,11 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fontes")
 SAIDA = os.path.join(RAIZ, "midia")
 W, H = 1080, 1920
+try:
+    import imageio_ffmpeg
+    FF = imageio_ffmpeg.get_ffmpeg_exe()
+except Exception:
+    FF = "ffmpeg"
 CORES = {"Polícia": (198, 40, 40), "Política": (29, 79, 138), "Saúde": (15, 138, 95), "Educação": (106, 63, 181), "Esporte": (10, 125, 59),
          "Cultura": (176, 36, 122), "Economia": (154, 100, 0), "Cidade": (228, 92, 4), "Região": (11, 111, 143)}
 EVITAR = ["morre", "morte", "morto", "mortos", "assassin", "homicid", "estupro", "abuso", "esfaque", "baleado", "tiro", "crianca", "corpo"]
@@ -108,14 +113,15 @@ def tela_final():
 def falar(txt, arq):
     if os.environ.get("SEM_VOZ"):
         dur = max(2.5, len(txt.split()) / 2.6)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{dur:.2f}", arq], check=True)
+        subprocess.run([FF, "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{dur:.2f}", arq], check=True)
         return
     subprocess.run(["edge-tts", "--voice", "pt-BR-AntonioNeural", "--rate=+0%", "--text", txt, "--write-media", arq], check=True, timeout=120)
 
 
 def duracao(arq):
-    o = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", arq], capture_output=True, text=True)
-    return float(o.stdout.strip() or 3)
+    o = subprocess.run([FF, "-i", arq], capture_output=True, text=True)
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", o.stderr)
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 3.0
 
 
 def main():
@@ -142,7 +148,7 @@ def main():
         im.save(png)
         falar(fala, mp3)
         dur = duracao(mp3) + 0.6
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-framerate", "30", "-i", png, "-i", mp3,
+        subprocess.run([FF, "-loglevel", "error", "-y", "-loop", "1", "-framerate", "30", "-i", png, "-i", mp3,
                         "-filter_complex", f"[0:v]scale=1080:1920,zoompan=z='min(zoom+0.0006,1.06)':d={int(dur*30)}:s=1080x1920:fps=30,fade=t=in:st=0:d=0.3,fade=t=out:st={dur-0.3:.2f}:d=0.3[v];[1:a]apad[a]",
                         "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", mp4], check=True)
@@ -150,7 +156,7 @@ def main():
     lst = os.path.join(tmp, "l.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in partes))
     final = os.path.join(SAIDA, "resumo-semana.mp4")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", final], check=True)
+    subprocess.run([FF, "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", final], check=True)
     leg = "🗞️ RESUMO DA SEMANA\n\n" + "\n".join(f"{i}️⃣ {n['t']}" for i, n in enumerate(top, 1)) + \
           "\n\n🔗 Todas as notícias no site (link na bio)\n📲 Mande sua notícia: (89) 99409-7086\n\n#Oeiras #OeirasPI #Piauí #NoticiárioOeirense #ResumoDaSemana"
     json.dump({"gerado": AGORA.strftime("%Y-%m-%dT%H:%M:00-03:00"), "video": "https://hailtonalves559-boop.github.io/midia/resumo-semana.mp4",

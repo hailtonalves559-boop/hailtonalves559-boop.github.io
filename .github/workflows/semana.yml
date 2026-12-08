@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: atualizar
+  group: semana
   cancel-in-progress: false
 jobs:
   video:
@@ -19,8 +19,7 @@ jobs:
           python-version: "3.12"
       - name: Instalar ferramentas
         run: |
-          pip install edge-tts pillow
-          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          pip install edge-tts pillow imageio-ffmpeg
       - name: Montar vídeo
         run: python robo/semana.py
       - name: Publicar
