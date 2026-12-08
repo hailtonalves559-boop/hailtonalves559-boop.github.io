@@ -305,6 +305,27 @@ def atualizar_urgente(d):
     print(f"{len(novos)} urgente(s) nova(s)")
     return len(novos)
 
+
+# ---------- mais lidas (GoatCounter) ----------
+def atualizar_mais_lidas(d):
+    tok = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
+    if not tok:
+        return
+    try:
+        ini = (AGORA - timedelta(days=2)).strftime("%Y-%m-%d")
+        r = Request(f"https://noticiariooeirense.goatcounter.com/api/v0/stats/hits?start={ini}&limit=20",
+                    headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json", "User-Agent": UA})
+        with urlopen(r, timeout=20) as f:
+            j = json.loads(f.read().decode("utf-8"))
+        pg = []
+        for h in j.get("hits", []):
+            path = (h.get("path") or "").lstrip("/")
+            if path.startswith("n/") and path.endswith(".html") and path not in pg:
+                pg.append(path)
+        d["maislidas"] = pg[:5]
+    except Exception as e:
+        print("mais lidas falhou:", e, file=sys.stderr)
+
 # ---------- tempo ----------
 WMO = {0: "Céu limpo", 1: "Sol com poucas nuvens", 2: "Sol com algumas nuvens", 3: "Sol com muitas nuvens", 45: "Nevoeiro", 48: "Nevoeiro",
        51: "Garoa", 53: "Garoa", 55: "Garoa", 61: "Chuva fraca", 63: "Chuva", 65: "Chuva forte", 80: "Sol e pancadas de chuva",
@@ -361,6 +382,7 @@ def main():
         print("nada novo; sem publicar")  # economiza publicações do GitHub Pages
         return
     atualizar_tempo(d)
+    atualizar_mais_lidas(d)
     gravar_voz(d)
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

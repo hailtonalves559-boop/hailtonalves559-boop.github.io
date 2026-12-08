@@ -51,6 +51,7 @@ a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;cursor:p
 @keyframes drop{from{transform:translateY(-3px);opacity:0}40%{opacity:1}to{transform:translateY(7px);opacity:0}} @keyframes bolt{0%,86%,100%{opacity:0}88%,93%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script data-goatcounter="https://noticiariooeirense.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <style>
@@ -326,6 +327,7 @@ a.pic:hover svg{transform:scale(1.05)}
     <div class="sh"><h2><span class="ld"></span>Últimas</h2><span class="ln"></span></div>
     <ol class="tl" id="feed"></ol>
     <button class="more" id="feedMore" type="button">Ver todas as notícias</button>
+    <div id="mlBox" hidden><div class="sh" style="margin-top:16px"><h2>🔥 Mais lidas</h2><span class="ln"></span></div><ol class="ml" id="ml"></ol></div>
   </aside>
 </section>
 
@@ -874,6 +876,11 @@ footer .meta{color:#9aa6b4}
 .tl .d{margin-left:6px}
 .wd li{grid-template-columns:minmax(3em,max-content) 1.7em max-content max-content minmax(0,1fr) max-content;gap:5px}.wd li>*{min-width:0}
 .inst:not(.on){visibility:hidden;transition:transform .45s,visibility 0s .45s}
+.ml{list-style:none;margin:0;padding:0;counter-reset:m}
+.ml li{counter-increment:m;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px dotted #c9d3de}
+.ml li:last-child{border:0}
+.ml li::before{content:counter(m);font:bold 1.3rem/1 "Trebuchet MS",Verdana,sans-serif;color:#e45c04;text-align:center}
+.ml a{font:bold .8125rem/1.35 Verdana,sans-serif;color:#1a4f9c;text-decoration:none}
 </style>
 <!-- DADOS:INICIO -->
 <script id="dados" type="application/json">
@@ -1760,6 +1767,10 @@ $("#instT").innerHTML=isIOS?`No Safari, toque em ${shareI} Compartilhar e depois
 const showInst=()=>{if(DIP){DIP.prompt();DIP=null;return}$("#inst").classList.add("on")};
 $("#instX").addEventListener("click",()=>{$("#inst").classList.remove("on");store.set("no-inst",1)});
 if(!INFRAME&&!standalone&&!store.get("no-inst",0)&&/Mobi|iPhone|Android/.test(navigator.userAgent))setTimeout(()=>{if(!store.get("no-inst",0)){store.set("no-inst",1);showInst()}},25000);
+
+/* mais lidas */
+{const M=(Array.isArray(D.maislidas)?D.maislidas:[]).map(p=>N.find(n=>n.p===p)).filter(Boolean).slice(0,5);
+ if(M.length>=3){$("#ml").innerHTML=M.map(n=>`<li><a href="${hrefN(n)}">${esc(n.t)}</a></li>`).join("");$("#mlBox").hidden=false}}
 
 /* urgente */
 if(U.length){const hh=x=>{const d=new Date(x);return String(d.getHours()).padStart(2,"0")+"h"+String(d.getMinutes()).padStart(2,"0")};

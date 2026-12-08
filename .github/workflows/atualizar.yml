@@ -22,6 +22,8 @@ jobs:
         run: pip install edge-tts pillow
       - name: Buscar notícias, tempo e gravar locução
         run: python robo/atualizar.py
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
       - name: Publicar
         run: |
           git config user.name "Robô do Noticiário"

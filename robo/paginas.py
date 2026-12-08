@@ -106,7 +106,7 @@ def pagina(n, outras):
 <meta property="og:description" content="{e(n.get('s'))}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(img)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e45c04"><link rel="icon" href="../icone-192.png"><link rel="apple-touch-icon" href="../icone.png">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script><style>{CSS}</style></head><body>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script><style>{CSS}</style><script data-goatcounter="https://noticiariooeirense.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body>
 <header class="hd"><a href="../"><img src="../icone-192.png" alt=""><span>Noticiário <b>Oeirense</b></span></a></header>
 <main><article class="box"><img class="pic" src="{e(n['pi'].split('/')[-1])}" alt="" width="1200" height="630"><div class="ct">
 <span class="tag" style="background:{cor}">{e(n.get('c'))}</span><h1>{e(n['t'])}</h1><div class="meta">{e(data_br(n))} · Fonte: {e(n.get('f'))}</div>
