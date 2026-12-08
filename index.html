@@ -22,6 +22,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" href="https://hailtonalves559-boop.github.io/icone.png">
 <link rel="apple-touch-icon" href="https://hailtonalves559-boop.github.io/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://hailtonalves559-boop.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&display=swap" rel="stylesheet">
@@ -998,6 +999,7 @@ mark{background:#ffe1cf;color:inherit;border-radius:3px;padding:0 2px}
 const WHATS=""; /* WhatsApp da redação: só números com 55 e DDD, ex.: 5589999999999 */
 const SITE="https://hailtonalves559-boop.github.io/";
 const INL=(()=>{try{return JSON.parse(document.getElementById("dados").textContent)||{}}catch(e){return {}}})();
+let DIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();DIP=e});
 const stamp=d=>{const t=new Date(d&&d.atualizado||0).getTime();return isNaN(t)?0:t};
 /* no GitHub o site lê dados.json, que a atualização automática renova; aqui no Claude usa os dados da própria página */
 const boot=D=>{if(boot.ok)return;boot.ok=true;start(D)};
@@ -1296,7 +1298,7 @@ $$("[data-fs]").forEach(b=>b.addEventListener("click",()=>setFs(+b.dataset.fs)))
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
 const shareI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>`;
 $("#instT").innerHTML=isIOS?`No Safari, toque em ${shareI} Compartilhar e depois em <b style="display:inline">Adicionar à Tela de Início</b>.`:`No navegador, abra o menu ⋮ e toque em <b style="display:inline">Adicionar à tela inicial</b> ou <b style="display:inline">Instalar app</b>.`;
-const showInst=()=>$("#inst").classList.add("on");
+const showInst=()=>{if(DIP){DIP.prompt();DIP=null;return}$("#inst").classList.add("on")};
 $("#instX").addEventListener("click",()=>{$("#inst").classList.remove("on");store.set("no-inst",1)});
 if(!INFRAME&&!standalone&&!store.get("no-inst",0)&&/Mobi|iPhone|Android/.test(navigator.userAgent))setTimeout(showInst,8000);
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)}
@@ -1343,6 +1345,7 @@ setInterval(drawScene,10*60000);
 (typeof claude!=="undefined"&&claude&&claude.use?claude.use("sample"):Promise.resolve(null)).then(fn=>{if(!fn)return;aiFn=fn;aiOn=true;renderPills()}).catch(()=>{});
 }
 if(/^https?:$/.test(location.protocol)&&typeof fetch==="function"){let to=setTimeout(()=>boot(INL),2500);fetch("dados.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{clearTimeout(to);boot(j&&typeof j==="object"&&stamp(j)>=stamp(INL)?j:INL)}).catch(()=>{clearTimeout(to);boot(INL)})}else boot(INL);
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.self===window.top)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}
 }
 </script>
 </body>
