@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-08T16:08:00-03:00",
+ "atualizado": "2026-12-08T16:21:00-03:00",
  "noticias": [
   {
    "c": "Educação",
@@ -24,6 +24,18 @@
    "u": "https://ooeirense.com.br/infraestrutura/prefeitura-de-oeiras-recebe-repasse-de-r-650-mil-do-governo-federal-para-construcao-de-casas",
    "k": "build",
    "id": 32
+  },
+  {
+   "c": "Política",
+   "lo": 1,
+   "d": "2026-12-07",
+   "h": "15h49",
+   "t": "Justiça aprova progressão de regime do ex-jogador Robinho",
+   "s": "Portal Integração – Notícias de Oeiras, Sul do Piauí e Região Justiça aprova progressão de regime do ex-jogador Robinho A Justiça autorizou, neste domingo (6), a progressão de Robinho do regime fechado para o semiaberto.",
+   "f": "Portal Integração",
+   "u": "https://portalintegracao.com.br/justica-aprova-progressao-de-regime-do-ex-jogador-robinho/",
+   "k": "court",
+   "id": 35
   },
   {
    "c": "Polícia",
@@ -74,6 +86,18 @@
    "id": 17
   },
   {
+   "c": "Política",
+   "lo": 1,
+   "d": "2026-12-07",
+   "h": "11h43",
+   "t": "Republicanos negociam restrições à ofensiva dos EUA no Irã",
+   "s": "Portal Integração – Notícias de Oeiras, Sul do Piauí e Região Republicanos negociam restrições à ofensiva dos EUA no Irã Líderes do Partido Republicano negociam com democratas e representantes da Casa Branca um acordo para...",
+   "f": "Portal Integração",
+   "u": "https://portalintegracao.com.br/244944-2/",
+   "k": "court",
+   "id": 36
+  },
+  {
    "c": "Esporte",
    "lo": 1,
    "d": "2026-12-07",
@@ -84,6 +108,18 @@
    "u": "https://www.muraldavila.com.br/noticias/oeirense-israel-junior-conquista-dois-ouros-e-um-bronze-nos-jogos-escolares-sul-americanos-no-equador-89256.html",
    "k": "sport",
    "id": 3
+  },
+  {
+   "c": "Polícia",
+   "lo": 1,
+   "d": "2026-12-07",
+   "h": "11h03",
+   "t": "Suspeitos de planejar sequestro de Mbappé são presos na França",
+   "s": "Portal Integração – Notícias de Oeiras, Sul do Piauí e Região Suspeitos de planejar sequestro de Mbappé são presos na França A polícia francesa prendeu seis jovens, com idades entre 15 e 18 anos, suspeitos de integrar um grupo...",
+   "f": "Portal Integração",
+   "u": "https://portalintegracao.com.br/suspeitos-de-planejar-sequestro-de-mbappe-sao-presos-na-franca/",
+   "k": "police",
+   "id": 37
   },
   {
    "c": "Polícia",
@@ -120,6 +156,18 @@
    "u": "https://portalintegracao.com.br/acidente-fatal-e-registrado-entre-picos-e-aroeiras-do-itaim/",
    "k": "road",
    "id": 34
+  },
+  {
+   "c": "Polícia",
+   "lo": 1,
+   "d": "2026-12-07",
+   "h": "09h41",
+   "t": "PM encontra mulher ferida e prende homem em Santana do Piauí",
+   "s": "Portal Integração – Notícias de Oeiras, Sul do Piauí e Região PM encontra mulher ferida e prende homem em Santana do Piauí Um pedido de socorro feito pelo WhatsApp mobilizou a Polícia Militar de Santana do Piauí na noite de...",
+   "f": "Portal Integração",
+   "u": "https://portalintegracao.com.br/pm-encontra-mulher-ferida-e-prende-homem-em-santana-do-piaui/",
+   "k": "police",
+   "id": 38
   },
   {
    "c": "Política",
@@ -171,6 +219,18 @@
    "id": 13
   },
   {
+   "c": "Cidade",
+   "lo": 1,
+   "d": "2026-12-06",
+   "h": "10h04",
+   "t": "Homem morre após sofrer queda de moto em frente à Praça Assis Carvalho, em Oeiras",
+   "s": "Vítima sofreu traumatismo craniano e recebeu atendimento da equipe de Suporte Avançado do SAMU, que realizou manobras de reanimação.",
+   "f": "Mural da Vila",
+   "u": "https://www.muraldavila.com.br/noticias/homem-morre-apos-sofrer-queda-de-moto-em-frente-a-praca-assis-carvalho-em-oeiras-89253.html",
+   "k": "build",
+   "id": 41
+  },
+  {
    "c": "Polícia",
    "lo": 1,
    "d": "2026-12-06",
@@ -193,6 +253,18 @@
    "u": "https://oeiras.pi.gov.br/oeiras/portalnoticias/noticia/06-12-2026/semeart-2026-leva-musica-teatro-e-literatura-as-escolas-municipais-de-oeiras",
    "k": "stage",
    "id": 5
+  },
+  {
+   "c": "Saúde",
+   "lo": 0,
+   "d": "2026-12-05",
+   "h": "19h38",
+   "t": "Menina haitiana faz cirurgia reconstrutiva pelo SUS em Campinas após buscar tratamento em vários países",
+   "s": "Miscarline nasceu com fissura bilateral nos lábios e no céu da boca e chegou ao Brasil perto dos 5 anos. O Hospital Sobrapar realiza cerca de 1,2 mil cirurgias e 62 mil atendimentos multidisciplinares por ano pelo SUS.",
+   "f": "O Oeirense",
+   "u": "https://ooeirense.com.br/saude/menina-haitiana-faz-cirurgia-reconstrutiva-pelo-sus-em-campinas-apos-buscar-tratamento-em-varios-paises",
+   "k": "health",
+   "id": 39
   },
   {
    "c": "Economia",
@@ -289,6 +361,66 @@
    "u": "https://www.muraldavila.com.br/noticias/prefeitura-de-oeiras-realiza-pagamento-de-premiacoes-e-bolsas-de-formacao-da-pnab-89250.html",
    "k": "heritage",
    "id": 15
+  },
+  {
+   "c": "Saúde",
+   "lo": 1,
+   "d": "2026-12-04",
+   "h": "15h11",
+   "t": "Labem divulga programação de atendimentos para dezembro com consultas especializadas, exames e procedimentos em Oeiras",
+   "s": "Laboratório reúne profissionais de diferentes áreas da saúde, com atendimentos em datas específicas e serviços regulares",
+   "f": "Mural da Vila",
+   "u": "https://www.muraldavila.com.br/noticias/labem-divulga-programacao-de-atendimentos-para-dezembro-com-consultas-especializadas-exames-e-procedimentos-em-oeiras-89248.html",
+   "k": "health",
+   "id": 43
+  },
+  {
+   "c": "Educação",
+   "lo": 0,
+   "d": "2026-12-03",
+   "h": "17h14",
+   "t": "Estudantes do CETI Rocha Neto participam de intercâmbio científico no Rio de Janeiro pelo programa Do Piauí Para o Mundo",
+   "s": "Projeto BIOINOVA PIAUÍ levou alunos a uma semana de aprendizado, experiências acadêmicas e culturais no IMPA Tech",
+   "f": "Mural da Vila",
+   "u": "https://www.muraldavila.com.br/noticias/estudantes-do-ceti-rocha-neto-participam-de-intercambio-cientifico-no-rio-de-janeiro-pelo-programa-do-piaui-para-o-mundo-89246.html",
+   "k": "school",
+   "id": 42
+  },
+  {
+   "c": "Cidade",
+   "lo": 1,
+   "d": "2026-12-03",
+   "h": "14h23",
+   "t": "Regularização fundiária avança em Oeiras e contempla imóveis de 12 bairros",
+   "s": "Comissão Municipal aprova continuidade dos processos de regularização, que seguem para novas etapas administrativas e jurídicas.",
+   "f": "Mural da Vila",
+   "u": "https://www.muraldavila.com.br/noticias/regularizacao-fundiaria-avanca-em-oeiras-e-contempla-imoveis-de-12-bairros-89245.html",
+   "k": "build",
+   "id": 45
+  },
+  {
+   "c": "Região",
+   "lo": 0,
+   "d": "2026-12-01",
+   "h": "18h29",
+   "t": "Quarta do Desconto na Machado Carnes: ofertas imperdíveis só nesta quarta!",
+   "s": "Aproveite as ofertas irresistíveis desta quarta-feira e economize de verdade",
+   "f": "Mural da Vila",
+   "u": "https://www.muraldavila.com.br/noticias/quarta-do-desconto-na-machado-carnes-ofertas-imperdiveis-so-nesta-quarta-89234.html",
+   "k": "build",
+   "id": 40
+  },
+  {
+   "c": "Educação",
+   "lo": 1,
+   "d": "2026-12-01",
+   "h": "05h56",
+   "t": "Alunos do CETI Desembargador Pedro Sá representam Oeiras em intercâmbio no Rio de Janeiro",
+   "s": "Acompanhados pela professora Francisca Moura, cinco estudantes participam do programa Do Piauí para o Mundo 2026",
+   "f": "Mural da Vila",
+   "u": "https://www.muraldavila.com.br/noticias/alunos-do-ceti-desembargador-pedro-sa-representam-oeiras-em-intercambio-no-rio-de-janeiro-89230.html",
+   "k": "school",
+   "id": 44
   }
  ],
  "agenda": [
@@ -312,43 +444,43 @@
   ]
  ],
  "tempo": {
-  "fonte": "Climatempo",
-  "u": "https://www.climatempo.com.br/previsao-do-tempo/15-dias/cidade/2669/oeiras-pi",
+  "fonte": "Open-Meteo",
+  "u": "https://open-meteo.com/",
   "dias": [
    [
     "2026-12-08",
-    24,
-    39,
-    "Sol, pancadas de chuva e trovoadas",
-    49
+    27,
+    38,
+    "Sol e pancadas de chuva",
+    54
    ],
    [
     "2026-12-09",
     26,
-    39,
-    "Sol com muitas nuvens",
-    0
+    37,
+    "Garoa",
+    21
    ],
    [
     "2026-12-10",
     26,
-    39,
-    "Sol, pancadas de chuva e trovoadas",
-    45
+    38,
+    "Garoa",
+    23
    ],
    [
     "2026-12-11",
-    25,
-    39,
-    "Sol, pancadas de chuva e trovoadas",
-    49
+    23,
+    37,
+    "Chuva fraca",
+    41
    ],
    [
     "2026-12-12",
     25,
-    37,
-    "Sol com muitas nuvens",
-    0
+    36,
+    "Garoa",
+    57
    ]
   ]
  },
@@ -440,6 +572,6 @@
    "https://festasdonordeste.com.br/cidades/oeiras-pi/"
   ]
  ],
- "voz": "speko1608",
- "voz_t": "7f1b69688e"
+ "voz": "202612081621",
+ "voz_t": "afdcec3013"
 }
