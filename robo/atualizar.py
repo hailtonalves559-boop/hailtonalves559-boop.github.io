@@ -295,12 +295,17 @@ def gravar_voz(d):
 
 def main():
     d = json.load(open(ARQ, encoding="utf-8"))
-    atualizar_noticias(d)
+    novas = atualizar_noticias(d)
     atualizar_tempo(d)
     gravar_voz(d)
     d.pop("gh_erro", None)
     d["atualizado"] = AGORA.strftime("%Y-%m-%dT%H:%M:00-03:00")
     json.dump(d, open(ARQ, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if novas:
+        open(os.path.join(RAIZ, "sitemap.xml"), "w", encoding="utf-8").write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f' <url><loc>https://hailtonalves559-boop.github.io/</loc><lastmod>{AGORA.strftime("%Y-%m-%dT%H:%M:00-03:00")}</lastmod>'
+            '<changefreq>hourly</changefreq><priority>1.0</priority></url>\n</urlset>\n')
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hailtonalves559-boop.github.io/sitemap.xml

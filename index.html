@@ -1428,7 +1428,7 @@ money:i=>bg(i,"#fff7e6","#ffe9bf")+`<rect y="150" width="320" height="30" fill="
 const KC={"Cidade":"build","Política":"court","Polícia":"police","Saúde":"health","Educação":"school","Cultura":"stage","Região":"road","Economia":"money","Esporte":"sport"};
 let uid=0;
 const art=n=>`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ART[n.k]||ART[KC[n.c]]||ART.build)(uid++)}</svg>`;
-const pic=(n,c="")=>`<a class="pic ${c}" href="${href(n.u)}" tabindex="-1" aria-hidden="true">${art(n)}<small>Ilustração</small></a>`;
+const pic=(n,c="")=>`<a class="pic ${c}" href="${href(n.u)}" tabindex="-1" aria-hidden="true">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:art(n)}<small>${n.img?esc(n.cred?"Foto: "+n.cred:"Foto"):"Ilustração"}</small></a>`;
 const tagH=n=>`<span class="tag" style="color:${cc(n.c)}">${esc(n.c)}</span>`;
 const shareTxt=n=>`${n.t}\n${okU(n.u)?n.u:""}\n\nMais notícias de Oeiras: ${SITE}`;
 const wa=n=>"https://wa.me/?text="+encodeURIComponent(shareTxt(n));
