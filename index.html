@@ -370,6 +370,31 @@ a.pic:hover svg{transform:scale(1.05)}
 .ag .q{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:800;color:#9a3412;background:#ffe7da;border-radius:6px;padding:3px 7px}
 .ag .q.hj{background:var(--brand);color:#fff}
 </style>
+<style>
+.aov{padding:26px 0}
+.aov .shv{margin-bottom:0;background:linear-gradient(#f0574a,#c8281c 50%,#b51f14 51%,#c92c20);border-color:#8a1810}
+.aov .shv h2:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:8px;animation:pisca 1.2s infinite}
+@keyframes pisca{50%{opacity:.2}}
+.tv{background:#111;border:1px solid #c9d3de;border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
+.tv .fr{position:relative;aspect-ratio:16/9;background:#000 radial-gradient(circle,#2a2f38,#000)}
+.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tv .off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#cfd8e3;font:bold .9rem Verdana,sans-serif;text-align:center;padding:16px}
+.tv .off b{font:bold 1.2rem "Trebuchet MS",Verdana;color:#fff}
+.tv .bt2{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#1c232c}
+</style>
+<section class="aov" id="aovivo" aria-label="Ao vivo"><div class="w">
+<div class="sh shv"><h2>Ao vivo</h2><span class="ln"></span></div>
+<div class="tv"><div class="fr" id="tvfr"><div class="off" id="tvoff"><b>📺 Sem transmissão agora</b>Quando o Noticiário entrar ao vivo, o vídeo aparece aqui sozinho.</div></div>
+<div class="bt2"><a class="btn p" href="https://www.youtube.com/channel/UCEK-Bz_Pp0AS3RuRUeEStVw/live" target="_blank" rel="noopener">Abrir no YouTube</a><a class="btn g" href="https://www.youtube.com/channel/UCEK-Bz_Pp0AS3RuRUeEStVw?sub_confirmation=1" target="_blank" rel="noopener">Inscrever-se no canal</a></div></div>
+</div></section>
+<script>(function(){var CID="UCEK-Bz_Pp0AS3RuRUeEStVw",fr=document.getElementById("tvfr"),off=document.getElementById("tvoff"),pl=null,t=null,started=false;
+function mk(){if(pl){try{pl.destroy()}catch(e){}}var d=document.createElement("div");d.id="tvpl";fr.appendChild(d);
+pl=new YT.Player("tvpl",{host:"https://www.youtube-nocookie.com",playerVars:{channel:CID,playsinline:1,rel:0,modestbranding:1},videoId:"live_stream",
+events:{onReady:function(){off.style.display="none"},onError:function(){off.style.display="flex";try{pl.destroy()}catch(e){};pl=null;clearTimeout(t);t=setTimeout(mk,60000)}}})}
+function load(){if(started)return;started=true;if(window.YT&&YT.Player){mk();return}window.onYouTubeIframeAPIReady=mk;var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=function(){};document.head.appendChild(s)}
+if(window.self!==window.top&&!/github\.io$/.test(location.hostname)){return}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:"300px"});io.observe(fr)}else load()})();</script>
+
 <section class="festa" id="festa" aria-label="Festa e agenda">
   <div class="w fg">
     <div class="fz rv">
@@ -667,7 +692,7 @@ mark{background:#ffe1cf;color:inherit;border-radius:3px;padding:0 2px}
       <li><a href="#servicos" data-close><span data-icn="sun"></span>Tempo, ônibus e farmácias</a></li>
       <li><a href="#festa" data-close><span data-icn="cal"></span>Agenda e aniversário</a></li>
       <li><a href="#envie" data-close><span data-icn="chat"></span>Envie sua notícia</a></li>
-      <li><a href="#baixar" data-close><span data-icn="eye"></span>Baixar o app</a></li><li><a href="https://www.instagram.com/noticiariooeirense/" target="_blank" rel="noopener"><span data-icn="eye"></span>Instagram</a></li><li><a href="https://whatsapp.com/channel/0029VbEqi3Y84OmAfFalbF0l" target="_blank" rel="noopener"><span data-icn="eye"></span>Canal no WhatsApp</a></li><li><a href="#sobre" data-close><span data-icn="eye"></span>Quem somos</a></li>
+      <li><a href="#aovivo" data-close><span data-icn="eye"></span>🔴 Ao vivo</a></li><li><a href="#baixar" data-close><span data-icn="eye"></span>Baixar o app</a></li><li><a href="https://www.instagram.com/noticiariooeirense/" target="_blank" rel="noopener"><span data-icn="eye"></span>Instagram</a></li><li><a href="https://whatsapp.com/channel/0029VbEqi3Y84OmAfFalbF0l" target="_blank" rel="noopener"><span data-icn="eye"></span>Canal no WhatsApp</a></li><li><a href="#sobre" data-close><span data-icn="eye"></span>Quem somos</a></li>
     </ul>
     <h4>Tamanho do texto</h4>
     <div class="fsz"><button type="button" data-fs="0" aria-pressed="true">A normal</button><button type="button" data-fs="1" aria-pressed="false" style="font-size:1.1rem">A maior</button></div>
@@ -822,7 +847,7 @@ footer .meta{color:#9aa6b4}
 <!-- DADOS:INICIO -->
 <script id="dados" type="application/json">
 {
-"atualizado": "2026-12-08T17:07:00-03:00",
+"atualizado": "2026-12-08T17:23:00-03:00",
 "noticias": [
 {
 "c": "Educação",
