@@ -82,20 +82,12 @@ html.vi #intro{display:none}
 @media(prefers-reduced-motion:reduce){#intro,#intro *,#intro::before{animation-duration:.01s!important;animation-delay:0s!important}#intro{animation:inOut .3s ease 1.2s forwards}}
 </style>
 <div id="intro" role="presentation" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="spi" aria-hidden="true">
-<defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="spi" aria-hidden="true"><defs>
 <linearGradient id="spbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffab4a"/><stop offset=".55" stop-color="#ff7a12"/><stop offset="1" stop-color="#d14e00"/></linearGradient>
-<linearGradient id="spgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-<linearGradient id="sprb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa8ea"/><stop offset=".5" stop-color="#2f74c4"/><stop offset=".51" stop-color="#2463ad"/><stop offset="1" stop-color="#2d74c6"/></linearGradient>
-<filter id="spsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#6a2400" flood-opacity=".55"/></filter>
+<linearGradient id="spgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+<filter id="spsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#6a2400" flood-opacity=".5"/></filter>
 <clipPath id="spcp"><rect width="512" height="512" rx="112"/></clipPath></defs>
-<g clip-path="url(#spcp)"><rect width="512" height="512" fill="url(#spbg)"/>
-<g transform="">
-<text x="256" y="318" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="230" letter-spacing="-14" fill="#fff" filter="url(#spsh)">NO</text>
-<g filter="url(#spsh)"><rect x="86" y="356" width="340" height="66" rx="14" fill="url(#sprb)" stroke="#1d4f8a" stroke-width="3"/>
-<text x="256" y="402" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="36" letter-spacing="3" fill="#fff">NOTÍCIAS</text></g>
-</g>
-<path d="M0 0H512V205Q256 285 0 205Z" fill="url(#spgl)" opacity=".6"/></g>
+<g clip-path="url(#spcp)"><rect width="512" height="512" fill="url(#spbg)"/><text x="256" y="345" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="250" letter-spacing="-16" fill="#fff" filter="url(#spsh)">NO</text><path d="M0 0H512V205Q256 285 0 205Z" fill="url(#spgl)" opacity=".55"/></g>
 <rect x="2" y="2" width="508" height="508" rx="110" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4"/></svg>
 <div class="spr"></div>
 <h1>Noticiário <b>Oeirense</b></h1>
@@ -1575,7 +1567,7 @@ clock:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
 ext:ic('<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),
 plus:ic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>')
 };
-const LOGO=`<svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffab4a"/><stop offset=".55" stop-color="#ff7a12"/><stop offset="1" stop-color="#d14e00"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lgA)"/><text x="32" y="40" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-weight="bold" font-size="29" letter-spacing="-2" fill="#fff">NO</text><rect x="11" y="45" width="42" height="8" rx="2" fill="#2f74c4" stroke="#1d4f8a"/><path d="M0 0H64V26Q32 36 0 26Z" fill="url(#lgB)" opacity=".6"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="13.3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/></svg>`;
+const LOGO=`<svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffab4a"/><stop offset=".55" stop-color="#ff7a12"/><stop offset="1" stop-color="#d14e00"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lgA)"/><text x="32" y="43" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-weight="bold" font-size="30" letter-spacing="-2" fill="#fff">NO</text><path d="M0 0H64V26Q32 36 0 26Z" fill="url(#lgB)" opacity=".55"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="13.3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/></svg>`;
 $$(".lgw").forEach(e=>e.outerHTML=LOGO);
 $$("[data-icn]").forEach(e=>{if(IC[e.dataset.icn])e.insertAdjacentHTML("afterbegin",IC[e.dataset.icn])});
 $$("[data-ic]").forEach(e=>{if(IC[e.dataset.ic])e.innerHTML=IC[e.dataset.ic]});
