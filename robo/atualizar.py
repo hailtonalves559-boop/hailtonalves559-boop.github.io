@@ -40,8 +40,11 @@ def limpar(s):
     return s
 
 
-def resumo(s, n=230):
+def resumo(s, n=160):
     s = limpar(s)
+    m = re.match(r"(.{40,}?[.!?])\s", s + " ")
+    if m and len(m.group(1)) <= n:
+        return m.group(1).strip()
     if len(s) <= n:
         return s
     corte = s[:n]
