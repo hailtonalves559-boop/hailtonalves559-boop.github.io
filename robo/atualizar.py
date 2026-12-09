@@ -251,10 +251,10 @@ def atualizar_noticias(d):
 FEEDS_URG = [("https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml", "Agência Brasil"),
              ("https://g1.globo.com/rss/g1/", "g1"),
              ("https://www.cnnbrasil.com.br/feed/", "CNN Brasil")]
-URG_CHAVES = ["urgente", "tiroteio", "operacao policial", "massacre", "chacina", "atentado", "ataque a tiros", "ataque terrorista",
+URG_CHAVES = ["urgente", "tiroteio", "operacao policial", "massacre", "chacina", "atentado", "ataque terrorista",
               "explosao", "terremoto", "tsunami", "furacao", "ciclone", "enchente", "inundac", "deslizamento", "desabamento",
               "queda de aviao", "acidente aereo", "aviao cai", "aeronave cai", "rompimento de barragem", "barragem rompe", "apagao",
-              "guerra", "bombardeio", "estado de sitio", "estado de calamidade", "calamidade publica", "refens", "evacuac",
+              "bombardeio", "estado de sitio", "estado de calamidade", "calamidade publica", "refens", "evacuac",
               "incendio de grandes proporcoes", "renuncia", "e eleito", "golpe de estado"]
 URG_FORA = ["quem era", "veja ", "video:", "assista", "se despedem", "despedida", "sepultad", "velorio", "enterro", "receita",
             "horoscopo", "bbb", "novela", "jogo de hoje", "onde assistir", "melhores momentos"]
