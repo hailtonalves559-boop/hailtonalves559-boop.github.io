@@ -30,14 +30,14 @@ def fundo():
     d = ImageDraw.Draw(im)
     for y in range(H):
         t = y / H
-        d.line([(0, y), (W, y)], fill=(int(255 - 70 * t), int(160 - 100 * t), int(60 - 50 * t)))
+        d.line([(0, y), (W, y)], fill=(int(58 - 48 * t), int(123 - 87 * t), int(224 - 125 * t)))
     for x in range(-H, W, 90):
-        d.line([(x, 0), (x + H, H)], fill=(255, 175, 90), width=26)
-    d.rectangle([0, H - 170, W, H], fill=(36, 43, 54))
-    d.rectangle([0, H - 178, W, H - 170], fill=(228, 92, 4))
+        d.line([(x, 0), (x + H, H)], fill=(70, 135, 230), width=26)
+    d.rectangle([0, H - 170, W, H], fill=(10, 22, 51))
+    d.rectangle([0, H - 178, W, H - 170], fill=(245, 197, 66))
     m = f(52)
     d.text((W // 2 - (d.textlength("Noticiário Oeirense", font=m)) // 2, H - 118), "Noticiário ", font=m, fill="white")
-    d.text((W // 2 - (d.textlength("Noticiário Oeirense", font=m)) // 2 + d.textlength("Noticiário ", font=m), H - 118), "Oeirense", font=m, fill=(255, 177, 92))
+    d.text((W // 2 - (d.textlength("Noticiário Oeirense", font=m)) // 2 + d.textlength("Noticiário ", font=m), H - 118), "Oeirense", font=m, fill=(245, 197, 66))
     return im, d
 
 
@@ -55,7 +55,7 @@ def quebra(d, txt, fonte, larg):
 
 
 def texto_sombra(d, xy, t, fonte, cor="white"):
-    d.text((xy[0] + 4, xy[1] + 5), t, font=fonte, fill=(130, 45, 0))
+    d.text((xy[0] + 4, xy[1] + 5), t, font=fonte, fill=(5, 20, 60))
     d.text(xy, t, font=fonte, fill=cor)
 
 

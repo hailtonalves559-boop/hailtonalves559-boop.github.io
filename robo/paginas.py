@@ -6,7 +6,7 @@ SITE = "https://hailtonalves559-boop.github.io/"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fontes")
 CORES = {"Polícia": "#c62828", "Política": "#1d4f8a", "Saúde": "#0f8a5f", "Educação": "#6a3fb5", "Esporte": "#0a7d3b",
-         "Cultura": "#b0247a", "Economia": "#9a6400", "Cidade": "#e45c04", "Região": "#0b6f8f"}
+         "Cultura": "#b0247a", "Economia": "#9a6400", "Cidade": "#1747a6", "Região": "#0b6f8f"}
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 e = lambda s: html.escape(str(s or ""), quote=True)
 
@@ -32,13 +32,13 @@ def imagem(n, caminho):
     px = ImageDraw.Draw(im)
     for y in range(H):  # degradê laranja
         t = y / H
-        c = (int(255 - 40 * t), int(150 - 80 * t), int(50 - 40 * t))
+        c = (int(58 - 48 * t), int(123 - 87 * t), int(224 - 125 * t))
         px.line([(0, y), (W, y)], fill=c)
     for x in range(-H, W, 70):  # raios suaves
-        px.line([(x, 0), (x + H, H)], fill=(255, 170, 80), width=18)
-    px.rectangle([0, 0, W, 6], fill=(255, 220, 160))
+        px.line([(x, 0), (x + H, H)], fill=(70, 135, 230), width=18)
+    px.rectangle([0, 0, W, 6], fill=(245, 197, 66))
     b = ImageFont.truetype(os.path.join(FONTES, "DejaVuSans-Bold.ttf"), 30)
-    cor = CORES.get(n.get("c"), "#e45c04")
+    cor = CORES.get(n.get("c"), "#1747a6")
     tag = n.get("c", "Notícia").upper()
     tw = px.textlength(tag, font=b)
     px.rounded_rectangle([60, 56, 60 + tw + 40, 110], 12, fill=cor, outline="white", width=3)
@@ -59,14 +59,14 @@ def imagem(n, caminho):
             break
     y = 150
     for l in linhas[:6]:
-        px.text((63, y + 4), l, font=f, fill=(140, 50, 0))
+        px.text((63, y + 4), l, font=f, fill=(5, 20, 60))
         px.text((60, y), l, font=f, fill="white")
         y += int(tam * 1.18)
-    px.rectangle([0, H - 96, W, H], fill=(36, 43, 54))
-    px.rectangle([0, H - 100, W, H - 96], fill=(228, 92, 4))
+    px.rectangle([0, H - 96, W, H], fill=(10, 22, 51))
+    px.rectangle([0, H - 100, W, H - 96], fill=(245, 197, 66))
     m = ImageFont.truetype(os.path.join(FONTES, "DejaVuSans-Bold.ttf"), 38)
     px.text((60, H - 72), "Noticiário", font=m, fill="white")
-    px.text((60 + px.textlength("Noticiário ", font=m), H - 72), "Oeirense", font=m, fill=(255, 177, 92))
+    px.text((60 + px.textlength("Noticiário ", font=m), H - 72), "Oeirense", font=m, fill=(245, 197, 66))
     s = ImageFont.truetype(os.path.join(FONTES, "DejaVuSans.ttf"), 26)
     fonte = "Fonte: " + n.get("f", "")
     px.text((W - 60 - px.textlength(fonte, font=s), H - 64), fonte, font=s, fill=(200, 210, 222))
@@ -74,15 +74,15 @@ def imagem(n, caminho):
 
 
 CSS = """*{box-sizing:border-box}body{margin:0;background:#e3e9f0 linear-gradient(#c9d6e4,#e3e9f0 300px) no-repeat;font-family:Verdana,Tahoma,sans-serif;color:#24323f}
-a{color:#1a4f9c}.hd{background:linear-gradient(#ffa24a 0,#ff8424 48%,#ef6a0a 52%,#e45c04);border-bottom:1px solid #a84303;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+a{color:#1a4f9c}.hd{background:linear-gradient(#5a95ea 0,#2f6fd6 48%,#1d55c0 52%,#123f97);border-bottom:1px solid #0a2463;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .hd a{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:12px 16px;color:#fff;text-decoration:none;font:bold 1.35rem "Trebuchet MS",Verdana,sans-serif;letter-spacing:-.03em;text-shadow:0 1px 1px rgba(0,0,0,.4)}
-.hd a b{color:#fff3b0}.hd img{width:38px;height:38px;border-radius:9px}
+.hd a b{color:#f5c542}.hd img{width:38px;height:38px;border-radius:9px}
 main{max-width:760px;margin:16px auto;padding:0 12px}.box{background:#fff;border:1px solid #c9d3de;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
 .ct{padding:18px}.tag{display:inline-block;color:#fff;font:bold 11px Verdana;text-transform:uppercase;letter-spacing:.04em;padding:4px 8px;border-radius:4px}
 h1{font:bold 1.6rem/1.25 Georgia,"Times New Roman",serif;color:#1a3f75;margin:10px 0}.meta{font-size:.75rem;color:#5b6878}
 .res{font-size:1rem;line-height:1.65;margin:16px 0}.pic{display:block;width:100%;height:auto;border-bottom:1px solid #c9d3de}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:8px;font:bold .85rem Verdana;color:#fff;text-decoration:none;text-shadow:0 -1px 0 rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.2)}
-.o{background:linear-gradient(#ffa24a,#ff8424 50%,#ef6a0a 51%,#f47a1f);border:1px solid #c45304}.g{background:linear-gradient(#7ed957,#3fae2a 50%,#2f9a1d 51%,#3aa827);border:1px solid #23780f}.b{background:linear-gradient(#6aa8ea,#2f74c4 50%,#2463ad 51%,#2d74c6);border:1px solid #1d4f8a}
+.o{background:linear-gradient(#fff3b0,#ffd54a 50%,#e8b923 51%,#f5c542);border:1px solid #b07a00;color:#3b2a00!important;text-shadow:none!important}.g{background:linear-gradient(#7ed957,#3fae2a 50%,#2f9a1d 51%,#3aa827);border:1px solid #23780f}.b{background:linear-gradient(#6aa8ea,#2f74c4 50%,#2463ad 51%,#2d74c6);border:1px solid #1d4f8a}
 .sh{background:linear-gradient(#6aa8ea,#2f74c4 50%,#2463ad 51%,#2d74c6);color:#fff;font:bold 1rem "Trebuchet MS",Verdana;padding:8px 14px;margin:0;text-shadow:0 -1px 0 rgba(0,0,0,.35)}
 ul{list-style:none;margin:0;padding:6px 14px 12px}li{padding:9px 0;border-bottom:1px dotted #c9d3de;font-size:.85rem}li:last-child{border:0}li a{font-weight:bold;text-decoration:none}
 .nota{font-size:.72rem;color:#5b6878;margin-top:14px}footer{text-align:center;font-size:.75rem;color:#5b6878;padding:20px}"""
@@ -91,7 +91,7 @@ ul{list-style:none;margin:0;padding:6px 14px 12px}li{padding:9px 0;border-bottom
 def pagina(n, outras):
     url = SITE + n["p"]
     img = SITE + n["pi"]
-    cor = CORES.get(n.get("c"), "#e45c04")
+    cor = CORES.get(n.get("c"), "#1747a6")
     texto_wa = f"{n['t']}\n{url}"
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["t"][:110], "description": n.get("s", ""),
           "image": [img], "datePublished": n.get("d", ""), "mainEntityOfPage": url,
@@ -105,7 +105,7 @@ def pagina(n, outras):
 <meta property="og:type" content="article"><meta property="og:site_name" content="Noticiário Oeirense"><meta property="og:title" content="{e(n['t'])}">
 <meta property="og:description" content="{e(n.get('s'))}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(img)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e45c04"><link rel="icon" href="../icone-192.png"><link rel="apple-touch-icon" href="../icone.png">
+<meta name="theme-color" content="#1747a6"><link rel="icon" href="../icone-192.png"><link rel="apple-touch-icon" href="../icone.png">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script><style>{CSS}</style><script data-goatcounter="https://noticiariooeirense.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body>
 <header class="hd"><a href="../"><img src="../icone-192.png" alt=""><span>Noticiário <b>Oeirense</b></span></a></header>
 <main><article class="box"><img class="pic" src="{e(n['pi'].split('/')[-1])}" alt="" width="1200" height="630"><div class="ct">
