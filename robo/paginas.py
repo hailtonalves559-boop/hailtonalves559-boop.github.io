@@ -113,7 +113,7 @@ def pagina(n, outras):
 <p class="res">{e(n.get('s'))}</p><div class="btns">{fonte_link}<a class="btn g" href="https://wa.me/?text={quote(texto_wa)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="btn g" href="https://whatsapp.com/channel/0029VbEqi3Y84OmAfFalbF0l" target="_blank" rel="noopener">Seguir canal no WhatsApp</a><a class="btn b" href="../">Mais notícias</a></div>
 <p class="nota">{'Reportagem do Noticiário Oeirense.' if n.get('ex') else 'Resumo feito pelo Noticiário Oeirense a partir da matéria original. Todo o crédito é de ' + e(n.get('f')) + '.'} Viu algo errado? Fale com a redação pelo <a href="https://wa.me/5589994097086">WhatsApp</a>.</p></div></article>
 <section class="box" style="margin-top:16px"><h2 class="sh">Mais notícias</h2><ul>{mais}</ul></section></main>
-<footer>© Noticiário Oeirense · <a href="../">Página inicial</a> · <a href="https://www.instagram.com/noticiariooeirense/">Instagram</a></footer></body></html>"""
+<footer><p class="nota" style="margin:0 0 10px">Para reproduzir esta notícia, cite: <b>Fonte: Noticiário Oeirense</b> e o link desta página.</p>© Noticiário Oeirense · <a href="../">Página inicial</a> · <a href="https://www.instagram.com/noticiariooeirense/">Instagram</a></footer><script>document.addEventListener("copy",function(e){{try{{var s=String(window.getSelection()||"");if(s.trim().length<40||!e.clipboardData)return;var u=location.href.split("#")[0];e.clipboardData.setData("text/plain",s+"\\n\\nFonte: Noticiário Oeirense - "+u);e.preventDefault()}}catch(x){{}}}});</script></body></html>"""
 
 
 def gerar(d):
